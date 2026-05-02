@@ -3,6 +3,9 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { fetchRandomTask, submitAnswer, type Task } from './api'
 import type { DungeonWithContext, QuestWithTask } from './App'
+import ReactMarkdown from 'react-markdown'
+import remarkMath from 'remark-math'
+import rehypeKatex from 'rehype-katex'
 
 // ─── Enemy sprites by name keyword ───────────────────────────────────────────
 function enemyEmoji(questName: string): string {
@@ -347,7 +350,11 @@ export default function FightPage({
               <span className="fight-question__num">
                 Enemy {totalEnemies - enemiesLeft + 1} of {totalEnemies}
               </span>
-              <p className="fight-question__text">{task.question}</p>
+              <div className="fight-question__text">
+                <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
+                  {task.question}
+                </ReactMarkdown>
+              </div>
             </div>
 
             <div className="fight-options">
@@ -367,7 +374,15 @@ export default function FightPage({
                     id={`fight-option-${i}`}
                   >
                     <span className="fight-option__letter">{String.fromCharCode(65 + i)}</span>
-                    <span className="fight-option__text">{opt}</span>
+                    <span className="fight-option__text">
+                      <ReactMarkdown 
+                        remarkPlugins={[remarkMath]} 
+                        rehypePlugins={[rehypeKatex]}
+                        components={{ p: ({node, ...props}) => <span {...props} /> }}
+                      >
+                        {opt}
+                      </ReactMarkdown>
+                    </span>
                   </button>
                 )
               })}
