@@ -38,77 +38,74 @@ export interface GridMap {
   tiles: Tile[][];
 }
 
-async function scanMapImage(): Promise<GridMap> {
+const BIOME_COORDINATES: Record<number, {x: number, y: number}[]> = {
+  0: [{x: 10, y: 35}, {x: 25, y: 45}, {x: 12, y: 55}, {x: 20, y: 62}], // Forest
+  1: [{x: 40, y: 15}, {x: 48, y: 25}, {x: 25, y: 25}],               // Desert
+  2: [{x: 12, y: 12}, {x: 25, y: 12}],                               // Ice
+  3: [{x: 75, y: 32}, {x: 88, y: 35}, {x: 75, y: 60}, {x: 88, y: 70}], // Right Landmass
+  4: [{x: 42, y: 38}, {x: 50, y: 42}, {x: 42, y: 60}, {x: 38, y: 75}, {x: 58, y: 68}, {x: 55, y: 82}], // Plains
+  5: [{x: 52, y: 12}, {x: 12, y: 92}]                                // Islands
+};
+
+const REGIONS_POLY = [
+  // 0: Forest (Left green area)
+  [[8, 38], [30, 42], [32, 60], [18, 70], [8, 65]],
+  // 1: Desert (Top middle yellow area)
+  [[35, 12], [55, 12], [58, 40], [40, 45], [35, 28]],
+  // 2: Ice (Top left grey area)
+  [[12, 10], [28, 10], [30, 25], [12, 22]],
+  // 3: Right Side Landmass (Shifted away from edges)
+  [[65, 18], [88, 18], [90, 72], [75, 70], [65, 50]],
+  // 4: Bottom Middle Plains (Shifted away from water)
+  [[40, 58], [52, 58], [62, 75], [55, 90], [40, 90]],
+  // 5: Islands (Small points only)
+  [[48, 8], [53, 8], [53, 16], [48, 16]],
+  [[14, 88], [20, 88], [20, 95], [14, 95]]
+];
+
+function pointInPolygon(px: number, py: number, poly: number[][]) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    let xi = poly[i][0], yi = poly[i][1];
+    let xj = poly[j][0], yj = poly[j][1];
+    let intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function generateGrid(): GridMap {
   const COLS = 50;
   const ROWS = 50;
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.src = '/map.png';
-    img.crossOrigin = 'Anonymous';
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = COLS;
-      canvas.height = ROWS;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return resolve({ cols: COLS, rows: ROWS, tiles: [] });
+  const tiles: Tile[][] = [];
+  
+  for (let y = 0; y < ROWS; y++) {
+    const row: Tile[] = [];
+    for (let x = 0; x < COLS; x++) {
+      const px = x * 2;
+      const py = y * 2;
+      let biomeIdx = -1;
       
-      // Draw image scaled down to 50x50 to sample grid points
-      ctx.drawImage(img, 0, 0, COLS, ROWS);
-      const imgData = ctx.getImageData(0, 0, COLS, ROWS).data;
-
-      const grid: Tile[][] = [];
-      for (let y = 0; y < ROWS; y++) {
-        const row: Tile[] = [];
-        for (let x = 0; x < COLS; x++) {
-          const i = (y * COLS + x) * 4;
-          const r = imgData[i];
-          const g = imgData[i+1];
-          const b = imgData[i+2];
-          
-          let biomeIdx = -1; // Default water
-
-          // Simple heuristic based on RGB values
-          if (b > r + 15 && b > g + 15) {
-            biomeIdx = -1; // Water (Blue dominates)
-          } else if (r > 200 && g > 200 && b > 200) {
-            biomeIdx = 2; // Ice (White/very bright)
-          } else if (r > 150 && g > 150 && b < 100) {
-            biomeIdx = 1; // Desert (Yellow/Sand)
-          } else if (r > g && b > g && r > 100 && b > 100) {
-            biomeIdx = 5; // Magic (Purple/Magenta)
-          } else if (r > g + 20 && r > b + 20) {
-            biomeIdx = 3; // Volcano (Reddish)
-          } else if (r < 80 && g < 80 && b < 80) {
-            biomeIdx = 3; // Volcano (Dark basalt)
-          } else if (g > r && g > b) {
-             if (g > 100) biomeIdx = 0; // Forest
-             else biomeIdx = 4; // Jungle (Dark green)
-          } else {
-             biomeIdx = 0; // Fallback Land
-          }
-
-          row.push({
-            x, y,
-            biomeIdx,
-            decor: 0 // Decor is not used in this image-based background
-          });
+      for (let i = 0; i < REGIONS_POLY.length; i++) {
+        if (pointInPolygon(px, py, REGIONS_POLY[i])) {
+          biomeIdx = i === 6 ? 0 : i;
+          break;
         }
-        grid.push(row);
       }
-      resolve({ cols: COLS, rows: ROWS, tiles: grid });
-    };
-    
-    img.onerror = () => {
-       // Fallback empty grid if image fails
-       const grid: Tile[][] = [];
-       for(let i=0; i<ROWS; i++) {
-         const row: Tile[] = [];
-         for(let j=0; j<COLS; j++) row.push({x:j, y:i, biomeIdx: -1, decor: 0});
-         grid.push(row);
-       }
-       resolve({ cols: COLS, rows: ROWS, tiles: grid });
-    };
-  });
+      row.push({ x, y, biomeIdx, decor: 0 });
+    }
+    tiles.push(row);
+  }
+  return { cols: COLS, rows: ROWS, tiles };
+}
+
+// Simple hash for deterministic placement
+function getStringHash(str: string): number {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return Math.abs(hash);
 }
 
 // Palette for world icon backgrounds
@@ -179,7 +176,7 @@ function WorldSidebar({ worlds, current, onSelect }: WorldSidebarProps) {
   )
 }
 
-// ─── App ──────────────────────────────────────────────────────────────────────
+// ── App ──────────────────────────────────────────────────────────────────────
 
 export default function App() {
   const [hasToken, setHasToken] = useState(() => !!sessionStorage.getItem('vk_token'))
@@ -207,7 +204,7 @@ export default function App() {
     const bs = await fetchBiomes(w.id)
     setBiomes(bs)
     
-    const grid = await scanMapImage()
+    const grid = generateGrid()
     setGridMap(grid)
 
     const groups = await Promise.all(
@@ -229,18 +226,33 @@ export default function App() {
 
     groups.forEach((group, biomeIdx) => {
       const bTiles = availTiles.get(biomeIdx % 6) || [];
-      bTiles.sort(() => Math.random() - 0.5); // Shuffle safe tiles
+      const coords = BIOME_COORDINATES[biomeIdx % 6] || [];
       
       group.forEach((d, i) => {
-        const t = bTiles[i % bTiles.length];
-        if (t) {
-           t.decor = 0; // Clear any decoration
+        // Try to use hardcoded coordinates first
+        let mapX = 0;
+        let mapY = 0;
+
+        if (coords[i]) {
+          mapX = coords[i].x;
+          mapY = coords[i].y;
+        } else {
+          // Fallback to deterministic hash if we run out of hardcoded coords
+          const hash = getStringHash(d.name + i);
+          const t = bTiles[hash % bTiles.length];
+          if (t) {
+            mapX = t.x * 2 + 1;
+            mapY = t.y * 2 + 1;
+          }
+        }
+        
+        if (mapX > 0) {
            placed.push({
              ...d,
              biome: bs[biomeIdx],
              worldId: w.id,
-             mapX: t.x * 2 + 1,
-             mapY: t.y * 2 + 1,
+             mapX,
+             mapY,
              regionIdx: biomeIdx % 6
            })
         }

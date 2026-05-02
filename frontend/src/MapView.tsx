@@ -2,12 +2,27 @@
 import type { Biome } from './api'
 import type { DungeonWithContext, GridMap } from './App'
 
+const RUIN_VARIANTS = [
+  'Brown_ruins',
+  'Sand_ruins',
+  'Snow_ruins',
+  'Brown-gray_ruins',
+  'Blue-gray_ruins',
+  'White_ruins'
+]
 
+const GLOW_COLORS: Record<number, string> = {
+  0: 'rgba(34, 197, 94, 0.8)',  // Forest: Green
+  1: 'rgba(234, 179, 8, 0.8)',   // Desert: Gold
+  2: 'rgba(6, 182, 212, 0.8)',   // Ice: Cyan
+  3: 'rgba(239, 68, 68, 0.8)',   // Right: Red
+  4: 'rgba(132, 204, 22, 0.8)',  // Plains: Lime
+  5: 'rgba(168, 85, 247, 0.8)'   // Islands: Purple
+}
 
 function getDungeonImageUrl(name: string, regionIdx: number): string {
   // Map region index (0-5) to texture sets
-  const styles = ['Brown_ruins', 'Sand_ruins', 'Snow_ruins', 'Brown-gray_ruins', 'Blue-gray_ruins', 'White_ruins'];
-  const style = styles[regionIdx % styles.length] || 'White_ruins';
+  const style = RUIN_VARIANTS[regionIdx % RUIN_VARIANTS.length] || 'White_ruins';
   
   // Pick random variant 1-5 based on name hash
   let hash = 0;
@@ -30,10 +45,32 @@ export default function MapView({ dungeons, gridMap, selectedDungeon, onSelectDu
   if (!gridMap) return null;
 
   return (
-    <div className="map-area" style={{ backgroundColor: '#1d2b53' }}> {/* Ocean color */}
-      <div className="map-canvas" style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <div className="map-area" style={{ 
+      backgroundColor: '#1d2b53',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '40px',
+      overflow: 'auto'
+    }}>
+      <div className="map-canvas" style={{ 
+        position: 'relative', 
+        width: '100%', 
+        maxWidth: '1200px',
+        aspectRatio: '3 / 2', // Standard fantasy map ratio
+        boxSizing: 'border-box',
+        boxShadow: '0 0 50px rgba(0,0,0,0.8)',
+        border: '8px solid #3e2723',
+        borderRadius: '8px'
+      }}>
         {/* The actual scanned map image as background */}
-        <div style={{ position: 'absolute', top: '10%', bottom: '15%', left: '10%', right: '10%' }}>
+        <div style={{ 
+          position: 'absolute', 
+          inset: 0,
+          border: '4px double #c9a84c',
+          borderRadius: '4px',
+          overflow: 'hidden'
+        }}>
           <img 
             src="/map.png" 
             alt="World Map" 
@@ -42,31 +79,48 @@ export default function MapView({ dungeons, gridMap, selectedDungeon, onSelectDu
         </div>
 
         {/* Overlay layer for Pins */}
-        <div style={{ position: 'absolute', top: '10%', bottom: '15%', left: '10%', right: '10%', pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'auto' }}>
-            {dungeons.map(d => (
-              <div
-                key={d.id}
-                className={`dungeon-pin${selectedDungeon?.id === d.id ? ' active' : ''}`}
-                style={{ 
-                  left: `${d.mapX}%`, 
-                  top: `${d.mapY}%`,
-                  width: '7%', 
-                  height: '7%',
-                  transform: 'translate(-50%, -50%)',
-                  background: 'none',
-                  boxShadow: 'none'
-                }}
-                onClick={() => onSelectDungeon(selectedDungeon?.id === d.id ? null : d)}
-                title={d.name}
-              >
-                <img 
-                  src={getDungeonImageUrl(d.name, d.regionIdx)} 
-                  alt={d.name}
-                  style={{ width: '100%', height: '100%', filter: 'drop-shadow(0 2px 0px rgba(0,0,0,1))' }} 
-                />
-              </div>
-            ))}
+            {dungeons.map(d => {
+              const isSelected = selectedDungeon?.id === d.id;
+              return (
+                <div
+                  key={d.id}
+                  className={`dungeon-pin${isSelected ? ' active' : ''}`}
+                  style={{ 
+                    left: `${d.mapX}%`, 
+                    top: `${d.mapY}%`,
+                    width: '64px', 
+                    height: '64px',
+                    transform: 'translate(-50%, -50%)',
+                    background: 'none',
+                    boxShadow: 'none',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    zIndex: isSelected ? 10 : 1
+                  }}
+                  onClick={() => onSelectDungeon(isSelected ? null : d)}
+                  title={d.name}
+                >
+                  <div 
+                    className="dungeon-pin__icon"
+                    style={{
+                      width: '64px',
+                      height: '64px',
+                      backgroundImage: `url(${getDungeonImageUrl(d.name, d.regionIdx)})`,
+                      backgroundSize: 'contain',
+                      backgroundRepeat: 'no-repeat',
+                      backgroundPosition: 'center',
+                      filter: `drop-shadow(0 0 10px ${GLOW_COLORS[d.regionIdx % 6] || 'white'})`,
+                      transition: 'transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                      transform: isSelected ? 'scale(1.3) translateY(-10px)' : 'scale(1)'
+                    }}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

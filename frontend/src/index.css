@@ -422,16 +422,15 @@ html, body, #root {
 
 /* ─── Quest panel ────────────────────────────────────────────────────────────── */
 .quest-panel {
-  width: 380px;
+  width: 400px;
   flex-shrink: 0;
   background: var(--bg-panel);
   border-left: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: width .3s ease;
 }
-.quest-panel.empty { width: 300px; }
+.quest-panel.empty { width: 400px; }
 
 .quest-panel__header {
   padding: 22px 24px 14px;
