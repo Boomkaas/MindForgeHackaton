@@ -23,14 +23,82 @@ export interface QuestWithTask extends Quest {
   taskLoading?: boolean
 }
 
-// Fibonacci-spiral position for dungeon pins
-function getPos(idx: number) {
-  const a = idx * 137.508 * (Math.PI / 180)
-  const r = 10 + idx * 9
-  return {
-    x: Math.max(8, Math.min(92, 50 + r * Math.cos(a))),
-    y: Math.max(8, Math.min(88, 48 + r * Math.sin(a))),
+export interface BiomeLayout {
+  x: number; y: number; w: number; h: number;
+}
+
+function computeBiomeLayouts(biomes: Biome[]): Record<string, BiomeLayout> {
+  const layouts: Record<string, BiomeLayout> = {}
+  const N = biomes.length
+  if (N === 0) return layouts
+
+  const cols = Math.ceil(Math.sqrt(N))
+  const rows = Math.ceil(N / cols)
+  
+  const cellW = 90 / cols
+  const cellH = 80 / rows
+
+  biomes.forEach((b, i) => {
+    const r = Math.floor(i / cols)
+    const c = i % cols
+    
+    layouts[b.id] = {
+      x: 5 + c * cellW + 2,
+      y: 10 + r * cellH + 2,
+      w: cellW - 4,
+      h: cellH - 4,
+    }
+  })
+  
+  return layouts
+}
+
+// Calculate positions for all dungeons in a biome avoiding overlap
+function getBiomePositions(count: number, layout: BiomeLayout) {
+  const positions: {x: number, y: number}[] = []
+  if (!layout) return positions
+  
+  const minDist = Math.min(layout.w, layout.h) / Math.max(2, Math.sqrt(count)) * 0.7
+
+  const cx = layout.x + layout.w / 2
+  const cy = layout.y + layout.h / 2
+
+  for (let i = 0; i < count; i++) {
+    let placed = false
+    let attempt = i
+    
+    while (!placed) {
+      const a = attempt * 137.508 * (Math.PI / 180)
+      // Use square root for uniform area distribution
+      const r = attempt === 0 ? 0 : 2 + Math.sqrt(attempt) * (layout.w / 8)
+      
+      let x = cx + r * Math.cos(a)
+      let y = cy + r * Math.sin(a)
+      
+      // Clamp to bounds
+      x = Math.max(layout.x + 2, Math.min(layout.x + layout.w - 2, x))
+      y = Math.max(layout.y + 4, Math.min(layout.y + layout.h - 2, y))
+
+      // Check collision
+      let collides = false
+      for (const p of positions) {
+        const dx = p.x - x
+        const dy = p.y - y
+        if (Math.sqrt(dx * dx + dy * dy) < minDist) {
+          collides = true
+          break
+        }
+      }
+
+      // If we can't find a spot after many attempts, just place it to avoid infinite loop
+      if (!collides || attempt > i + 200) {
+        positions.push({ x, y })
+        placed = true
+      }
+      attempt++
+    }
   }
+  return positions
 }
 
 // Palette for world icon backgrounds
@@ -107,8 +175,8 @@ export default function App() {
   const [worlds, setWorlds]           = useState<World[]>([])
   const [world, setWorld]             = useState<World | null>(null)
   const [biomes, setBiomes]           = useState<Biome[]>([])
+  const [biomeLayouts, setBiomeLayouts] = useState<Record<string, BiomeLayout>>({})
   const [dungeons, setDungeons]       = useState<DungeonWithContext[]>([])
-  const [activeBiome, setActiveBiome] = useState<string | null>(null)
   const [selDungeon, setSelDungeon]   = useState<DungeonWithContext | null>(null)
   const [quests, setQuests]           = useState<QuestWithTask[]>([])
   const [questsLoading, setQuestsLoading] = useState(false)
@@ -119,7 +187,6 @@ export default function App() {
   // ── Load biomes + dungeons for a world ────────────────────────────────────
   const loadWorld = useCallback(async (w: World) => {
     setWorld(w)
-    setActiveBiome(null)
     setSelDungeon(null)
     setQuests([])
     setBiomes([])
@@ -127,18 +194,22 @@ export default function App() {
 
     const bs = await fetchBiomes(w.id)
     setBiomes(bs)
+    
+    const layouts = computeBiomeLayouts(bs)
+    setBiomeLayouts(layouts)
 
     const groups = await Promise.all(
       bs.map(b =>
-        fetchDungeons(w.id, b.id).then(ds =>
-          ds.map((d, i): DungeonWithContext => ({
+        fetchDungeons(w.id, b.id).then(ds => {
+          const positions = getBiomePositions(ds.length, layouts[b.id])
+          return ds.map((d, i): DungeonWithContext => ({
             ...d,
             biome: b,
             worldId: w.id,
-            mapX: getPos(i).x,
-            mapY: getPos(i).y,
+            mapX: positions[i] ? positions[i].x : 50,
+            mapY: positions[i] ? positions[i].y : 50,
           }))
-        )
+        })
       )
     )
     setDungeons(groups.flat())
@@ -185,9 +256,7 @@ export default function App() {
     }
   }, [selDungeon])
 
-  const visibleDungeons = activeBiome
-    ? dungeons.filter(d => d.biome.id === activeBiome)
-    : dungeons
+  const visibleDungeons = dungeons
 
   if (loading) {
     return (
@@ -225,23 +294,6 @@ export default function App() {
             )}
           </div>
 
-          <div className="biome-tabs">
-            <button
-              className={`biome-tab${activeBiome === null ? ' active' : ''}`}
-              onClick={() => setActiveBiome(null)}
-            >
-              All Biomes
-            </button>
-            {biomes.map(b => (
-              <button
-                key={b.id}
-                className={`biome-tab${activeBiome === b.id ? ' active' : ''}`}
-                onClick={() => setActiveBiome(prev => prev === b.id ? null : b.id)}
-              >
-                {b.name}
-              </button>
-            ))}
-          </div>
         </header>
 
         {/* Content */}
@@ -249,6 +301,7 @@ export default function App() {
           <MapView
             dungeons={visibleDungeons}
             biomes={biomes}
+            biomeLayouts={biomeLayouts}
             selectedDungeon={selDungeon}
             onSelectDungeon={(d: DungeonWithContext | null) => setSelDungeon(d)}
           />

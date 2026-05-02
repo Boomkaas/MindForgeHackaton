@@ -1,7 +1,7 @@
 // src/MapView.tsx — Parchment-style dungeon map
 
 import type { Biome } from './api'
-import type { DungeonWithContext } from './App'
+import type { DungeonWithContext, BiomeLayout } from './App'
 
 // Dungeon icons based on name keywords
 function dungeonIcon(name: string): string {
@@ -15,47 +15,37 @@ function dungeonIcon(name: string): string {
   return '⚔️'
 }
 
-// Biome terrain definitions
-const BIOME_TERRAIN: Record<string, {
-  cls: string; x: number; y: number; w: number; h: number; label: string; lx: number; ly: number
-}> = {
-  'The Whispering Woods': {
-    cls: 'terrain-forest',  x: 8,  y: 20, w: 45, h: 60, label: 'The Whispering Woods', lx: 10, ly: 22,
-  },
-  'Scorched Badlands': {
-    cls: 'terrain-badlands', x: 40, y: 48, w: 40, h: 45, label: 'Scorched Badlands',    lx: 42, ly: 50,
-  },
-  'District Zero': {
-    cls: 'terrain-cyber',   x: 58, y: 8,  w: 38, h: 45, label: 'District Zero',         lx: 60, ly: 10,
-  },
-}
-
 interface Props {
   dungeons: DungeonWithContext[]
   biomes: Biome[]
+  biomeLayouts: Record<string, BiomeLayout>
   selectedDungeon: DungeonWithContext | null
   onSelectDungeon: (d: DungeonWithContext | null) => void
 }
 
-export default function MapView({ dungeons, biomes, selectedDungeon, onSelectDungeon }: Props) {
+export default function MapView({ dungeons, biomes, biomeLayouts, selectedDungeon, onSelectDungeon }: Props) {
   return (
     <div className="map-area">
       <div className="map-canvas">
         {/* ── Terrain zones ──────────────────────────────────────────────── */}
-        {biomes.map(b => {
-          const t = BIOME_TERRAIN[b.name]
+        {biomes.map((b, i) => {
+          const t = biomeLayouts[b.id]
           if (!t) return null
+          
+          const classes = ['terrain-forest', 'terrain-badlands', 'terrain-cyber']
+          const cls = classes[i % classes.length]
+
           return (
             <div key={b.id}>
               <div
-                className={`terrain-zone ${t.cls}`}
-                style={{ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%` }}
+                className={`terrain-zone ${cls}`}
+                style={{ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%`, borderRadius: '16px', border: '2px dashed rgba(255,255,255,0.1)' }}
               />
               <div
                 className="terrain-label"
-                style={{ left: `${t.lx}%`, top: `${t.ly}%` }}
+                style={{ left: `${t.x + 2}%`, top: `${t.y + 2}%`, transform: 'none', background: 'rgba(0,0,0,0.6)', padding: '2px 8px', borderRadius: '4px' }}
               >
-                {t.label}
+                {b.name}
               </div>
             </div>
           )
