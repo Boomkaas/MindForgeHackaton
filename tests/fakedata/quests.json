@@ -118,5 +118,45 @@
   {
     "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series",
     "name": "Taylor Polynomials", "description": "Approximate transcendental functions using infinite polynomial expansions centered at specific points.", "difficulty": 5, "enemies": 10
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series",
+    "name": "Pointwise vs Uniform Convergence", "description": "Differentiate between sequence convergence at specific points versus entire intervals.", "difficulty": 4, "enemies": 6
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series",
+    "name": "Weierstrass M-Test", "description": "Prove uniform convergence of functional series using bounding constant sequences.", "difficulty": 5, "enemies": 8
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives",
+    "name": "The Gradient Vector", "description": "Master the art of deriving functions with respect to x, y, and z separately.", "difficulty": 3, "enemies": 5
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives",
+    "name": "Directional Derivatives", "description": "Find the slope of a surface in any arbitrary direction using gradients and dot products.", "difficulty": 4, "enemies": 6
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals",
+    "name": "Double Integrals over Rectangles", "description": "Calculate the volume under a 3D surface over a rectangular region.", "difficulty": 4, "enemies": 6
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals",
+    "name": "Polar Coordinates Integration", "description": "Evaluate complex double integrals by switching from Cartesian to Polar coordinates.", "difficulty": 5, "enemies": 7
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies",
+    "name": "Hamlet's Soliloquy", "description": "To be or not to be: decipher the deep existential themes of Shakespeare's prince.", "difficulty": 3, "enemies": 5
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies",
+    "name": "Macbeth's Ambition", "description": "Explore the corrupting power of unchecked ambition through the Scottish Play.", "difficulty": 4, "enemies": 6
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution",
+    "name": "Steam and Steel", "description": "Trace the technological advancements that powered factories and locomotives.", "difficulty": 2, "enemies": 4
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution",
+    "name": "The Rise of Factories", "description": "Understand the societal shifts from agrarian living to urban industrial centers.", "difficulty": 3, "enemies": 5
   }
 ]

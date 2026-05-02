@@ -28,5 +28,20 @@
     "world": "Calculus",
     "name": "Series",
     "description": "Infinite sequences of stepping stones that may converge to solid ground or diverge into the void."
+  },
+  {
+    "world": "English",
+    "name": "Classic Literature",
+    "description": "Ancient libraries where the ghosts of great authors challenge you to understand their prose."
+  },
+  {
+    "world": "History",
+    "name": "Modern Era",
+    "description": "The age of industry, world wars, and the rapid acceleration of human civilization."
+  },
+  {
+    "world": "Calculus",
+    "name": "Multivariable Calculus",
+    "description": "A higher-dimensional realm where functions depend on multiple variables, exploring surfaces, gradients, and double integrals."
   }
 ]

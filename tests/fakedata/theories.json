@@ -46,5 +46,23 @@
     "name": "Infinite Series & The Ratio Test",
     "description": "Adding an infinite number of terms and checking convergence.",
     "theory": "An infinite series is the sum of a sequence. To find if a series converges to a finite number, we use convergence tests. The most powerful is the Ratio Test, perfect for factorials and exponentials. HOW TO APPLY THE RATIO TEST: Step 1) Take the absolute value of the ratio of the (n+1)-th term to the n-th term: |a_{n+1} / a_n|. Step 2) Take the limit of this ratio as n approaches infinity. Let this limit be L. Step 3) Interpret L: If L < 1, the series converges absolutely. If L > 1, the series diverges. If L = 1, the test is inconclusive, and you must use a different test (like Integral or Comparison test)."
+  },
+  {
+    "world": "Calculus",
+    "name": "Advanced Limits & Sequences",
+    "description": "Deep dive into infinite sequences and L'Hopital's rule on steroids.",
+    "theory": "Sequences are discrete lists of numbers: a1, a2, a3... To find their limit as n approaches infinity, we apply the same logic as continuous limits. HOW TO PROVE A SEQUENCE CONVERGES WITHOUT FINDING THE LIMIT: Use the Monotonic Sequence Theorem. If you can prove a sequence is strictly increasing (a_{n+1} > a_n) AND bounded above (a_n < M for all n), it MUST converge. HOW TO SOLVE HARD L'HOPITAL: For limits like 1^infinity or 0^0, let L = lim f(x)^g(x). Take the natural log of both sides: ln(L) = lim g(x)*ln(f(x)). This converts it to a 0*infinity form. Then rewrite as a fraction 0/0 or inf/inf and apply L'Hopital's Rule. Don't forget to do e^(result) at the end to find L!"
+  },
+  {
+    "world": "Calculus",
+    "name": "Functional Sequences & Uniform Convergence",
+    "description": "When your sequence is made of functions, not numbers.",
+    "theory": "A sequence of functions f_n(x) can converge pointwise or uniformly. POINTWISE: For every fixed x, the sequence of numbers f_n(x) converges to a limit f(x). UNIFORM: The entire function graph f_n(x) approaches f(x) simultaneously for all x in an interval. This is much stronger! WHY WE CARE: If f_n converges UNIFORMLY to f, and all f_n are continuous, then f is guaranteed to be continuous. We can also safely swap limits and integrals: lim integral f_n = integral lim f_n. HOW TO PROVE UNIFORM CONVERGENCE OF A SERIES (Weierstrass M-Test): Find positive numbers M_n such that |f_n(x)| <= M_n for all x. If the sum of M_n converges (like a geometric series or p-series), then the series sum f_n(x) converges uniformly and absolutely!"
+  },
+  {
+    "world": "Calculus",
+    "name": "Advanced Integration Techniques",
+    "description": "Trigonometric substitution and partial fractions.",
+    "theory": "When basic substitution fails, we use advanced algebraic tricks. HOW TO USE PARTIAL FRACTIONS: Used for rational functions P(x)/Q(x). Step 1) Factor the denominator completely. Step 2) Set up a sum of fractions with unknown constants (e.g., A/(x-1) + B/(x+2)). Step 3) Multiply by the common denominator to get a linear equation. Step 4) Pick smart values for x to solve for A and B. Step 5) Integrate the simpler fractions (usually resulting in natural logs). HOW TO USE TRIG SUBSTITUTION: When you see sqrt(a^2 - x^2), substitute x = a*sin(theta). This turns the root into a*cos(theta) using the identity 1-sin^2 = cos^2. For sqrt(a^2 + x^2), use x = a*tan(theta). For sqrt(x^2 - a^2), use x = a*sec(theta). After integrating, use a right triangle to convert theta back to x!"
   }
 ]
