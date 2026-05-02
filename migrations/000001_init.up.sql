@@ -4,20 +4,16 @@ CREATE TABLE users(
     password VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
 
-    worlds UUID[] DEFAULT array[]::uuid[],
-
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE worlds(
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     name VARCHAR(255) NOT NULL,
     description VARCHAR(255) NOT NULL,
     tags TEXT[] DEFAULT array[]::text[],
-
-    biomes UUID[] DEFAULT array[]::uuid[],
-    theory UUID[] DEFAULT array[]::uuid[],
 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -25,19 +21,20 @@ CREATE TABLE worlds(
 
 CREATE TABLE theory(
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    world_id UUID NOT NULL REFERENCES worlds(id) ON DELETE CASCADE,
     name VARCHAR(255) NOT NULL,
     description VARCHAR(255) NOT NULL,
     theory TEXT DEFAULT '',
+    
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE biomes(
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    world_id UUID NOT NULL REFERENCES worlds(id) ON DELETE CASCADE,
     name VARCHAR(255) NOT NULL,
     description VARCHAR(255) NOT NULL,
-
-    dungeons int[] DEFAULT array[]::integer[],
 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -45,12 +42,9 @@ CREATE TABLE biomes(
 
 CREATE TABLE dungeons(
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    biome_id UUID NOT NULL REFERENCES biomes(id) ON DELETE CASCADE,
     name VARCHAR(255) NOT NULL,
     description VARCHAR(255) NOT NULL,
-
-    theme VARCHAR(255) NOT NULL,
-
-    quests int[] DEFAULT array[]::integer[],
 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -58,19 +52,23 @@ CREATE TABLE dungeons(
 
 CREATE TABLE quests(
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    dungeon_id UUID NOT NULL REFERENCES dungeons(id) ON DELETE CASCADE,
     name VARCHAR(255) NOT NULL,
     description VARCHAR(255) NOT NULL,
+
+    difficulty INT NOT NULL,
+    enemies INT NOT NULL,
 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE enemies(
+CREATE TABLE tasks(
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    name VARCHAR(255) NOT NULL,
-    description VARCHAR(255) NOT NULL,
-
-    difficulty INT NOT NULL,
+    quest_id UUID NOT NULL REFERENCES quests(id) ON DELETE CASCADE,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    options TEXT[] DEFAULT array[]::text[],
 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
