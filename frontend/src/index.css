@@ -35,7 +35,7 @@
 
   --radius:   6px;
   --shadow:   0 4px 12px rgba(0,0,0,0.4);
-  --sidebar-w: 80px;
+  --sidebar-w: 160px;
 }
 
 /* ─── Base reset ─────────────────────────────────────────────────────────────── */
@@ -111,15 +111,15 @@ body::after {
 }
 
 .world-sidebar__logo {
-  width: 50px;
-  height: 50px;
+  width: 140px;
+  height: 48px;
   background: var(--bg-card);
   border: 2px solid var(--border);
   box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 20px;
   color: var(--magic-blue);
   margin-bottom: 8px;
 }
@@ -153,19 +153,24 @@ body::after {
 }
 
 .world-sidebar__icon {
-  width: 50px;
-  height: 50px;
+  width: 140px;
+  height: 48px;
   background: var(--bg-card);
   border: 2px solid var(--border);
   box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-retro);
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   color: #fff;
   cursor: pointer;
   transition: all .1s;
+  padding: 0 8px;
+  text-align: center;
 }
 .world-sidebar__icon:hover, .world-sidebar__icon.active {
   border-color: var(--magic-blue);
@@ -1489,8 +1494,7 @@ body::after {
   font-family: var(--font-body) !important;
 }
 .world-sidebar__stats-btn.active {
-  border-radius: 30%;
-  box-shadow: 0 0 16px rgba(201,168,76,.3), 0 4px 16px rgba(0,0,0,.5);
+  box-shadow: 0 0 16px rgba(201,168,76,.3);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════════

@@ -202,11 +202,9 @@ function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: Wor
   return (
     <aside className="world-sidebar" aria-label="World selector">
       <div className="world-sidebar__logo">⚔</div>
-      <div className="world-sidebar__divider" />
 
       {worlds.map((w, i) => {
         const isActive = current?.id === w.id && activeTab === 'map'
-        const initials = w.name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase()
         const color    = WORLD_COLORS[i % WORLD_COLORS.length]
 
         return (
@@ -220,7 +218,7 @@ function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: Wor
               aria-label={`Switch to ${w.name}`}
               id={`world-btn-${w.id}`}
             >
-              {initials}
+              {w.name}
             </button>
             <div className="world-sidebar__tooltip">
               <strong>{w.name}</strong>
@@ -230,11 +228,18 @@ function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: Wor
         )
       })}
 
-      <div className="world-sidebar__divider" />
 
-      {/* Stats tab */}
+      {/* Add world placeholder */}
       <div className="world-sidebar__item">
-        <span className={`world-sidebar__pill${activeTab === 'stats' ? ' active' : ''}`} />
+        <button className="world-sidebar__icon world-sidebar__add" title="More worlds coming soon" disabled>
+          +
+        </button>
+      </div>
+
+      <div className="world-sidebar__spacer" style={{ flex: 1 }} />
+
+      {/* Stats tab at the bottom */}
+      <div className="world-sidebar__item">
         <button
           className={`world-sidebar__icon world-sidebar__stats-btn${activeTab === 'stats' ? ' active' : ''}`}
           onClick={() => onTabChange('stats')}
@@ -248,16 +253,6 @@ function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: Wor
           <strong>Statistics</strong>
           <span>Your progress overview</span>
         </div>
-      </div>
-
-      <div className="world-sidebar__divider" />
-
-      {/* Add world placeholder */}
-      <div className="world-sidebar__item">
-        <span className="world-sidebar__pill" />
-        <button className="world-sidebar__icon world-sidebar__add" title="More worlds coming soon" disabled>
-          +
-        </button>
       </div>
     </aside>
   )
