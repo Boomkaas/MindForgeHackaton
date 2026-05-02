@@ -86,6 +86,9 @@ Returns all worlds owned by the authenticated user.
     "name": "Fantasy Realm",
     "description": "A world full of magic and dragons.",
     "tags": ["fantasy", "magic"],
+    "character_xp": 0,
+    "character_max_health": 100,
+    "character_current_health": 100,
     "created_at": "2026-05-02T12:00:00Z",
     "updated_at": "2026-05-02T12:00:00Z"
   }
@@ -114,6 +117,9 @@ Creates a new world for the authenticated user.
   "name": "Fantasy Realm",
   "description": "A world full of magic and dragons.",
   "tags": ["fantasy", "magic"],
+  "character_xp": 0,
+  "character_max_health": 100,
+  "character_current_health": 100,
   "created_at": "2026-05-02T12:00:00Z",
   "updated_at": "2026-05-02T12:00:00Z"
 }
@@ -132,6 +138,9 @@ Retrieves a specific world by ID.
   "name": "Fantasy Realm",
   "description": "A world full of magic and dragons.",
   "tags": ["fantasy", "magic"],
+  "character_xp": 300,
+  "character_max_health": 100,
+  "character_current_health": 80,
   "created_at": "2026-05-02T12:00:00Z",
   "updated_at": "2026-05-02T12:00:00Z"
 }
@@ -159,6 +168,9 @@ Updates an existing world.
   "name": "Fantasy Realm Updated",
   "description": "A world full of magic and dragons, updated.",
   "tags": ["fantasy", "magic", "dragons"],
+  "character_xp": 300,
+  "character_max_health": 100,
+  "character_current_health": 80,
   "created_at": "2026-05-02T12:00:00Z",
   "updated_at": "2026-05-02T12:05:00Z"
 }
@@ -352,6 +364,9 @@ Returns a randomly selected task for the quest. The `answer` field is **never** 
 ### `POST /api/{worldID}/{biomeID}/{dungeonID}/{questID}/{taskID}/answer`
 Submits an answer for a task. Comparison is case-insensitive and trims whitespace.
 
+On a **correct** answer the world character gains **+100 XP**.  
+On an **incorrect** answer the world character loses **-10 health** (clamped to 0).
+
 **Request Body:**
 ```json
 {
@@ -359,18 +374,26 @@ Submits an answer for a task. Comparison is case-insensitive and trims whitespac
 }
 ```
 
-**Response (200 OK):**
+**Response (200 OK) — correct:**
 ```json
 {
   "correct": true,
-  "message": "Correct! You may proceed."
+  "message": "Correct! You may proceed.",
+  "xp_gained": 100,
+  "health_lost": 0,
+  "character_xp": 400,
+  "character_current_health": 80
 }
 ```
 
-If incorrect:
+**Response (200 OK) — incorrect:**
 ```json
 {
   "correct": false,
-  "message": "Incorrect. Try again."
+  "message": "Incorrect. Try again.",
+  "xp_gained": 0,
+  "health_lost": 10,
+  "character_xp": 300,
+  "character_current_health": 70
 }
 ```

@@ -52,7 +52,7 @@ func main() {
 	biomeH   := handler.NewBiomeHandler(biomeRepo)
 	dungeonH := handler.NewDungeonHandler(dungeonRepo)
 	questH   := handler.NewQuestHandler(questRepo)
-	taskH    := handler.NewTaskHandler(taskRepo)
+	taskH    := handler.NewTaskHandler(taskRepo, worldRepo)
 
 	// ── Router ────────────────────────────────────────────────────────────────
 	r := router.New(authH, userH, worldH, theoryH, biomeH, dungeonH, questH, taskH, cfg.JWTSecret)

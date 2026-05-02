@@ -24,6 +24,10 @@ CREATE TABLE worlds(
     description TEXT NOT NULL,
     tags TEXT[] DEFAULT '{}',
 
+    character_xp INT NOT NULL DEFAULT 0,
+    character_max_health INT NOT NULL DEFAULT 100,
+    character_current_health INT NOT NULL DEFAULT 100,
+
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -95,3 +99,5 @@ CREATE TABLE tasks(
 CREATE INDEX idx_tasks_quest_id ON tasks(quest_id);
 CREATE TRIGGER set_timestamp_tasks BEFORE UPDATE ON tasks FOR EACH ROW EXECUTE FUNCTION trigger_set_timestamp();
 
+CREATE INDEX idx_characters_world_id ON characters(world_id);
+CREATE TRIGGER set_timestamp_characters BEFORE UPDATE ON characters FOR EACH ROW EXECUTE FUNCTION trigger_set_timestamp();
