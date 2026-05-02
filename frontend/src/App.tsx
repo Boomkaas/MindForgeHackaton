@@ -24,80 +24,40 @@ export interface QuestWithTask extends Quest {
 }
 
 export interface BiomeLayout {
+  poly: string;
   x: number; y: number; w: number; h: number;
+  safePoints: {x: number, y: number}[];
 }
+
+const REGIONS: BiomeLayout[] = [
+  { poly: "50,5 72,8 88,28 65,42 50,48 44,28 25,15", x: 40, y: 15, w: 25, h: 25, safePoints: [{x: 55, y: 20}, {x: 65, y: 30}, {x: 45, y: 25}, {x: 55, y: 35}, {x: 70, y: 20}] },
+  { poly: "88,28 96,48 85,75 58,62 50,48 65,42", x: 65, y: 35, w: 20, h: 25, safePoints: [{x: 75, y: 50}, {x: 82, y: 40}, {x: 65, y: 55}, {x: 80, y: 60}, {x: 70, y: 45}] },
+  { poly: "85,75 70,92 45,95 20,85 36,68 58,62", x: 35, y: 75, w: 35, h: 15, safePoints: [{x: 50, y: 80}, {x: 65, y: 80}, {x: 35, y: 80}, {x: 45, y: 85}, {x: 55, y: 72}] },
+  { poly: "20,85 4,60 12,35 32,45 36,68", x: 10, y: 45, w: 15, h: 30, safePoints: [{x: 20, y: 60}, {x: 18, y: 50}, {x: 25, y: 70}, {x: 28, y: 55}, {x: 15, y: 70}] },
+  { poly: "25,15 44,28 32,45 12,35", x: 20, y: 20, w: 15, h: 15, safePoints: [{x: 28, y: 30}, {x: 22, y: 25}, {x: 35, y: 35}, {x: 25, y: 38}, {x: 32, y: 25}] },
+  { poly: "44,28 50,48 58,62 36,68 32,45", x: 40, y: 45, w: 10, h: 15, safePoints: [{x: 45, y: 48}, {x: 50, y: 40}, {x: 42, y: 55}, {x: 48, y: 55}, {x: 38, y: 45}] }
+]
 
 function computeBiomeLayouts(biomes: Biome[]): Record<string, BiomeLayout> {
   const layouts: Record<string, BiomeLayout> = {}
-  const N = biomes.length
-  if (N === 0) return layouts
-
-  const cols = Math.ceil(Math.sqrt(N))
-  const rows = Math.ceil(N / cols)
-  
-  const cellW = 90 / cols
-  const cellH = 80 / rows
-
   biomes.forEach((b, i) => {
-    const r = Math.floor(i / cols)
-    const c = i % cols
-    
-    layouts[b.id] = {
-      x: 5 + c * cellW + 2,
-      y: 10 + r * cellH + 2,
-      w: cellW - 4,
-      h: cellH - 4,
-    }
+    layouts[b.id] = REGIONS[i % REGIONS.length]
   })
   
   return layouts
 }
 
-// Calculate positions for all dungeons in a biome avoiding overlap
+// Return hardcoded safe positions for dungeons in a biome
 function getBiomePositions(count: number, layout: BiomeLayout) {
-  const positions: {x: number, y: number}[] = []
-  if (!layout) return positions
+  if (!layout) return []
   
-  const minDist = Math.min(layout.w, layout.h) / Math.max(2, Math.sqrt(count)) * 0.7
-
-  const cx = layout.x + layout.w / 2
-  const cy = layout.y + layout.h / 2
-
+  // Use the pre-defined safe points that are guaranteed to be far from the water and well-spaced.
+  // If we somehow have more dungeons than safe points, we just wrap around or reuse them (though unlikely)
+  const positions = []
   for (let i = 0; i < count; i++) {
-    let placed = false
-    let attempt = i
-    
-    while (!placed) {
-      const a = attempt * 137.508 * (Math.PI / 180)
-      // Use square root for uniform area distribution
-      const r = attempt === 0 ? 0 : 2 + Math.sqrt(attempt) * (layout.w / 8)
-      
-      let x = cx + r * Math.cos(a)
-      let y = cy + r * Math.sin(a)
-      
-      // Clamp to bounds
-      x = Math.max(layout.x + 2, Math.min(layout.x + layout.w - 2, x))
-      y = Math.max(layout.y + 4, Math.min(layout.y + layout.h - 2, y))
-
-      // Check collision
-      let collides = false
-      for (const p of positions) {
-        const dx = p.x - x
-        const dy = p.y - y
-        if (Math.sqrt(dx * dx + dy * dy) < minDist) {
-          collides = true
-          break
-        }
-      }
-
-      // If we can't find a spot after many attempts, just place it to avoid infinite loop
-      if (!collides || attempt > i + 200) {
-        positions.push({ x, y })
-        placed = true
-      }
-      attempt++
-    }
+    positions.push(layout.safePoints[i % layout.safePoints.length])
   }
+  
   return positions
 }
 

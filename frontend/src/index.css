@@ -321,10 +321,7 @@ html, body, #root {
   flex: 1;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 30% 40%, rgba(140,90,30,.14) 0%, transparent 60%),
-    radial-gradient(ellipse at 70% 70%, rgba(30,40,80,.18) 0%, transparent 55%),
-    #0e0f16;
+  background: #2b455b; /* Ocean blue like Meluna map */
 }
 
 /* Parchment texture overlay */
@@ -355,12 +352,14 @@ html, body, #root {
 /* ─── Terrain zones ──────────────────────────────────────────────────────────── */
 .terrain-zone {
   position: absolute;
-  border-radius: 50%;
   pointer-events: none;
+  /* border-radius removed so they act as solid blobs that blur */
 }
-.terrain-forest   { background: radial-gradient(ellipse, rgba(30,70,30,.35) 0%, transparent 70%); }
-.terrain-badlands { background: radial-gradient(ellipse, rgba(100,50,20,.3) 0%, transparent 70%); }
-.terrain-cyber    { background: radial-gradient(ellipse, rgba(20,30,80,.35) 0%, transparent 70%); }
+.terrain-forest   { background: #5c8b52; } /* Green */
+.terrain-desert   { background: #e0ac4a; } /* Yellow */
+.terrain-ice      { background: #b0c4de; } /* Snow/Ice */
+.terrain-volcano  { background: #8e4a3b; } /* Dark Red/Brown */
+.terrain-jungle   { background: #3b5f30; } /* Dark Green */
 
 .terrain-label {
   position: absolute;
@@ -381,70 +380,34 @@ html, body, #root {
   cursor: pointer;
 }
 .dungeon-pin__icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  border: 2px solid var(--gold-dim);
-  background: radial-gradient(circle, #1e1a10 40%, #0e0d08);
+  width: 36px;
+  height: 36px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 26px;
-  transition: all .25s;
-  box-shadow: 0 2px 16px rgba(0,0,0,.6), inset 0 0 10px rgba(201,168,76,.1);
+  font-size: 32px;
+  transition: transform .25s;
   position: relative;
-}
-.dungeon-pin__icon::after {
-  content: '';
-  position: absolute; inset: -5px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  transition: all .25s;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8));
 }
 .dungeon-pin:hover .dungeon-pin__icon,
 .dungeon-pin.active .dungeon-pin__icon {
-  border-color: var(--gold);
-  box-shadow: var(--glow-hot), 0 2px 20px rgba(0,0,0,.8), inset 0 0 20px rgba(201,168,76,.2);
-  transform: scale(1.15);
-}
-.dungeon-pin.active .dungeon-pin__icon::after {
-  border-color: rgba(201,168,76,.3);
-  animation: ring-pulse 1.8s ease-out infinite;
-}
-@keyframes ring-pulse {
-  0%   { transform: scale(1);   opacity: 1; }
-  100% { transform: scale(1.8); opacity: 0; }
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 12px rgba(201,168,76,0.9));
 }
 
-.dungeon-pin__label {
+.dungeon-pin__title {
   position: absolute;
-  bottom: calc(100% + 8px);
+  top: calc(100% + 4px);
   left: 50%;
   transform: translateX(-50%);
-  white-space: nowrap;
-  background: rgba(12,13,17,.92);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 12px;
-  font-size: 12px;
-  font-family: var(--font-heading);
-  letter-spacing: .5px;
+  font-size: 8px;
   color: var(--parchment);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .15s;
-}
-.dungeon-pin:hover .dungeon-pin__label,
-.dungeon-pin.active .dungeon-pin__label { opacity: 1; }
-
-.dungeon-pin__biome {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 10px;
-  color: var(--text-dim);
   white-space: nowrap;
-  letter-spacing: .5px;
+  letter-spacing: .2px;
   text-transform: uppercase;
+  font-family: var(--font-body);
+  background: rgba(0,0,0,0.65);
+  padding: 1px 4px;
+  border-radius: 4px;
 }
 
 /* ─── Quest panel ────────────────────────────────────────────────────────────── */
