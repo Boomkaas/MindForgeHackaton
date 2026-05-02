@@ -1,0 +1,70 @@
+package handler
+
+import (
+	"net/http"
+
+	"github.com/go-chi/chi/v5"
+
+	"github.com/Codecon-2026/vibekodery/internal/middleware"
+	"github.com/Codecon-2026/vibekodery/internal/models"
+	"github.com/Codecon-2026/vibekodery/internal/repository"
+)
+
+type WorldHandler struct {
+	worlds *repository.WorldRepository
+}
+
+func NewWorldHandler(worlds *repository.WorldRepository) *WorldHandler {
+	return &WorldHandler{worlds: worlds}
+}
+
+// Create handles POST /api/worlds
+func (h *WorldHandler) Create(w http.ResponseWriter, r *http.Request) {
+	userID := middleware.GetUserID(r)
+
+	var req models.CreateWorldRequest
+	if err := decodeJSON(r, &req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid request body")
+		return
+	}
+	if req.Name == "" || req.Description == "" {
+		writeError(w, http.StatusBadRequest, "name and description are required")
+		return
+	}
+
+	world, err := h.worlds.Create(r.Context(), userID, &req)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to create world")
+		return
+	}
+	writeJSON(w, http.StatusCreated, world)
+}
+
+// Get handles GET /api/{worldID}
+func (h *WorldHandler) Get(w http.ResponseWriter, r *http.Request) {
+	worldID := chi.URLParam(r, "worldID")
+	world, err := h.worlds.GetByID(r.Context(), worldID)
+	if err != nil {
+		writeError(w, http.StatusNotFound, "world not found")
+		return
+	}
+	writeJSON(w, http.StatusOK, world)
+}
+
+// Update handles POST /api/{worldID}
+func (h *WorldHandler) Update(w http.ResponseWriter, r *http.Request) {
+	worldID := chi.URLParam(r, "worldID")
+
+	var req models.UpdateWorldRequest
+	if err := decodeJSON(r, &req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid request body")
+		return
+	}
+
+	world, err := h.worlds.Update(r.Context(), worldID, &req)
+	if err != nil {
+		writeError(w, http.StatusNotFound, "world not found or nothing to update")
+		return
+	}
+	writeJSON(w, http.StatusOK, world)
+}

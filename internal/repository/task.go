@@ -1,0 +1,51 @@
+package repository
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/Codecon-2026/vibekodery/internal/models"
+)
+
+type TaskRepository struct {
+	pool *pgxpool.Pool
+}
+
+func NewTaskRepository(pool *pgxpool.Pool) *TaskRepository {
+	return &TaskRepository{pool: pool}
+}
+
+// GetRandom picks a random task from the given quest, returning the answer for internal use only.
+func (r *TaskRepository) GetRandom(ctx context.Context, questID string) (*models.Task, error) {
+	const q = `
+		SELECT id, quest_id, question, answer, options, created_at, updated_at
+		FROM tasks
+		WHERE quest_id = $1
+		ORDER BY random()
+		LIMIT 1`
+
+	t := &models.Task{}
+	err := r.pool.QueryRow(ctx, q, questID).
+		Scan(&t.ID, &t.QuestID, &t.Question, &t.Answer, &t.Options, &t.CreatedAt, &t.UpdatedAt)
+	if err != nil {
+		return nil, fmt.Errorf("TaskRepository.GetRandom: %w", err)
+	}
+	return t, nil
+}
+
+// GetByID fetches a task including its answer (for answer checking).
+func (r *TaskRepository) GetByID(ctx context.Context, taskID string) (*models.Task, error) {
+	const q = `
+		SELECT id, quest_id, question, answer, options, created_at, updated_at
+		FROM tasks WHERE id = $1`
+
+	t := &models.Task{}
+	err := r.pool.QueryRow(ctx, q, taskID).
+		Scan(&t.ID, &t.QuestID, &t.Question, &t.Answer, &t.Options, &t.CreatedAt, &t.UpdatedAt)
+	if err != nil {
+		return nil, fmt.Errorf("TaskRepository.GetByID: %w", err)
+	}
+	return t, nil
+}

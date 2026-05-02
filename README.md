@@ -1,29 +1,13 @@
 # API Documentation
 
-This document provides the JSON contracts for the API endpoints based on the `README.md` structure and the database schema in `migrations/000001_init.up.sql`.
+This document provides the JSON contracts for all API endpoints.
+Auth endpoints use `POST` (not `GET`). All protected routes require a `Bearer` JWT token in the `Authorization` header.
+
+---
 
 ## Authentication
 
-### `GET /api/auth/login`
-Authenticates a user and returns a token. Note: Typically, login is handled via `POST`, but documented as `GET` in the README.
-
-**Request Body (if POST) or Query Params (if GET):**
-```json
-{
-  "username": "testuser",
-  "password": "securepassword"
-}
-```
-
-**Response:**
-```json
-{
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-}
-```
-
 ### `POST /api/auth/register`
-*(Documented as GET in README, but conventionally a POST)*
 Registers a new user.
 
 **Request Body:**
@@ -46,12 +30,36 @@ Registers a new user.
 }
 ```
 
+---
+
+### `POST /api/auth/login`
+Authenticates a user and returns a JWT token.
+
+**Request Body:**
+```json
+{
+  "username": "testuser",
+  "password": "securepassword"
+}
+```
+
+**Response (200 OK):**
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+
+---
+
 ## Users
+
+> All routes below require `Authorization: Bearer <token>` header.
 
 ### `GET /api/user`
 Retrieves the currently authenticated user's profile.
 
-**Response:**
+**Response (200 OK):**
 ```json
 {
   "id": "123e4567-e89b-12d3-a456-426614174000",
@@ -62,55 +70,88 @@ Retrieves the currently authenticated user's profile.
 }
 ```
 
+---
+
 ## Worlds
 
-### `GET /api/{world-id}`
-Retrieves a specific world. 
+### `POST /api/worlds`
+Creates a new world for the authenticated user.
 
-**Response:**
+**Request Body:**
+```json
+{
+  "name": "Fantasy Realm",
+  "description": "A world full of magic and dragons.",
+  "tags": ["fantasy", "magic"]
+}
+```
+
+**Response (201 Created):**
 ```json
 {
   "id": "123e4567-e89b-12d3-a456-426614174000",
   "user_id": "123e4567-e89b-12d3-a456-426614174000",
   "name": "Fantasy Realm",
   "description": "A world full of magic and dragons.",
-  "tags": ["fantasy", "magic", "dragons"],
+  "tags": ["fantasy", "magic"],
   "created_at": "2026-05-02T12:00:00Z",
   "updated_at": "2026-05-02T12:00:00Z"
 }
 ```
 
-### `POST /api/{world-id}/`
-Updates an existing world (or creates one, assuming standard REST semantics).
+---
+
+### `GET /api/{worldID}`
+Retrieves a specific world by ID.
+
+**Response (200 OK):**
+```json
+{
+  "id": "123e4567-e89b-12d3-a456-426614174000",
+  "user_id": "123e4567-e89b-12d3-a456-426614174000",
+  "name": "Fantasy Realm",
+  "description": "A world full of magic and dragons.",
+  "tags": ["fantasy", "magic"],
+  "created_at": "2026-05-02T12:00:00Z",
+  "updated_at": "2026-05-02T12:00:00Z"
+}
+```
+
+---
+
+### `POST /api/{worldID}`
+Updates an existing world.
 
 **Request Body:**
 ```json
 {
   "name": "Fantasy Realm Updated",
   "description": "A world full of magic and dragons, updated.",
-  "tags": ["fantasy", "magic", "dragons", "updated"]
+  "tags": ["fantasy", "magic", "dragons"]
 }
 ```
 
-**Response:**
+**Response (200 OK):**
 ```json
 {
   "id": "123e4567-e89b-12d3-a456-426614174000",
   "user_id": "123e4567-e89b-12d3-a456-426614174000",
   "name": "Fantasy Realm Updated",
   "description": "A world full of magic and dragons, updated.",
-  "tags": ["fantasy", "magic", "dragons", "updated"],
+  "tags": ["fantasy", "magic", "dragons"],
   "created_at": "2026-05-02T12:00:00Z",
   "updated_at": "2026-05-02T12:05:00Z"
 }
 ```
 
+---
+
 ## Theory
 
-### `GET /api/{world-id}/theory`
-Retrieves all theories associated with a specific world.
+### `GET /api/{worldID}/theory`
+Retrieves all theories for a world.
 
-**Response:**
+**Response (200 OK):**
 ```json
 [
   {
@@ -125,8 +166,10 @@ Retrieves all theories associated with a specific world.
 ]
 ```
 
-### `POST /api/{world-id}/theory/`
-Creates a new theory for the specified world.
+---
+
+### `POST /api/{worldID}/theory`
+Creates a new theory for a world.
 
 **Request Body:**
 ```json
@@ -137,15 +180,16 @@ Creates a new theory for the specified world.
 }
 ```
 
-**Response (201 Created):**
-*(Returns the created theory object as in the GET response)*
+**Response (201 Created):** *(same shape as a single theory object above)*
+
+---
 
 ## Biomes
 
-### `GET /api/{world-id}/biomes`
-Retrieves all biomes for a specific world.
+### `GET /api/{worldID}/biomes`
+Retrieves all biomes for a world.
 
-**Response:**
+**Response (200 OK):**
 ```json
 [
   {
@@ -159,8 +203,10 @@ Retrieves all biomes for a specific world.
 ]
 ```
 
-### `POST /api/{world-id}/biomes/`
-Creates a new biome in the specified world.
+---
+
+### `POST /api/{worldID}/biomes`
+Creates a new biome in a world.
 
 **Request Body:**
 ```json
@@ -170,21 +216,23 @@ Creates a new biome in the specified world.
 }
 ```
 
-**Response (201 Created):**
-*(Returns the created biome object)*
+**Response (201 Created):** *(same shape as a single biome object above)*
 
-### `GET /api/{world-id}/{biome-id}`
+---
+
+### `GET /api/{worldID}/{biomeID}`
 Retrieves a specific biome by ID.
 
-**Response:**
-*(Returns the single biome object)*
+**Response (200 OK):** *(same shape as a single biome object above)*
+
+---
 
 ## Dungeons
 
-### `GET /api/{world-id}/{biome-id}/dungeons`
-Retrieves all dungeons within a specific biome.
+### `GET /api/{worldID}/{biomeID}/dungeons`
+Retrieves all dungeons within a biome.
 
-**Response:**
+**Response (200 OK):**
 ```json
 [
   {
@@ -198,8 +246,10 @@ Retrieves all dungeons within a specific biome.
 ]
 ```
 
-### `POST /api/{world-id}/{biome-id}/dungeons/`
-Creates a new dungeon within a specific biome.
+---
+
+### `POST /api/{worldID}/{biomeID}/dungeons`
+Creates a new dungeon within a biome.
 
 **Request Body:**
 ```json
@@ -209,28 +259,30 @@ Creates a new dungeon within a specific biome.
 }
 ```
 
-**Response (201 Created):**
-*(Returns the created dungeon object)*
+**Response (201 Created):** *(same shape as a single dungeon object above)*
 
-### `GET /api/{world-id}/{biome-id}/{dungeon-id}`
+---
+
+### `GET /api/{worldID}/{biomeID}/{dungeonID}`
 Retrieves a specific dungeon by ID.
 
-**Response:**
-*(Returns the single dungeon object)*
+**Response (200 OK):** *(same shape as a single dungeon object above)*
+
+---
 
 ## Quests
 
-### `GET /api/{world-id}/{biome-id}/{dungeon-id}/quests`
-Retrieves all quests for a specific dungeon.
+### `GET /api/{worldID}/{biomeID}/{dungeonID}/quests`
+Retrieves all quests for a dungeon.
 
-**Response:**
+**Response (200 OK):**
 ```json
 [
   {
     "id": "123e4567-e89b-12d3-a456-426614174004",
     "dungeon_id": "123e4567-e89b-12d3-a456-426614174003",
     "name": "Slay the Goblin King",
-    "description": "Find and defeat the Goblin King at the end of the cave.",
+    "description": "Find and defeat the Goblin King.",
     "difficulty": 5,
     "enemies": 15,
     "created_at": "2026-05-02T12:00:00Z",
@@ -239,28 +291,31 @@ Retrieves all quests for a specific dungeon.
 ]
 ```
 
-### `POST /api/{world-id}/{biome-id}/{dungeon-id}/quests/`
-Creates a new quest for a specific dungeon.
+---
+
+### `POST /api/{worldID}/{biomeID}/{dungeonID}/quests`
+Creates a new quest for a dungeon.
 
 **Request Body:**
 ```json
 {
   "name": "Slay the Goblin King",
-  "description": "Find and defeat the Goblin King at the end of the cave.",
+  "description": "Find and defeat the Goblin King.",
   "difficulty": 5,
   "enemies": 15
 }
 ```
 
-**Response (201 Created):**
-*(Returns the created quest object)*
+**Response (201 Created):** *(same shape as a single quest object above)*
 
-## Tasks (Random Encounters / Puzzles)
+---
 
-### `GET /api/{world-id}/{biome-id}/{dungeon-id}/{quest-id}/random-task`
-Retrieves a randomly selected task for the given quest.
+## Tasks
 
-**Response:**
+### `GET /api/{worldID}/{biomeID}/{dungeonID}/{questID}/random-task`
+Returns a randomly selected task for the quest. The `answer` field is **never** included in the response.
+
+**Response (200 OK):**
 ```json
 {
   "id": "123e4567-e89b-12d3-a456-426614174005",
@@ -271,10 +326,11 @@ Retrieves a randomly selected task for the given quest.
   "updated_at": "2026-05-02T12:00:00Z"
 }
 ```
-*(Note: The `answer` field is excluded from the response to prevent cheating).*
 
-### `POST /api/{world-id}/{biome-id}/{dungeon-id}/{quest-id}/{task-id}/answer`
-Submits an answer to a specific task.
+---
+
+### `POST /api/{worldID}/{biomeID}/{dungeonID}/{questID}/{taskID}/answer`
+Submits an answer for a task. Comparison is case-insensitive and trims whitespace.
 
 **Request Body:**
 ```json
@@ -283,11 +339,18 @@ Submits an answer to a specific task.
 }
 ```
 
-**Response:**
+**Response (200 OK):**
 ```json
 {
   "correct": true,
   "message": "Correct! You may proceed."
 }
 ```
-*(If incorrect, `"correct": false`)*
+
+If incorrect:
+```json
+{
+  "correct": false,
+  "message": "Incorrect. Try again."
+}
+```
