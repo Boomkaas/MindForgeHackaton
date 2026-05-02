@@ -9,6 +9,7 @@ import MapView from './MapView'
 import QuestPanel from './QuestPanel'
 import FightPage from './FightPage'
 import AuthPage from './AuthPage'
+import StatsPage from './StatsPage'
 
 // ─── Enriched types ───────────────────────────────────────────────────────────
 
@@ -38,6 +39,46 @@ export interface GridMap {
   tiles: Tile[][];
 }
 
+// ─── Stats ────────────────────────────────────────────────────────────────────
+
+export interface SessionStats {
+  totalAnswered: number
+  totalCorrect: number
+  totalWrong: number
+  xpEarned: number
+  hpLost: number
+  questsCompleted: number
+  // per-quest history
+  history: HistoryEntry[]
+}
+
+export interface HistoryEntry {
+  questName: string
+  dungeonName: string
+  correct: boolean
+  timestamp: number
+}
+
+const STATS_KEY = 'vk_stats'
+
+export function loadStats(): SessionStats {
+  try {
+    const raw = localStorage.getItem(STATS_KEY)
+    if (raw) return JSON.parse(raw) as SessionStats
+  } catch { /* ignore */ }
+  return { totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [] }
+}
+
+export function saveStats(s: SessionStats) {
+  try { localStorage.setItem(STATS_KEY, JSON.stringify(s)) } catch { /* ignore */ }
+}
+
+export function resetStats() {
+  try { localStorage.removeItem(STATS_KEY) } catch { /* ignore */ }
+}
+
+// ─── Map scanning ─────────────────────────────────────────────────────────────
+
 async function scanMapImage(): Promise<GridMap> {
   const COLS = 50;
   const ROWS = 50;
@@ -51,8 +92,7 @@ async function scanMapImage(): Promise<GridMap> {
       canvas.height = ROWS;
       const ctx = canvas.getContext('2d');
       if (!ctx) return resolve({ cols: COLS, rows: ROWS, tiles: [] });
-      
-      // Draw image scaled down to 50x50 to sample grid points
+
       ctx.drawImage(img, 0, 0, COLS, ROWS);
       const imgData = ctx.getImageData(0, 0, COLS, ROWS).data;
 
@@ -64,42 +104,36 @@ async function scanMapImage(): Promise<GridMap> {
           const r = imgData[i];
           const g = imgData[i+1];
           const b = imgData[i+2];
-          
-          let biomeIdx = -1; // Default water
 
-          // Simple heuristic based on RGB values
+          let biomeIdx = -1;
+
           if (b > r + 15 && b > g + 15) {
-            biomeIdx = -1; // Water (Blue dominates)
+            biomeIdx = -1;
           } else if (r > 200 && g > 200 && b > 200) {
-            biomeIdx = 2; // Ice (White/very bright)
+            biomeIdx = 2;
           } else if (r > 150 && g > 150 && b < 100) {
-            biomeIdx = 1; // Desert (Yellow/Sand)
+            biomeIdx = 1;
           } else if (r > g && b > g && r > 100 && b > 100) {
-            biomeIdx = 5; // Magic (Purple/Magenta)
+            biomeIdx = 5;
           } else if (r > g + 20 && r > b + 20) {
-            biomeIdx = 3; // Volcano (Reddish)
+            biomeIdx = 3;
           } else if (r < 80 && g < 80 && b < 80) {
-            biomeIdx = 3; // Volcano (Dark basalt)
+            biomeIdx = 3;
           } else if (g > r && g > b) {
-             if (g > 100) biomeIdx = 0; // Forest
-             else biomeIdx = 4; // Jungle (Dark green)
+             if (g > 100) biomeIdx = 0;
+             else biomeIdx = 4;
           } else {
-             biomeIdx = 0; // Fallback Land
+             biomeIdx = 0;
           }
 
-          row.push({
-            x, y,
-            biomeIdx,
-            decor: 0 // Decor is not used in this image-based background
-          });
+          row.push({ x, y, biomeIdx, decor: 0 });
         }
         grid.push(row);
       }
       resolve({ cols: COLS, rows: ROWS, tiles: grid });
     };
-    
+
     img.onerror = () => {
-       // Fallback empty grid if image fails
        const grid: Tile[][] = [];
        for(let i=0; i<ROWS; i++) {
          const row: Tile[] = [];
@@ -123,38 +157,37 @@ const WORLD_COLORS = [
 // ─── Discord-style World Sidebar ──────────────────────────────────────────────
 
 interface WorldSidebarProps {
-  worlds:  World[]
-  current: World | null
+  worlds:   World[]
+  current:  World | null
   onSelect: (w: World) => void
+  activeTab: 'map' | 'stats'
+  onTabChange: (t: 'map' | 'stats') => void
 }
 
-function WorldSidebar({ worlds, current, onSelect }: WorldSidebarProps) {
+function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: WorldSidebarProps) {
   return (
     <aside className="world-sidebar" aria-label="World selector">
       <div className="world-sidebar__logo">⚔</div>
       <div className="world-sidebar__divider" />
 
       {worlds.map((w, i) => {
-        const isActive = current?.id === w.id
+        const isActive = current?.id === w.id && activeTab === 'map'
+        const initials = w.name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase()
         const color    = WORLD_COLORS[i % WORLD_COLORS.length]
 
         return (
           <div className="world-sidebar__item" key={w.id}>
-            {/* Active pill */}
             <span className={`world-sidebar__pill${isActive ? ' active' : ''}`} />
-
             <button
               className={`world-sidebar__icon${isActive ? ' active' : ''}`}
               style={{ background: color }}
-              onClick={() => onSelect(w)}
+              onClick={() => { onSelect(w); onTabChange('map') }}
               title={w.name}
               aria-label={`Switch to ${w.name}`}
               id={`world-btn-${w.id}`}
             >
-              {w.name}
+              {initials}
             </button>
-
-            {/* Tooltip */}
             <div className="world-sidebar__tooltip">
               <strong>{w.name}</strong>
               <span>⚔ {w.character_xp} xp</span>
@@ -163,6 +196,26 @@ function WorldSidebar({ worlds, current, onSelect }: WorldSidebarProps) {
           </div>
         )
       })}
+
+      <div className="world-sidebar__divider" />
+
+      {/* Stats tab */}
+      <div className="world-sidebar__item">
+        <span className={`world-sidebar__pill${activeTab === 'stats' ? ' active' : ''}`} />
+        <button
+          className={`world-sidebar__icon world-sidebar__stats-btn${activeTab === 'stats' ? ' active' : ''}`}
+          onClick={() => onTabChange('stats')}
+          title="Statistics"
+          aria-label="View statistics"
+          id="sidebar-stats-btn"
+        >
+          📊
+        </button>
+        <div className="world-sidebar__tooltip">
+          <strong>Statistics</strong>
+          <span>Your progress overview</span>
+        </div>
+      </div>
 
       <div className="world-sidebar__divider" />
 
@@ -181,6 +234,7 @@ function WorldSidebar({ worlds, current, onSelect }: WorldSidebarProps) {
 
 export default function App() {
   const [hasToken, setHasToken] = useState(() => !!sessionStorage.getItem('vk_token'))
+  const [activeTab, setActiveTab] = useState<'map' | 'stats'>('map')
   const [worlds, setWorlds]           = useState<World[]>([])
   const [world, setWorld]             = useState<World | null>(null)
   const [biomes, setBiomes]           = useState<Biome[]>([])
@@ -193,6 +247,36 @@ export default function App() {
   const [error, setError]             = useState<string | null>(null)
   const [fightQuest, setFightQuest]   = useState<QuestWithTask | null>(null)
 
+  // ── Stats ─────────────────────────────────────────────────────────────────
+  const [stats, setStats] = useState<SessionStats>(loadStats)
+
+  function recordRound(correct: boolean, quest: QuestWithTask, dungeon: DungeonWithContext, xp: number, hp: number) {
+    setStats(prev => {
+      const next: SessionStats = {
+        totalAnswered: prev.totalAnswered + 1,
+        totalCorrect: prev.totalCorrect + (correct ? 1 : 0),
+        totalWrong: prev.totalWrong + (correct ? 0 : 1),
+        xpEarned: prev.xpEarned + xp,
+        hpLost: prev.hpLost + hp,
+        questsCompleted: prev.questsCompleted,
+        history: [
+          { questName: quest.name, dungeonName: dungeon.name, correct, timestamp: Date.now() },
+          ...prev.history,
+        ].slice(0, 100),
+      }
+      saveStats(next)
+      return next
+    })
+  }
+
+  function recordQuestComplete() {
+    setStats(prev => {
+      const next = { ...prev, questsCompleted: prev.questsCompleted + 1 }
+      saveStats(next)
+      return next
+    })
+  }
+
   // ── Load biomes + dungeons for a world ────────────────────────────────────
   const loadWorld = useCallback(async (w: World) => {
     setWorld(w)
@@ -204,17 +288,17 @@ export default function App() {
 
     const bs = await fetchBiomes(w.id)
     setBiomes(bs)
-    
+
     const grid = await scanMapImage()
     setGridMap(grid)
 
     const groups = await Promise.all(
       bs.map(b => fetchDungeons(w.id, b.id))
     )
-    
+
     const placed: DungeonWithContext[] = []
     const availTiles = new Map<number, Tile[]>()
-    
+
     for (let y = 0; y < grid.rows; y++) {
       for (let x = 0; x < grid.cols; x++) {
         const t = grid.tiles[y][x];
@@ -227,12 +311,12 @@ export default function App() {
 
     groups.forEach((group, biomeIdx) => {
       const bTiles = availTiles.get(biomeIdx % 6) || [];
-      bTiles.sort(() => Math.random() - 0.5); // Shuffle safe tiles
-      
+      bTiles.sort(() => Math.random() - 0.5);
+
       group.forEach((d, i) => {
         const t = bTiles[i % bTiles.length];
         if (t) {
-           t.decor = 0; // Clear any decoration
+           t.decor = 0;
            placed.push({
              ...d,
              biome: bs[biomeIdx],
@@ -244,7 +328,7 @@ export default function App() {
         }
       })
     })
-    
+
     setDungeons(placed)
   }, [])
 
@@ -289,8 +373,6 @@ export default function App() {
     }
   }, [selDungeon])
 
-  const visibleDungeons = dungeons
-
   if (!hasToken) {
     return <AuthPage onAuthSuccess={() => setHasToken(true)} />
   }
@@ -308,7 +390,13 @@ export default function App() {
     <div className="shell">
 
       {/* ── Discord-style world sidebar ──────────────────────────────────── */}
-      <WorldSidebar worlds={worlds} current={world} onSelect={loadWorld} />
+      <WorldSidebar
+        worlds={worlds}
+        current={world}
+        onSelect={loadWorld}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+      />
 
       {/* ── Main column ─────────────────────────────────────────────────── */}
       <div className="main-col">
@@ -318,7 +406,7 @@ export default function App() {
           <div className="topbar__left">
             <span className="topbar__logo">⚔ MINDFORGE</span>
             <div className="topbar__sep" />
-            {world && (
+            {world && activeTab === 'map' && (
               <div className="topbar__world-info">
                 <span className="topbar__world-name">{world.name}</span>
                 <div className="topbar__stats">
@@ -329,26 +417,40 @@ export default function App() {
                 </div>
               </div>
             )}
+            {activeTab === 'stats' && (
+              <span className="topbar__world-name" style={{ color: 'var(--gold)' }}>📊 Statistics</span>
+            )}
           </div>
-
         </header>
 
         {/* Content */}
         <main className="content">
-          <MapView
-            dungeons={visibleDungeons}
-            biomes={biomes}
-            gridMap={gridMap}
-            selectedDungeon={selDungeon}
-            onSelectDungeon={(d: DungeonWithContext | null) => setSelDungeon(d)}
-          />
-          <QuestPanel
-            dungeon={selDungeon}
-            quests={quests}
-            loading={questsLoading}
-            onQuestClick={loadTask}
-            onFightQuest={setFightQuest}
-          />
+          {activeTab === 'map' ? (
+            <>
+              <MapView
+                dungeons={dungeons}
+                biomes={biomes}
+                gridMap={gridMap}
+                selectedDungeon={selDungeon}
+                onSelectDungeon={(d: DungeonWithContext | null) => setSelDungeon(d)}
+              />
+              <QuestPanel
+                dungeon={selDungeon}
+                quests={quests}
+                loading={questsLoading}
+                onQuestClick={loadTask}
+                onFightQuest={setFightQuest}
+              />
+            </>
+          ) : (
+            <StatsPage
+              stats={stats}
+              onReset={() => {
+                resetStats()
+                setStats({ totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [] })
+              }}
+            />
+          )}
         </main>
 
       </div>
@@ -364,10 +466,24 @@ export default function App() {
           charHp={world.character_current_health}
           charMaxHp={world.character_max_health}
           charXp={world.character_xp}
-          onClose={() => setFightQuest(null)}
+          onClose={() => {
+            setFightQuest(null)
+            // Re-fetch world to get updated stats from server
+            fetchWorlds().then(ws => {
+              const updated = ws.find(w => w.id === world.id)
+              if (updated) setWorld(updated)
+            }).catch(() => {})
+          }}
           onStatUpdate={(hp, xp) => {
             setWorld(prev => prev ? { ...prev, character_current_health: hp, character_xp: xp } : prev)
           }}
+          onRoundResult={(correct) => {
+            if (selDungeon && fightQuest) {
+              // We don't have xp/hp delta here directly — track via state update
+              recordRound(correct, fightQuest, selDungeon, correct ? 100 : 0, correct ? 0 : 10)
+            }
+          }}
+          onVictory={recordQuestComplete}
         />
       )}
     </div>

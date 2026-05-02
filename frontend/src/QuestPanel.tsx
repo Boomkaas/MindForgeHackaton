@@ -2,6 +2,9 @@
 
 import { useState } from 'react'
 import type { DungeonWithContext, QuestWithTask } from './App'
+import ReactMarkdown from 'react-markdown'
+import remarkMath from 'remark-math'
+import rehypeKatex from 'rehype-katex'
 
 interface Props {
   dungeon: DungeonWithContext | null
@@ -45,8 +48,17 @@ export default function QuestPanel({ dungeon, quests, loading, onQuestClick, onF
         <div className="quest-panel__sub">
           {dungeon.biome.name} · {quests.length} quest{quests.length !== 1 ? 's' : ''}
         </div>
-        <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 6, lineHeight: 1.5 }}>
-          {dungeon.description}
+        {/* ── LaTeX-rendered dungeon description ── */}
+        <div className="quest-panel__desc-md">
+          <ReactMarkdown
+            remarkPlugins={[remarkMath]}
+            rehypePlugins={[rehypeKatex]}
+            components={{
+              p: ({ node: _node, ...props }) => <span className="quest-panel__desc-para" {...props} />,
+            }}
+          >
+            {dungeon.description}
+          </ReactMarkdown>
         </div>
       </div>
 
@@ -85,7 +97,20 @@ export default function QuestPanel({ dungeon, quests, loading, onQuestClick, onF
                 onClick={toggle}
               >
                 <div className="quest-card__name">{q.name}</div>
-                <div className="quest-card__desc">{q.description}</div>
+
+                {/* ── LaTeX-rendered quest description ── */}
+                <div className="quest-card__desc quest-card__desc--md">
+                  <ReactMarkdown
+                    remarkPlugins={[remarkMath]}
+                    rehypePlugins={[rehypeKatex]}
+                    components={{
+                      p: ({ node: _node, ...props }) => <span {...props} />,
+                    }}
+                  >
+                    {q.description}
+                  </ReactMarkdown>
+                </div>
+
                 <div className="quest-meta">
                   <Stars n={q.difficulty} />
                   {q.enemies > 0 && (
@@ -110,8 +135,6 @@ export default function QuestPanel({ dungeon, quests, loading, onQuestClick, onF
                   ⚔ Fight!
                 </button>
               </div>
-
-
             </div>
           )
         })}
