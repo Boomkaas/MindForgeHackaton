@@ -1079,6 +1079,7 @@
     "question": "What was the main system that replaced the putting-out system?", "answer": "The factory system", "options": ["The guild system", "The factory system", "The manorial system", "The sharecropping system"]
   },
   {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
     "question": "Determine convergence of $\\sum_{n=1}^\\infty \\dfrac{n^n}{e^n}$.", "answer": "Diverges", "options": ["Converges absolutely", "Converges conditionally", "Diverges", "Inconclusive"]
   },
   {
