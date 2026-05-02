@@ -1052,6 +1052,62 @@ html, body, #root {
   opacity: .4;
 }
 
+/* ─── Text Input for non-multiple-choice tasks ─── */
+.fight-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 500px;
+  animation: slidedown .3s ease;
+}
+.fight-text-input {
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+  transition: all .2s;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.5);
+}
+.fight-text-input:focus {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 20px rgba(201,168,76,.15), inset 0 2px 10px rgba(0,0,0,.5);
+  background: var(--bg-card-hover);
+}
+.fight-text-input--correct {
+  border-color: #50c878 !important;
+  color: #70e898 !important;
+  box-shadow: 0 0 20px rgba(80,200,120,.2) !important;
+}
+.fight-text-input--wrong {
+  border-color: var(--ember) !important;
+  color: var(--ember) !important;
+}
+.fight-input-strike {
+  min-width: 160px;
+  margin-top: 0;
+}
+.fight-input-correct-reveal {
+  font-size: 14px;
+  color: var(--text-muted);
+  letter-spacing: .5px;
+  background: rgba(0,0,0,.3);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+.gold-text {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
 /* ─── General fight buttons ──────────────────────────────────────────────────── */
 .fight-btn {
   padding: 12px 32px;
