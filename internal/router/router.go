@@ -40,7 +40,8 @@ func New(
 		// User
 		r.Get("/api/user", userH.GetMe)
 
-		// Worlds – creation endpoint
+		// Worlds – list and create
+		r.Get("/api/worlds", worldH.List)
 		r.Post("/api/worlds", worldH.Create)
 
 		// World CRUD by ID
