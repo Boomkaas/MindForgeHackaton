@@ -88,34 +88,7 @@ const BIOME_COORDINATES: Record<number, {x: number, y: number}[]> = {
   5: [{x: 52, y: 12}, {x: 12, y: 92}]                                // Islands
 };
 
-const REGIONS_POLY = [
-  // 0: Forest (Left green area)
-  [[8, 38], [30, 42], [32, 60], [18, 70], [8, 65]],
-  // 1: Desert (Top middle yellow area)
-  [[35, 12], [55, 12], [58, 40], [40, 45], [35, 28]],
-  // 2: Ice (Top left grey area)
-  [[12, 10], [28, 10], [30, 25], [12, 22]],
-  // 3: Right Side Landmass (Shifted away from edges)
-  [[65, 18], [88, 18], [90, 72], [75, 70], [65, 50]],
-  // 4: Bottom Middle Plains (Shifted away from water)
-  [[40, 58], [52, 58], [62, 75], [55, 90], [40, 90]],
-  // 5: Islands (Small points only)
-  [[48, 8], [53, 8], [53, 16], [48, 16]],
-  [[14, 88], [20, 88], [20, 95], [14, 95]]
-];
-
-function pointInPolygon(px: number, py: number, poly: number[][]) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    let xi = poly[i][0], yi = poly[i][1];
-    let xj = poly[j][0], yj = poly[j][1];
-    let intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi);
-    if (intersect) inside = !inside;
-  }
-  return inside;
-}
-
-function generateGrid(): GridMap {
+async function scanMapImage(): Promise<GridMap> {
   const COLS = 50;
   const ROWS = 50;
   return new Promise((resolve) => {
@@ -186,6 +159,15 @@ function generateGrid(): GridMap {
        resolve({ cols: COLS, rows: ROWS, tiles: grid });
     };
   });
+}
+
+// Simple hash for deterministic placement
+function getStringHash(str: string): number {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return Math.abs(hash);
 }
 
 // Palette for world icon backgrounds
@@ -354,12 +336,27 @@ export default function App() {
 
     groups.forEach((group, biomeIdx) => {
       const bTiles = availTiles.get(biomeIdx % 6) || [];
-      bTiles.sort(() => Math.random() - 0.5); // Shuffle safe tiles
+      const coords = BIOME_COORDINATES[biomeIdx % 6] || [];
       
       group.forEach((d, i) => {
-        const t = bTiles[i % bTiles.length];
-        if (t) {
-           t.decor = 0; // Clear any decoration
+        // Try to use hardcoded coordinates first
+        let mapX = 0;
+        let mapY = 0;
+
+        if (coords[i]) {
+          mapX = coords[i].x;
+          mapY = coords[i].y;
+        } else {
+          // Fallback to deterministic hash if we run out of hardcoded coords
+          const hash = getStringHash(d.name + i);
+          const t = bTiles[hash % bTiles.length];
+          if (t) {
+            mapX = t.x * 2 + 1;
+            mapY = t.y * 2 + 1;
+          }
+        }
+        
+        if (mapX > 0) {
            placed.push({
              ...d,
              biome: bs[biomeIdx],
