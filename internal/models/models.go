@@ -13,13 +13,16 @@ type User struct {
 }
 
 type World struct {
-	ID          string    `json:"id"`
-	UserID      string    `json:"user_id"`
-	Name        string    `json:"name"`
-	Description string    `json:"description"`
-	Tags        []string  `json:"tags"`
-	CreatedAt   time.Time `json:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at"`
+	ID                    string    `json:"id"`
+	UserID                string    `json:"user_id"`
+	Name                  string    `json:"name"`
+	Description           string    `json:"description"`
+	Tags                  []string  `json:"tags"`
+	CharacterXP           int       `json:"character_xp"`
+	CharacterMaxHealth    int       `json:"character_max_health"`
+	CharacterCurrentHealth int      `json:"character_current_health"`
+	CreatedAt             time.Time `json:"created_at"`
+	UpdatedAt             time.Time `json:"updated_at"`
 }
 
 type Theory struct {
@@ -128,8 +131,12 @@ type AnswerRequest struct {
 }
 
 type AnswerResponse struct {
-	Correct bool   `json:"correct"`
-	Message string `json:"message"`
+	Correct               bool   `json:"correct"`
+	Message               string `json:"message"`
+	XPGained              int    `json:"xp_gained"`
+	HealthLost            int    `json:"health_lost"`
+	CharacterXP           int    `json:"character_xp"`
+	CharacterCurrentHealth int   `json:"character_current_health"`
 }
 
 type ErrorResponse struct {

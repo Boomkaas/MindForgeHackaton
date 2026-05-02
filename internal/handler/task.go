@@ -10,12 +10,18 @@ import (
 	"github.com/Codecon-2026/vibekodery/internal/repository"
 )
 
+const (
+	xpPerCorrectAnswer    = 100
+	healthPerWrongAnswer  = 10
+)
+
 type TaskHandler struct {
-	tasks *repository.TaskRepository
+	tasks  *repository.TaskRepository
+	worlds *repository.WorldRepository
 }
 
-func NewTaskHandler(tasks *repository.TaskRepository) *TaskHandler {
-	return &TaskHandler{tasks: tasks}
+func NewTaskHandler(tasks *repository.TaskRepository, worlds *repository.WorldRepository) *TaskHandler {
+	return &TaskHandler{tasks: tasks, worlds: worlds}
 }
 
 // RandomTask handles GET /api/{worldID}/{biomeID}/{dungeonID}/{questID}/random-task
@@ -31,8 +37,11 @@ func (h *TaskHandler) RandomTask(w http.ResponseWriter, r *http.Request) {
 }
 
 // Answer handles POST /api/{worldID}/{biomeID}/{dungeonID}/{questID}/{taskID}/answer
+// Correct answer: +100 XP to the world's character.
+// Wrong answer:   -10 health from the world's character (clamped to 0).
 func (h *TaskHandler) Answer(w http.ResponseWriter, r *http.Request) {
-	taskID := chi.URLParam(r, "taskID")
+	worldID := chi.URLParam(r, "worldID")
+	taskID  := chi.URLParam(r, "taskID")
 
 	var req models.AnswerRequest
 	if err := decodeJSON(r, &req); err != nil {
@@ -51,11 +60,31 @@ func (h *TaskHandler) Answer(w http.ResponseWriter, r *http.Request) {
 	}
 
 	correct := strings.EqualFold(strings.TrimSpace(req.Answer), strings.TrimSpace(task.Answer))
+
 	resp := models.AnswerResponse{Correct: correct}
+
 	if correct {
-		resp.Message = "Correct! You may proceed."
+		resp.Message  = "Correct! You may proceed."
+		resp.XPGained = xpPerCorrectAnswer
+
+		updated, err := h.worlds.AddXP(r.Context(), worldID, xpPerCorrectAnswer)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to update character XP")
+			return
+		}
+		resp.CharacterXP            = updated.CharacterXP
+		resp.CharacterCurrentHealth = updated.CharacterCurrentHealth
 	} else {
-		resp.Message = "Incorrect. Try again."
+		resp.Message    = "Incorrect. Try again."
+		resp.HealthLost = healthPerWrongAnswer
+
+		updated, err := h.worlds.TakeDamage(r.Context(), worldID, healthPerWrongAnswer)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to update character health")
+			return
+		}
+		resp.CharacterXP            = updated.CharacterXP
+		resp.CharacterCurrentHealth = updated.CharacterCurrentHealth
 	}
 
 	writeJSON(w, http.StatusOK, resp)
