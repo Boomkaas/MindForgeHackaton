@@ -38,55 +38,77 @@ export interface GridMap {
   tiles: Tile[][];
 }
 
-const REGIONS_POLY = [
-  "50,5 72,8 88,28 65,42 50,48 44,28 25,15",
-  "88,28 96,48 85,75 58,62 50,48 65,42",
-  "85,75 70,92 45,95 20,85 36,68 58,62",
-  "20,85 4,60 12,35 32,45 36,68",
-  "25,15 44,28 32,45 12,35",
-  "44,28 50,48 58,62 36,68 32,45"
-].map(p => p.split(' ').map(c => c.split(',').map(Number)));
-
-function pointInPolygon(px: number, py: number, poly: number[][]) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    let xi = poly[i][0], yi = poly[i][1];
-    let xj = poly[j][0], yj = poly[j][1];
-    let intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi);
-    if (intersect) inside = !inside;
-  }
-  return inside;
-}
-
-function generateGrid(): GridMap {
+async function scanMapImage(): Promise<GridMap> {
   const COLS = 50;
   const ROWS = 50;
-  const tiles: Tile[][] = [];
-  
-  for (let y = 0; y < ROWS; y++) {
-    const row: Tile[] = [];
-    for (let x = 0; x < COLS; x++) {
-      const px = x * 2 + 1;
-      const py = y * 2 + 1;
-      let biomeIdx = -1;
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.src = '/map.png';
+    img.crossOrigin = 'Anonymous';
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = COLS;
+      canvas.height = ROWS;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return resolve({ cols: COLS, rows: ROWS, tiles: [] });
       
-      for (let i = 0; i < REGIONS_POLY.length; i++) {
-        if (pointInPolygon(px, py, REGIONS_POLY[i])) {
-          biomeIdx = i;
-          break;
+      // Draw image scaled down to 50x50 to sample grid points
+      ctx.drawImage(img, 0, 0, COLS, ROWS);
+      const imgData = ctx.getImageData(0, 0, COLS, ROWS).data;
+
+      const grid: Tile[][] = [];
+      for (let y = 0; y < ROWS; y++) {
+        const row: Tile[] = [];
+        for (let x = 0; x < COLS; x++) {
+          const i = (y * COLS + x) * 4;
+          const r = imgData[i];
+          const g = imgData[i+1];
+          const b = imgData[i+2];
+          
+          let biomeIdx = -1; // Default water
+
+          // Simple heuristic based on RGB values
+          if (b > r + 15 && b > g + 15) {
+            biomeIdx = -1; // Water (Blue dominates)
+          } else if (r > 200 && g > 200 && b > 200) {
+            biomeIdx = 2; // Ice (White/very bright)
+          } else if (r > 150 && g > 150 && b < 100) {
+            biomeIdx = 1; // Desert (Yellow/Sand)
+          } else if (r > g && b > g && r > 100 && b > 100) {
+            biomeIdx = 5; // Magic (Purple/Magenta)
+          } else if (r > g + 20 && r > b + 20) {
+            biomeIdx = 3; // Volcano (Reddish)
+          } else if (r < 80 && g < 80 && b < 80) {
+            biomeIdx = 3; // Volcano (Dark basalt)
+          } else if (g > r && g > b) {
+             if (g > 100) biomeIdx = 0; // Forest
+             else biomeIdx = 4; // Jungle (Dark green)
+          } else {
+             biomeIdx = 0; // Fallback Land
+          }
+
+          row.push({
+            x, y,
+            biomeIdx,
+            decor: 0 // Decor is not used in this image-based background
+          });
         }
+        grid.push(row);
       }
-      
-      let decor = 0;
-      if (biomeIdx !== -1 && Math.random() > 0.8) {
-        decor = Math.floor(Math.random() * 3) + 1; // 1, 2, or 3
-      }
-      
-      row.push({ x, y, biomeIdx, decor });
-    }
-    tiles.push(row);
-  }
-  return { cols: COLS, rows: ROWS, tiles };
+      resolve({ cols: COLS, rows: ROWS, tiles: grid });
+    };
+    
+    img.onerror = () => {
+       // Fallback empty grid if image fails
+       const grid: Tile[][] = [];
+       for(let i=0; i<ROWS; i++) {
+         const row: Tile[] = [];
+         for(let j=0; j<COLS; j++) row.push({x:j, y:i, biomeIdx: -1, decor: 0});
+         grid.push(row);
+       }
+       resolve({ cols: COLS, rows: ROWS, tiles: grid });
+    };
+  });
 }
 
 // Palette for world icon backgrounds
@@ -185,7 +207,7 @@ export default function App() {
     const bs = await fetchBiomes(w.id)
     setBiomes(bs)
     
-    const grid = generateGrid()
+    const grid = await scanMapImage()
     setGridMap(grid)
 
     const groups = await Promise.all(
@@ -206,7 +228,7 @@ export default function App() {
     }
 
     groups.forEach((group, biomeIdx) => {
-      const bTiles = availTiles.get(biomeIdx % REGIONS_POLY.length) || [];
+      const bTiles = availTiles.get(biomeIdx % 6) || [];
       bTiles.sort(() => Math.random() - 0.5); // Shuffle safe tiles
       
       group.forEach((d, i) => {
@@ -219,7 +241,7 @@ export default function App() {
              worldId: w.id,
              mapX: t.x * 2 + 1,
              mapY: t.y * 2 + 1,
-             regionIdx: biomeIdx % REGIONS_POLY.length
+             regionIdx: biomeIdx % 6
            })
         }
       })
