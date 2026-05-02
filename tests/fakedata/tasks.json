@@ -967,7 +967,123 @@
     "question": "Find the Maclaurin series for $e^{-x^2}$.", "answer": "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{n!}$", "options": ["$\\sum_{n=0}^\\infty \\dfrac{x^{2n}}{n!}$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{n!}$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^n}{n!}$", "$\\sum_{n=0}^\\infty \\dfrac{-x^{2n}}{n!}$"]
   },
   {
-    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
-    "question": "What is the coefficient of $x^4$ in the Maclaurin series for $e^x$?", "answer": "$\\dfrac{1}{24}$", "options": ["1", "4", "24", "$\\dfrac{1}{24}$"]
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Pointwise vs Uniform Convergence",
+    "question": "What is the pointwise limit of $f_n(x) = x^n$ on $[0, 1)$?", "answer": "0", "options": ["0", "1", "$\\infty$", "$x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Pointwise vs Uniform Convergence",
+    "question": "Does $f_n(x) = x^n$ converge uniformly on $[0, 1]$?", "answer": "No", "options": ["Yes", "No", "Only at $x=0$", "Only at $x=1$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Pointwise vs Uniform Convergence",
+    "question": "If $f_n \\to f$ uniformly and all $f_n$ are continuous, is $f$ continuous?", "answer": "Yes", "options": ["Yes", "No", "Only if differentiable", "Only on $(0, 1)$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Weierstrass M-Test",
+    "question": "If $|f_n(x)| \\leq M_n$ and $\\sum M_n$ converges, what type of convergence does $\\sum f_n(x)$ exhibit?", "answer": "Uniform and absolute", "options": ["Pointwise only", "Uniform and absolute", "Conditional", "Divergent"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Weierstrass M-Test",
+    "question": "Use the M-Test on $\\sum \\dfrac{\\sin(nx)}{n^2}$. What is a suitable $M_n$?", "answer": "$\\dfrac{1}{n^2}$", "options": ["$\\dfrac{1}{n}$", "$\\dfrac{1}{n^2}$", "$\\sin(n)$", "$n^2$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Weierstrass M-Test",
+    "question": "Does $\\sum \\dfrac{\\cos(nx)}{n^3}$ converge uniformly on $\\mathbb{R}$?", "answer": "Yes", "options": ["Yes", "No", "Only on $[0, \\pi]$", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "The Gradient Vector",
+    "question": "Find $\\nabla f$ for $f(x,y) = x^2 y$.", "answer": "$\\langle 2xy, x^2 \\rangle$", "options": ["$\\langle 2x, y \\rangle$", "$\\langle x^2, 2xy \\rangle$", "$\\langle 2xy, x^2 \\rangle$", "$\\langle 2, 0 \\rangle$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "The Gradient Vector",
+    "question": "Find $f_x$ for $f(x,y) = e^{xy}$.", "answer": "$y e^{xy}$", "options": ["$e^{xy}$", "$x e^{xy}$", "$y e^{xy}$", "$xy e^{xy}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "The Gradient Vector",
+    "question": "What does the gradient vector point towards?", "answer": "The direction of steepest ascent", "options": ["The direction of steepest ascent", "The minimum", "The level curve", "The origin"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "Directional Derivatives",
+    "question": "If $\\nabla f = \\langle 1, 2 \\rangle$ and $\\vec{u} = \\langle \\dfrac{3}{5}, \\dfrac{4}{5} \\rangle$, what is $D_{\\vec{u}}f$?", "answer": "$\\dfrac{11}{5}$", "options": ["3", "$\\dfrac{11}{5}$", "$\\dfrac{3}{5}$", "2"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "Directional Derivatives",
+    "question": "The directional derivative is maximized when the unit vector is in the direction of:", "answer": "The gradient", "options": ["The x-axis", "The origin", "The gradient", "The orthogonal vector"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "Directional Derivatives",
+    "question": "Find $D_{\\vec{u}}f$ if $\\vec{u}$ is orthogonal to $\\nabla f$.", "answer": "0", "options": ["1", "0", "$\\infty$", "$-1$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Double Integrals over Rectangles",
+    "question": "Evaluate $\\iint_R xy \\, dA$ where $R = [0,1] \\times [0,2]$.", "answer": "1", "options": ["0", "1", "2", "4"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Double Integrals over Rectangles",
+    "question": "What theorem allows swapping the order of integration for continuous functions on a rectangle?", "answer": "Fubini's Theorem", "options": ["Stokes' Theorem", "Green's Theorem", "Fubini's Theorem", "Pythagorean Theorem"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Double Integrals over Rectangles",
+    "question": "Evaluate $\\int_0^1 \\int_0^1 1 \\, dx \\, dy$.", "answer": "1", "options": ["0", "1", "2", "0.5"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Polar Coordinates Integration",
+    "question": "What is the area element $dA$ in polar coordinates?", "answer": "$r \\, dr \\, d\\theta$", "options": ["$dr \\, d\\theta$", "$r \\, dr \\, d\\theta$", "$r^2 \\, dr \\, d\\theta$", "$\\theta \\, dr \\, d\\theta$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Polar Coordinates Integration",
+    "question": "Evaluate $\\iint_D 1 \\, dA$ where $D$ is the unit disk.", "answer": "$\\pi$", "options": ["1", "$\\pi$", "$2\\pi$", "$\\pi/2$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Polar Coordinates Integration",
+    "question": "Convert $x^2 + y^2 = 4$ to polar coordinates.", "answer": "$r = 2$", "options": ["$r = 4$", "$r = 2$", "$r = 2\\cos\\theta$", "$\\theta = \\pi/2$"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Hamlet's Soliloquy",
+    "question": "In Hamlet's 'To be, or not to be' speech, what is he contemplating?", "answer": "Life and death", "options": ["Marriage", "Revenge", "Life and death", "Fleeing Denmark"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Hamlet's Soliloquy",
+    "question": "Who is the 'undiscovered country' from whose bourn no traveler returns?", "answer": "Death", "options": ["Death", "France", "England", "Purgatory"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Hamlet's Soliloquy",
+    "question": "Complete the quote: 'Thus conscience does make ___ of us all.'", "answer": "cowards", "options": ["kings", "fools", "cowards", "heroes"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Macbeth's Ambition",
+    "question": "Who initially prophesies that Macbeth will become king?", "answer": "The Three Witches", "options": ["Lady Macbeth", "King Duncan", "The Three Witches", "Banquo"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Macbeth's Ambition",
+    "question": "What hallucinatory object does Macbeth see before murdering Duncan?", "answer": "A floating dagger", "options": ["A floating dagger", "A bloody crown", "A ghost", "A white owl"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Macbeth's Ambition",
+    "question": "What is Lady Macbeth trying to wash from her hands while sleepwalking?", "answer": "Blood", "options": ["Ink", "Poison", "Blood", "Dirt"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "Steam and Steel",
+    "question": "Which invention by James Watt drastically improved industrial power?", "answer": "The steam engine", "options": ["The spinning jenny", "The steam engine", "The cotton gin", "The telegraph"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "Steam and Steel",
+    "question": "In which country did the Industrial Revolution originate?", "answer": "Great Britain", "options": ["France", "United States", "Great Britain", "Germany"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "Steam and Steel",
+    "question": "What fuel source became dominant during the early Industrial Revolution?", "answer": "Coal", "options": ["Wood", "Oil", "Coal", "Natural Gas"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "The Rise of Factories",
+    "question": "What was the main system that replaced the putting-out system?", "answer": "The factory system", "options": ["The guild system", "The factory system", "The manorial system", "The sharecropping system"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "The Rise of Factories",
+    "question": "Which industry was the first to be fully industrialized?", "answer": "Textiles", "options": ["Agriculture", "Metallurgy", "Textiles", "Transportation"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "The Rise of Factories",
+    "question": "What term describes the rapid growth of cities due to industrialization?", "answer": "Urbanization", "options": ["Gentrification", "Urbanization", "Suburbanization", "Industrialization"]
   }
 ]

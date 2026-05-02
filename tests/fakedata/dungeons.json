@@ -88,5 +88,35 @@
     "biome": "Series",
     "name": "Power Series, Taylor & Maclaurin Series",
     "description": "Represent complex functions as infinite polynomials and discover their radii of convergence."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Series",
+    "name": "Functional Sequences & Series",
+    "description": "Explore pointwise and uniform convergence of sequences and series of functions."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Multivariable Calculus",
+    "name": "Partial Derivatives",
+    "description": "Differentiate functions of multiple variables with respect to one variable at a time."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Multivariable Calculus",
+    "name": "Multiple Integrals",
+    "description": "Calculate volumes and higher-dimensional hypervolumes using double and triple integration."
+  },
+  {
+    "world": "English",
+    "biome": "Classic Literature",
+    "name": "Shakespearean Tragedies",
+    "description": "Analyze the themes, characters, and iambic pentameter of the Bard's darkest works."
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "name": "The Industrial Revolution",
+    "description": "Navigate the societal, economic, and technological upheavals that birthed the modern world."
   }
 ]
