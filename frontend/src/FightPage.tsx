@@ -31,7 +31,7 @@ function HealthBar({ current, max, label, colorVar }: { current: number; max: nu
     <div className="hpbar">
       <div className="hpbar__labels">
         <span className="hpbar__name">{label}</span>
-        <span className="hpbar__val">{current} / {max}</span>
+        <span className="hpbar__val">{current.toFixed(1)} / {max}</span>
       </div>
       <div className="hpbar__track">
         <div
@@ -102,11 +102,109 @@ export default function FightPage({
       [40, 60], // Diff 5
     ]
     const [min, max] = ranges[Math.min(Math.max(0, difficulty - 1), 4)]
-    return Math.floor(Math.random() * (max - min + 1)) + min
+    const raw = Math.floor(Math.random() * (max - min + 1)) + min
+    return Math.round(raw / 5) * 5
+  }, [])
+
+  // SFX helper (Procedural synthesis for better reliability and retro feel)
+  const playSfx = useCallback((type: 'hit' | 'success' | 'failure' | 'victory' | 'defeat') => {
+    try {
+      const AudioContextClass = (window.AudioContext || (window as any).webkitAudioContext);
+      if (!AudioContextClass) return;
+      
+      const ctx = new AudioContextClass();
+      const now = ctx.currentTime;
+      
+      if (type === 'hit') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.exponentialRampToValueAtTime(40, now + 0.1);
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } else if (type === 'success') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(400, now);
+        osc.frequency.exponentialRampToValueAtTime(800, now + 0.2);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      } else if (type === 'failure') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(200, now);
+        osc.frequency.exponentialRampToValueAtTime(100, now + 0.3);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === 'victory') {
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.type = 'sine';
+          o.frequency.setValueAtTime(freq, now + i * 0.1);
+          g.gain.setValueAtTime(0.15, now + i * 0.1);
+          g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.3);
+          o.start(now + i * 0.1);
+          o.stop(now + i * 0.1 + 0.3);
+        });
+      } else if (type === 'defeat') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(100, now);
+        osc.frequency.exponentialRampToValueAtTime(40, now + 0.8);
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.8);
+        osc.start(now);
+        osc.stop(now + 0.8);
+      }
+    } catch (e) {
+      console.warn("Audio Context failed:", e);
+    }
   }, [])
 
   const mountedRef = useRef(true)
-  useEffect(() => () => { mountedRef.current = false }, [])
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  useEffect(() => {
+    const audio = new Audio('/fight-music.mp3')
+    audio.loop = true
+    audio.volume = 0.2
+    audioRef.current = audio
+    
+    const playAudio = () => {
+      audio.play().catch(err => {
+        console.warn("Autoplay blocked, waiting for interaction:", err)
+      })
+    }
+
+    playAudio()
+
+    return () => {
+      audio.pause()
+      audioRef.current = null
+      mountedRef.current = false
+    }
+  }, [])
 
   // Initial monster
   useEffect(() => {
@@ -157,18 +255,29 @@ export default function FightPage({
     }
 
     setIsDecaying(true)
+    
+    // Periodically play hit sound during decay
+    const sfxInterval = setInterval(() => {
+      playSfx('hit')
+    }, 1000)
+
     const decayTimer = setInterval(() => {
       setPlayerHp(prev => Math.max(0, prev - 0.3)) // 3 HP/sec
     }, 100)
-    return () => clearInterval(decayTimer)
-  }, [phase, timeLeft, isDecaying])
+
+    return () => {
+      clearInterval(sfxInterval)
+      clearInterval(decayTimer)
+    }
+  }, [phase, timeLeft, isDecaying, playSfx])
 
   // Handle death from decay
   useEffect(() => {
     if (playerHp <= 0 && phase === 'question') {
+      playSfx('defeat')
       setPhase('defeat')
     }
-  }, [playerHp, phase])
+  }, [playerHp, phase, playSfx])
 
   // ── submit answer ──────────────────────────────────────────────────────────
   async function handleAnswer(option: string) {
@@ -185,6 +294,8 @@ export default function FightPage({
       setTotalRounds(r => r + 1)
 
       if (res.correct) {
+        playSfx('success')
+        playSfx('hit') // Enemy hit
         setXpGained(res.xp_gained)
         setHpLost(0)
         setFeedback(res.message)
@@ -216,6 +327,8 @@ export default function FightPage({
           setTimeout(() => { if (mountedRef.current) loadTask() }, 1600)
         }
       } else {
+        playSfx('failure')
+        playSfx('hit') // Player hit
         setXpGained(0)
         const damage = Math.floor(Math.random() * (35 - 25 + 1)) + 25
         const newHp = Math.max(0, playerHp - damage)
@@ -239,6 +352,7 @@ export default function FightPage({
         setPhase('wrong')
 
         if (newHp <= 0) {
+          playSfx('defeat')
           setTimeout(() => { if (mountedRef.current) setPhase('defeat') }, 1400)
         } else {
           setTimeout(() => { if (mountedRef.current) loadTask() }, 1800)
