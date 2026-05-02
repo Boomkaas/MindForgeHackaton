@@ -1,14 +1,20 @@
 [
   {
-    "name": "Eldoria",
-    "description": "A vast fantasy world teeming with ancient magic, forgotten gods, and warring kingdoms.",
-    "tags": ["fantasy", "magic", "kingdoms"],
+    "name": "English",
+    "description": "A scholarly realm where grammar rules form enchanted forests and the classics hide in ancient libraries.",
+    "tags": ["language", "grammar", "literature"],
     "owner": "hero_alice"
   },
   {
-    "name": "Neon Abyss",
-    "description": "A cyberpunk dystopia where megacorporations rule and hackers are the last line of resistance.",
-    "tags": ["cyberpunk", "sci-fi", "dystopia"],
+    "name": "History",
+    "description": "A temporal nexus connecting the great empires, revolutions, and turning points of human civilization.",
+    "tags": ["history", "civilizations", "events"],
     "owner": "dungeon_master_bob"
+  },
+  {
+    "name": "Calculus",
+    "description": "A mathematical dimension where functions shape the landscape, limits define the horizon, and integrals measure the infinite.",
+    "tags": ["math", "calculus", "analysis"],
+    "owner": "hero_alice"
   }
 ]

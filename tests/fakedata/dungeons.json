@@ -1,26 +1,92 @@
 [
   {
-    "world": "Eldoria",
-    "biome": "The Whispering Woods",
-    "name": "The Root Labyrinth",
-    "description": "An underground maze formed by the roots of an impossibly ancient tree. Riddled with traps and blind creatures."
+    "world": "English",
+    "biome": "Grammar Groves",
+    "name": "Parts of Speech Hollow",
+    "description": "A sheltered hollow where nouns, verbs, adjectives, and adverbs take physical form and must be correctly identified to pass."
   },
   {
-    "world": "Eldoria",
-    "biome": "The Whispering Woods",
-    "name": "Moonveil Glade",
-    "description": "A clearing where the forest spirit manifests under moonlight. Only the worthy may pass unharmed."
+    "world": "History",
+    "biome": "Ancient Empires",
+    "name": "Pharaoh's Archive",
+    "description": "A vast underground archive beneath the great pyramids, sealed with riddles about ancient Egyptian civilization."
   },
   {
-    "world": "Eldoria",
-    "biome": "Scorched Badlands",
-    "name": "The Ember Catacombs",
-    "description": "A network of tunnels still smouldering with the god's curse. Fire elementals make their home here."
+    "world": "Calculus",
+    "biome": "Limits",
+    "name": "Introduction & Basic Properties",
+    "description": "The gateway dungeon: understand what it means for a function to approach a value and master the limit laws."
   },
   {
-    "world": "Neon Abyss",
-    "biome": "District Zero",
-    "name": "Server Farm 7",
-    "description": "An abandoned corporate server farm now occupied by a rogue AI. Cracking it yields the city's darkest secrets."
+    "world": "Calculus",
+    "biome": "Limits",
+    "name": "Remarkable Limits",
+    "description": "The legendary dungeon of the two remarkable limits that unlock every advanced technique in analysis."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Limits",
+    "name": "Continuity & Asymptotes",
+    "description": "Explore where functions break, bounce back, and stretch toward infinity along forbidden walls."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Derivatives",
+    "name": "Definition & Basic Rules",
+    "description": "Learn the limit definition of the derivative and master the power, sum, product, and quotient rules."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Derivatives",
+    "name": "Chain Rule & Implicit Differentiation",
+    "description": "Conquer composite functions and equations where y cannot be isolated explicitly."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Derivatives",
+    "name": "L'Hopital's Rule",
+    "description": "Resolve indeterminate forms by differentiating numerator and denominator in a climactic duel."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Derivatives",
+    "name": "Applications of Derivatives",
+    "description": "Find maxima, minima, inflection points, and sketch the full story of a function's behavior."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Integrals",
+    "name": "Indefinite Integrals & Substitution",
+    "description": "Discover the family of antiderivatives and learn to unravel the chain rule using u-substitution."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Integrals",
+    "name": "Definite Integrals & Integration by Parts",
+    "description": "Compute the exact area under curves and master the art of integrating products."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Integrals",
+    "name": "Improper Integrals (Type 1 & 2)",
+    "description": "Venture into infinity and unbounded functions to see if their enclosed areas converge."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Series",
+    "name": "Number Series & Basic Convergence",
+    "description": "Examine infinite sums of numbers, geometric progressions, and telescoping sequences."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Series",
+    "name": "Convergence Tests",
+    "description": "A gauntlet of tests: Ratio, Root, Integral, and Comparison to determine convergence."
+  },
+  {
+    "world": "Calculus",
+    "biome": "Series",
+    "name": "Power Series, Taylor & Maclaurin Series",
+    "description": "Represent complex functions as infinite polynomials and discover their radii of convergence."
   }
 ]

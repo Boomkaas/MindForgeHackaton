@@ -1,65 +1,413 @@
 [
   {
-    "world": "Eldoria",
-    "biome": "The Whispering Woods",
-    "dungeon": "The Root Labyrinth",
-    "quest": "Silence the Lurker",
-    "question": "What is the weakness of a creature that hunts by sound?",
-    "answer": "silence",
-    "options": ["fire", "silence", "water", "light"]
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Noun Hunter",
+    "question": "Which of the following is a noun?", "answer": "freedom", "options": ["quickly", "freedom", "beautiful", "run"]
   },
   {
-    "world": "Eldoria",
-    "biome": "The Whispering Woods",
-    "dungeon": "The Root Labyrinth",
-    "quest": "Silence the Lurker",
-    "question": "How many senses does a blind predator primarily rely on to hunt?",
-    "answer": "2",
-    "options": ["1", "2", "3", "5"]
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Noun Hunter",
+    "question": "In the sentence 'The dog chased the cat,' which word is the subject noun?", "answer": "dog", "options": ["chased", "dog", "cat", "The"]
   },
   {
-    "world": "Eldoria",
-    "biome": "The Whispering Woods",
-    "dungeon": "The Root Labyrinth",
-    "quest": "Collect the Glowshrooms",
-    "question": "Which environment do glowshrooms typically thrive in?",
-    "answer": "dark and damp",
-    "options": ["sunny and dry", "dark and damp", "windy and cold", "hot and arid"]
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Noun Hunter",
+    "question": "Which sentence contains a proper noun?", "answer": "Marie Curie discovered radium.", "options": ["The scientist made a discovery.", "Marie Curie discovered radium.", "She won many awards.", "The element was radioactive."]
   },
   {
-    "world": "Eldoria",
-    "biome": "Scorched Badlands",
-    "dungeon": "The Ember Catacombs",
-    "quest": "Break the Curse Seal",
-    "question": "What element is the curse sealed with?",
-    "answer": "fire",
-    "options": ["water", "earth", "fire", "wind"]
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Verb Vanquisher",
+    "question": "Which of the following is a verb?", "answer": "illuminate", "options": ["bright", "illuminate", "slowly", "beauty"]
   },
   {
-    "world": "Eldoria",
-    "biome": "Scorched Badlands",
-    "dungeon": "The Ember Catacombs",
-    "quest": "Break the Curse Seal",
-    "question": "How many elementals guard the curse seal?",
-    "answer": "4",
-    "options": ["2", "3", "4", "6"]
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Verb Vanquisher",
+    "question": "Choose the correct past tense of 'go'.", "answer": "went", "options": ["goed", "going", "went", "gone"]
   },
   {
-    "world": "Neon Abyss",
-    "biome": "District Zero",
-    "dungeon": "Server Farm 7",
-    "quest": "Jack into the Core",
-    "question": "How many firewall layers must you bypass to reach the AI's core?",
-    "answer": "3",
-    "options": ["1", "2", "3", "4"]
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Verb Vanquisher",
+    "question": "In the sentence 'She has been studying for hours,' identify the verb phrase.", "answer": "has been studying", "options": ["She has", "been studying", "has been studying", "studying for hours"]
   },
   {
-    "world": "Neon Abyss",
-    "biome": "District Zero",
-    "dungeon": "Server Farm 7",
-    "quest": "Jack into the Core",
-    "question": "What will the AI do if you take too long inside the server farm?",
-    "answer": "self-destruct",
-    "options": ["call for backup", "self-destruct", "lock all exits", "shut down"]
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Secrets of the Nile",
+    "question": "Which river was central to the development of ancient Egyptian civilization?", "answer": "Nile", "options": ["Tigris", "Euphrates", "Nile", "Amazon"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Secrets of the Nile",
+    "question": "What was the writing system used by ancient Egyptians called?", "answer": "hieroglyphics", "options": ["cuneiform", "hieroglyphics", "Linear B", "Sanskrit"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Secrets of the Nile",
+    "question": "Which Egyptian pharaoh is most associated with the construction of the largest pyramid at Giza?", "answer": "Khufu", "options": ["Ramesses II", "Tutankhamun", "Khufu", "Cleopatra"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Builder of Pyramids",
+    "question": "Approximately how many years did it take to build the Great Pyramid of Giza?", "answer": "20 years", "options": ["5 years", "20 years", "100 years", "200 years"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Builder of Pyramids",
+    "question": "Which dynasty is known as the Old Kingdom, during which the great pyramids were built?", "answer": "Third to Sixth Dynasty", "options": ["First and Second Dynasty", "Third to Sixth Dynasty", "Eighteenth Dynasty", "Twenty-sixth Dynasty"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Builder of Pyramids",
+    "question": "What material formed the core of most pyramid structures?", "answer": "limestone", "options": ["granite", "sandstone", "limestone", "marble"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "The Limit Gateway",
+    "question": "Which statement correctly expresses $\\lim_{x \\to a} f(x) = L$?", "answer": "For every $\\varepsilon > 0$ there exists $\\delta > 0$ such that $0 < |x-a| < \\delta$ implies $|f(x)-L| < \\varepsilon$.",
+    "options": ["For every $\\varepsilon > 0$ there exists $\\delta > 0$ such that $0 < |x-a| < \\delta$ implies $|f(x)-L| < \\varepsilon$.", "$f(a) = L$ for all values of $a$.", "For every $\\delta > 0$ there exists $\\varepsilon > 0$ such that $|f(x)-L| < \\delta$ implies $|x-a| < \\varepsilon$.", "The function value equals $L$ whenever $x$ is close to $a$."]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "The Limit Gateway",
+    "question": "Evaluate $\\lim_{x \\to 3}(2x^2 - 5x + 1)$.", "answer": "4", "options": ["1", "4", "7", "10"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "The Limit Gateway",
+    "question": "Evaluate $\\lim_{x \\to 2} \\dfrac{x^3 - 8}{x^2 - 4}$.", "answer": "3", "options": ["2", "3", "4", "The limit does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
+    "question": "Which technique resolves $\\lim_{x \\to 4} \\dfrac{\\sqrt{x}-2}{x-4}$ from its $0/0$ form?", "answer": "Multiply numerator and denominator by the conjugate $\\sqrt{x}+2$.",
+    "options": ["Direct substitution", "Multiply numerator and denominator by the conjugate $\\sqrt{x}+2$.", "Factor the denominator as $(x-2)(x+2)$", "Apply L'Hopital's Rule"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
+    "question": "Evaluate $\\lim_{x \\to 4} \\dfrac{\\sqrt{x}-2}{x-4}$.", "answer": "$\\dfrac{1}{4}$", "options": ["$\\dfrac{1}{2}$", "$\\dfrac{1}{4}$", "$1$", "The limit does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{\\sqrt{1+x} - \\sqrt{1-x}}{x}$.", "answer": "1", "options": ["0", "1", "2", "$\\dfrac{1}{2}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "What is the value of the first remarkable limit $\\lim_{x \\to 0} \\dfrac{\\sin x}{x}$?", "answer": "1", "options": ["0", "1", "$\\infty$", "undefined"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{\\sin(5x)}{x}$.", "answer": "5", "options": ["0", "1", "5", "$\\dfrac{1}{5}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{1 - \\cos x}{x^2}$.", "answer": "$\\dfrac{1}{2}$", "options": ["$0$", "$1$", "$\\dfrac{1}{2}$", "$2$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Second Remarkable Limit",
+    "question": "What is the value of $\\lim_{n \\to \\infty} \\left(1 + \\dfrac{1}{n}\\right)^n$?", "answer": "$e$", "options": ["$1$", "$2$", "$e$", "$\\pi$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Second Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to \\infty} \\left(1 + \\dfrac{3}{x}\\right)^x$.", "answer": "$e^3$", "options": ["$e$", "$e^3$", "$3e$", "$e^{1/3}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Second Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} (1 + 2x)^{1/x}$.", "answer": "$e^2$", "options": ["$e$", "$2e$", "$e^2$", "$e^{1/2}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Continuity & Asymptotes", "quest": "Continuity Checker",
+    "question": "A function $f$ is continuous at $x = a$ if which three conditions ALL hold?", "answer": "$f(a)$ is defined, $\\lim_{x \\to a} f(x)$ exists, and $\\lim_{x \\to a} f(x) = f(a)$.",
+    "options": ["$f(a)$ is defined, $\\lim_{x \\to a} f(x)$ exists, and $\\lim_{x \\to a} f(x) = f(a)$.", "$f(a) = 0$, $f'(a)$ exists, and $f$ is bounded near $a$.", "$f(a)$ is defined and the left-hand limit equals $f(a)$.", "$f$ is differentiable at $a$."]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Continuity & Asymptotes", "quest": "Continuity Checker",
+    "question": "Find $k$ so that $f(x) = \\begin{cases} kx+1, & x \\le 2 \\\\ x^2-1, & x > 2 \\end{cases}$ is continuous at $x = 2$.", "answer": "$k = 1$", "options": ["$k = 0$", "$k = 1$", "$k = 2$", "$k = 3$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Continuity & Asymptotes", "quest": "Continuity Checker",
+    "question": "Find all vertical asymptotes and removable discontinuities of $f(x) = \\dfrac{x^2 - 1}{x^2 - 3x + 2}$.", "answer": "Removable discontinuity at $x = 1$; vertical asymptote at $x = 2$.",
+    "options": ["Vertical asymptotes at $x = 1$ and $x = 2$.", "Removable discontinuity at $x = 1$; vertical asymptote at $x = 2$.", "Vertical asymptote at $x = 1$ only.", "No vertical asymptotes."]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Continuity & Asymptotes", "quest": "Asymptote Explorer",
+    "question": "If $\\deg(p) = \\deg(q)$ in $f(x) = p(x)/q(x)$, the horizontal asymptote is:", "answer": "The ratio of the leading coefficients.",
+    "options": ["$y = 0$", "The ratio of the leading coefficients.", "No horizontal asymptote exists.", "$y = 1$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Continuity & Asymptotes", "quest": "Asymptote Explorer",
+    "question": "Find the horizontal asymptote of $f(x) = \\dfrac{3x^2 - 1}{x^2 + 5}$.", "answer": "$y = 3$", "options": ["$y = 0$", "$y = 1$", "$y = 3$", "No horizontal asymptote"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Continuity & Asymptotes", "quest": "Asymptote Explorer",
+    "question": "Find all asymptotes (vertical and oblique) of $f(x) = \\dfrac{x^2 - x - 2}{x - 3}$.", "answer": "Vertical asymptote: $x = 3$; oblique asymptote: $y = x + 2$.",
+    "options": ["Vertical: $x = 3$; horizontal: $y = 1$.", "Vertical: $x = 3$; oblique: $y = x + 2$.", "Vertical: $x = 1$ and $x = -2$; no oblique asymptote.", "No vertical asymptote; oblique: $y = x - 1$."]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "The derivative of $f$ at $x$ is defined as:", "answer": "$f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}$",
+    "options": ["$f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}$", "$f'(x) = \\dfrac{f(x+h) - f(x)}{h}$ for any small $h$", "$f'(x) = \\lim_{x \\to 0} \\dfrac{f(x+h) - f(x)}{h}$", "$f'(x) = \\lim_{h \\to \\infty} \\dfrac{f(x+h) - f(x)}{h}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "Using the limit definition of the derivative, compute $f'(3)$ for $f(x) = x^2$.", "answer": "$f'(3) = 6$", "options": ["$3$", "$6$", "$9$", "$12$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "Using the limit definition, find $f'(x)$ for $f(x) = \\dfrac{1}{x}$.", "answer": "$f'(x) = -\\dfrac{1}{x^2}$", "options": ["$f'(x) = \\dfrac{1}{x^2}$", "$f'(x) = -\\dfrac{1}{x^2}$", "$f'(x) = -\\dfrac{1}{x}$", "$f'(x) = \\dfrac{1}{2x}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "Power and Trig Rules",
+    "question": "What is $\\dfrac{d}{dx}[\\sin x]$?", "answer": "$\\cos x$", "options": ["$-\\cos x$", "$\\cos x$", "$-\\sin x$", "$\\tan x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "Power and Trig Rules",
+    "question": "Find $f'(x)$ for $f(x) = 3x^4 - 2x^2 + 7x - 5$.", "answer": "$f'(x) = 12x^3 - 4x + 7$", "options": ["$f'(x) = 12x^3 - 4x$", "$f'(x) = 12x^3 - 4x + 7$", "$f'(x) = 12x^4 - 4x + 7$", "$f'(x) = 3x^3 - 2x + 7$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "Power and Trig Rules",
+    "question": "Find $f'(x)$ for $f(x) = x^2 \\sin x + e^x \\cos x$.", "answer": "$f'(x) = (2x - e^x)\\sin x + (x^2 + e^x)\\cos x$",
+    "options": ["$f'(x) = 2x\\cos x - e^x\\sin x$", "$f'(x) = (2x - e^x)\\sin x + (x^2 + e^x)\\cos x$", "$f'(x) = x^2\\cos x + e^x\\sin x$", "$f'(x) = (2x + e^x)\\sin x + (x^2 - e^x)\\cos x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
+    "question": "If $y = f(g(x))$, the chain rule states that $y' =$", "answer": "$f'(g(x)) \\cdot g'(x)$", "options": ["$f'(x) \\cdot g'(x)$", "$f'(g(x)) \\cdot g'(x)$", "$f(g'(x))$", "$f'(g(x)) + g'(x)$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
+    "question": "Find $y'$ for $y = \\sin(3x^2 + 1)$.", "answer": "$y' = 6x\\cos(3x^2 + 1)$", "options": ["$y' = \\cos(3x^2+1)$", "$y' = 6x\\cos(3x^2+1)$", "$y' = 6\\cos(3x^2+1)$", "$y' = -6x\\cos(3x^2+1)$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
+    "question": "Find $y'$ for $y = e^{\\sin(\\ln x)}$.", "answer": "$y' = \\dfrac{e^{\\sin(\\ln x)} \\cdot \\cos(\\ln x)}{x}$",
+    "options": ["$y' = e^{\\sin(\\ln x)} \\cdot \\cos(\\ln x)$", "$y' = \\dfrac{e^{\\sin(\\ln x)} \\cdot \\cos(\\ln x)}{x}$", "$y' = \\dfrac{e^{\\sin(\\ln x)}}{x}$", "$y' = e^{\\cos(\\ln x)} \\cdot \\cos(\\ln x)$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "When differentiating $y$ with respect to $x$ implicitly, every term containing $y$ must be multiplied by:", "answer": "$\\dfrac{dy}{dx}$", "options": ["$dx$", "$\\dfrac{dy}{dx}$", "$\\dfrac{dx}{dy}$", "$y'(x)$ only if $y$ is explicit"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "Find $\\dfrac{dy}{dx}$ for $x^2 + y^2 = 25$.", "answer": "$\\dfrac{dy}{dx} = -\\dfrac{x}{y}$", "options": ["$\\dfrac{x}{y}$", "$-\\dfrac{x}{y}$", "$-\\dfrac{y}{x}$", "$\\dfrac{y}{x}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "Find $\\dfrac{dy}{dx}$ for $x^3 + y^3 = 6xy$.", "answer": "$\\dfrac{dy}{dx} = \\dfrac{2y - x^2}{y^2 - 2x}$",
+    "options": ["$\\dfrac{dy}{dx} = \\dfrac{x^2 - 2y}{2x - y^2}$", "$\\dfrac{dy}{dx} = \\dfrac{2y - x^2}{y^2 - 2x}$", "$\\dfrac{dy}{dx} = \\dfrac{3x^2 - 6y}{6x - 3y^2}$", "$\\dfrac{dy}{dx} = -\\dfrac{x^2}{y^2}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "L'Hopital's Rule", "quest": "Zero Over Zero",
+    "question": "L'Hopital's Rule applies when a limit yields which indeterminate forms?", "answer": "$\\dfrac{0}{0}$ or $\\dfrac{\\infty}{\\infty}$",
+    "options": ["$0 \\cdot \\infty$ only", "$\\dfrac{0}{0}$ or $\\dfrac{\\infty}{\\infty}$", "$\\dfrac{0}{\\infty}$ only", "$1^\\infty$ only"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "L'Hopital's Rule", "quest": "Zero Over Zero",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{e^x - 1}{x}$.", "answer": "1", "options": ["0", "1", "$e$", "The limit does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "L'Hopital's Rule", "quest": "Zero Over Zero",
+    "question": "Evaluate $\\lim_{x \\to 0^+} x \\ln x$. (Hint: rewrite as $\\dfrac{\\ln x}{1/x}$ and apply L'Hopital's Rule.)", "answer": "0", "options": ["$-\\infty$", "$-1$", "0", "1"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "L'Hopital's Rule", "quest": "Infinity Showdown",
+    "question": "Which of the following is NOT a standard indeterminate form?", "answer": "$\\dfrac{1}{\\infty}$",
+    "options": ["$0 \\cdot \\infty$", "$1^\\infty$", "$\\dfrac{1}{\\infty}$", "$\\infty - \\infty$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "L'Hopital's Rule", "quest": "Infinity Showdown",
+    "question": "Evaluate $\\lim_{x \\to \\infty} \\dfrac{\\ln x}{x}$.", "answer": "0", "options": ["$\\infty$", "$1$", "$0$", "$e$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "L'Hopital's Rule", "quest": "Infinity Showdown",
+    "question": "Evaluate $\\lim_{x \\to 0^+} x^x$. (Hint: write $x^x = e^{x\\ln x}$ and use the result that $x\\ln x \\to 0$.)", "answer": "1", "options": ["0", "1", "$e$", "The limit does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Extrema Explorer",
+    "question": "A critical point of $f$ occurs where:", "answer": "$f'(x) = 0$ or $f'(x)$ does not exist.",
+    "options": ["$f(x) = 0$", "$f'(x) = 0$ or $f'(x)$ does not exist.", "$f''(x) = 0$", "$f(x)$ reaches its global maximum"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Extrema Explorer",
+    "question": "Find all critical points of $f(x) = x^3 - 3x^2 - 9x + 5$.", "answer": "$x = -1$ and $x = 3$", "options": ["$x = 0$ and $x = 2$", "$x = -1$ and $x = 3$", "$x = 1$ and $x = -3$", "$x = 3$ only"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Extrema Explorer",
+    "question": "For $f(x) = x^3 - 3x^2 - 9x + 5$ on $[-2, 4]$, find the absolute maximum and minimum values.", "answer": "Absolute maximum: $f(-1) = 10$; absolute minimum: $f(3) = -22$.",
+    "options": ["Absolute maximum: $f(4) = -15$; absolute minimum: $f(-2) = 3$.", "Absolute maximum: $f(0) = 5$; absolute minimum: $f(3) = -22$.", "Absolute maximum: $f(-1) = 10$; absolute minimum: $f(3) = -22$.", "Absolute maximum: $f(-2) = 3$; absolute minimum: $f(3) = -22$."]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Curve Analyst",
+    "question": "A function $f$ is concave up on an interval where:", "answer": "$f''(x) > 0$ on that interval.", "options": ["$f'(x) > 0$ on that interval.", "$f''(x) > 0$ on that interval.", "$f'(x) = 0$ at some point.", "$f(x) > 0$ on that interval."]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Curve Analyst",
+    "question": "Find the inflection points of $f(x) = x^4 - 4x^3$.", "answer": "Inflection points at $x = 0$ and $x = 2$.", "options": ["Inflection point at $x = 3$ only.", "Inflection points at $x = 0$ and $x = 2$.", "Inflection point at $x = 1$ only.", "No inflection points."]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Curve Analyst",
+    "question": "For $f(x) = \\dfrac{x^2}{x-1}$, find the intervals of increase/decrease and all local extrema.", "answer": "$f$ is increasing on $(-\\infty, 0) \\cup (2, +\\infty)$, decreasing on $(0,1) \\cup (1,2)$. Local max: $f(0)=0$; local min: $f(2)=4$.",
+    "options": ["$f$ is always increasing; no local extrema.", "$f$ is increasing on $(1, +\\infty)$; local min at $x=1$.", "$f$ is increasing on $(-\\infty, 0) \\cup (2, +\\infty)$, decreasing on $(0,1) \\cup (1,2)$. Local max: $f(0)=0$; local min: $f(2)=4$.", "$f$ is decreasing on $(-\\infty, 0)$; local min at $x=0$."]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "Antiderivative Awakening",
+    "question": "The indefinite integral $\\int x^n \\, dx$ for $n \\neq -1$ is equal to:", "answer": "$\\dfrac{x^{n+1}}{n+1} + C$",
+    "options": ["$\\dfrac{x^{n+1}}{n+1} + C$", "$nx^{n-1} + C$", "$\\dfrac{x^n}{n} + C$", "$x^{n+1} + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "Antiderivative Awakening",
+    "question": "Evaluate $\\int (3x^2 - 2x + 5) \\, dx$.", "answer": "$x^3 - x^2 + 5x + C$",
+    "options": ["$x^3 - x^2 + 5x + C$", "$6x - 2 + C$", "$3x^3 - 2x^2 + 5x + C$", "$x^3 - x^2 + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "Antiderivative Awakening",
+    "question": "Evaluate $\\int \\left( e^x + \\dfrac{1}{x} + \\sin x \\right) \\, dx$.", "answer": "$e^x + \\ln|x| - \\cos x + C$",
+    "options": ["$e^x - \\dfrac{1}{x^2} + \\cos x + C$", "$e^x + \\ln|x| - \\cos x + C$", "$e^x + \\ln x + \\cos x + C$", "$xe^{x-1} + \\ln|x| - \\sin x + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
+    "question": "The substitution method for integrals is the reverse process of which differentiation rule?", "answer": "The Chain Rule",
+    "options": ["The Product Rule", "The Quotient Rule", "The Chain Rule", "The Power Rule"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
+    "question": "Evaluate $\\int 2x e^{x^2} \\, dx$ using the substitution $u = x^2$.", "answer": "$e^{x^2} + C$",
+    "options": ["$e^{x^2} + C$", "$2e^{x^2} + C$", "$x^2 e^{x^2} + C$", "$e^{2x} + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
+    "question": "Evaluate $\\int \\dfrac{\\cos(\\ln x)}{x} \\, dx$.", "answer": "$\\sin(\\ln x) + C$",
+    "options": ["$\\sin(\\ln x) + C$", "$-\\sin(\\ln x) + C$", "$\\cos(\\ln x) + C$", "$\\dfrac{\\sin(\\ln x)}{x^2} + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Area Under the Curve",
+    "question": "The Fundamental Theorem of Calculus states that $\\int_a^b f(x) \\, dx =$", "answer": "$F(b) - F(a)$ where $F'(x) = f(x)$",
+    "options": ["$f(b) - f(a)$", "$F(b) - F(a)$ where $F'(x) = f(x)$", "$F(a) - F(b)$", "$f'(b) - f'(a)$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Area Under the Curve",
+    "question": "Evaluate the definite integral $\\int_0^2 (3x^2 + 1) \\, dx$.", "answer": "10",
+    "options": ["8", "10", "12", "14"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Area Under the Curve",
+    "question": "Find the exact area between the curves $y = x^2$ and $y = 2x$.", "answer": "$\\dfrac{4}{3}$",
+    "options": ["$\\dfrac{2}{3}$", "$1$", "$\\dfrac{4}{3}$", "$\\dfrac{8}{3}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
+    "question": "The formula for integration by parts is $\\int u \\, dv =$", "answer": "$uv - \\int v \\, du$",
+    "options": ["$u'v - uv'$", "$uv - \\int v \\, du$", "$\\int u \\, du \\cdot \\int v \\, dv$", "$uv + \\int v \\, du$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
+    "question": "Evaluate $\\int x e^x \\, dx$.", "answer": "$xe^x - e^x + C$",
+    "options": ["$e^x + C$", "$xe^x + e^x + C$", "$xe^x - e^x + C$", "$\\dfrac{1}{2}x^2 e^x + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
+    "question": "Evaluate the definite integral $\\int_1^e \\ln x \\, dx$.", "answer": "1",
+    "options": ["0", "1", "$e$", "$e-1$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
+    "question": "An improper integral of the form $\\int_a^\\infty f(x) \\, dx$ converges if:", "answer": "The limit $\\lim_{t \\to \\infty} \\int_a^t f(x) \\, dx$ exists and is finite.",
+    "options": ["The limit $\\lim_{x \\to \\infty} f(x) = 0$.", "The limit $\\lim_{t \\to \\infty} \\int_a^t f(x) \\, dx$ exists and is finite.", "$f(x)$ is continuous for all $x$.", "The derivative $f'(x)$ approaches 0."]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
+    "question": "Evaluate the improper integral $\\int_1^\\infty \\dfrac{1}{x^2} \\, dx$.", "answer": "1",
+    "options": ["Converges to 1", "Converges to 0", "Converges to 2", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
+    "question": "Determine whether $\\int_1^\\infty \\dfrac{1}{x} \\, dx$ converges or diverges.", "answer": "Diverges",
+    "options": ["Converges to 1", "Converges to $\\ln 2$", "Converges to 0", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Asymptotes",
+    "question": "If $f(x)$ has a vertical asymptote at $x = b$, then $\\int_a^b f(x) \\, dx =$", "answer": "$\\lim_{t \\to b^-} \\int_a^t f(x) \\, dx$",
+    "options": ["$\\lim_{t \\to b^-} \\int_a^t f(x) \\, dx$", "$\\int_a^{b-1} f(x) \\, dx$", "$0$", "Diverges always"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Asymptotes",
+    "question": "Evaluate $\\int_0^1 \\dfrac{1}{\\sqrt{x}} \\, dx$.", "answer": "2",
+    "options": ["Converges to 1", "Converges to 2", "Converges to 0", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Asymptotes",
+    "question": "Evaluate $\\int_{-1}^1 \\dfrac{1}{x^2} \\, dx$. (Hint: Check for infinite discontinuities inside the interval!)", "answer": "Diverges",
+    "options": ["Converges to 0", "Converges to 2", "Converges to -2", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Summing the Infinite",
+    "question": "The nth term test for divergence states that if $\\lim_{n \\to \\infty} a_n \\neq 0$, then the series $\\sum a_n$:", "answer": "Diverges",
+    "options": ["Converges absolutely", "Converges conditionally", "Diverges", "May converge or diverge"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Summing the Infinite",
+    "question": "Does the series $\\sum_{n=1}^\\infty \\dfrac{n}{n+1}$ converge or diverge?", "answer": "Diverges",
+    "options": ["Converges to 1", "Converges to 0", "Diverges", "Converges to $\\infty$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Summing the Infinite",
+    "question": "Evaluate the limit of the sequence $a_n = \\dfrac{3n^2 - 1}{n^2 + 5}$ as $n \\to \\infty$.", "answer": "3",
+    "options": ["0", "1", "3", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
+    "question": "A geometric series $\\sum_{n=0}^\\infty ar^n$ converges to $\\dfrac{a}{1-r}$ if and only if:", "answer": "$|r| < 1$",
+    "options": ["$|r| \\le 1$", "$r > 1$", "$|r| < 1$", "$r = 0$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
+    "question": "Find the sum of the geometric series $\\sum_{n=0}^\\infty \\left(\\dfrac{1}{3}\\right)^n$.", "answer": "$\\dfrac{3}{2}$",
+    "options": ["1", "$\\dfrac{3}{2}$", "2", "3"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
+    "question": "Find the exact sum of the telescoping series $\\sum_{n=1}^\\infty \\left(\\dfrac{1}{n} - \\dfrac{1}{n+1}\\right)$.", "answer": "1",
+    "options": ["0", "1", "2", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
+    "question": "According to the Ratio Test, the series $\\sum a_n$ converges absolutely if $\\lim_{n \\to \\infty} \\left|\\dfrac{a_{n+1}}{a_n}\\right| = L$ and:", "answer": "$L < 1$",
+    "options": ["$L = 1$", "$L > 1$", "$L < 1$", "$L = 0$ only"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
+    "question": "Determine convergence of $\\sum_{n=1}^\\infty \\dfrac{n!}{2^n}$.", "answer": "Diverges",
+    "options": ["Converges absolutely", "Converges conditionally", "Diverges", "Test is inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
+    "question": "Determine convergence of $\\sum_{n=1}^\\infty \\dfrac{2^n}{n!}$.", "answer": "Converges absolutely",
+    "options": ["Converges absolutely", "Converges conditionally", "Diverges", "Test is inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "The Integral Test requires the function $f(x)$ associated with $a_n$ to be continuous, positive, and:", "answer": "Decreasing",
+    "options": ["Increasing", "Constant", "Decreasing", "Alternating"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Determine the convergence of the harmonic series $\\sum_{n=1}^\\infty \\dfrac{1}{n}$.", "answer": "Diverges",
+    "options": ["Converges to 1", "Converges to 0", "Diverges", "Converges conditionally"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "For what values of $p$ does the p-series $\\sum_{n=1}^\\infty \\dfrac{1}{n^p}$ converge?", "answer": "$p > 1$",
+    "options": ["$p > 1$", "$p \\ge 1$", "$p < 1$", "$p \\le 1$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "The power series $\\sum_{n=0}^\\infty c_n (x-a)^n$ is centered at:", "answer": "$x = a$",
+    "options": ["$x = 0$", "$x = 1$", "$x = a$", "$x = -a$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the radius of convergence for $\\sum_{n=0}^\\infty \\dfrac{x^n}{n!}$.", "answer": "$\\infty$",
+    "options": ["0", "1", "$e$", "$\\infty$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the exact interval of convergence for $\\sum_{n=1}^\\infty \\dfrac{(x-3)^n}{n}$.", "answer": "$[2, 4)$",
+    "options": ["$(2, 4)$", "$[2, 4]$", "$[2, 4)$", "$(2, 4]$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "The Taylor series for $f(x)$ centered at $x=a$ is given by $\\sum_{n=0}^\\infty \\dfrac{c_n}{n!}(x-a)^n$. What is $c_n$?", "answer": "$f^{(n)}(a)$",
+    "options": ["$f(a)$", "$f'(a)$", "$f^{(n)}(a)$", "$f^{(n)}(x)$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "What is the Maclaurin series for $e^x$?", "answer": "$\\sum_{n=0}^\\infty \\dfrac{x^n}{n!}$",
+    "options": ["$\\sum_{n=0}^\\infty \\dfrac{x^n}{n!}$", "$\\sum_{n=0}^\\infty x^n$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!}$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n+1}}{(2n+1)!}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Find the first three non-zero terms of the Maclaurin series for $\\sin x$.", "answer": "$x - \\dfrac{x^3}{3!} + \\dfrac{x^5}{5!}$",
+    "options": ["$1 - \\dfrac{x^2}{2!} + \\dfrac{x^4}{4!}$", "$x - \\dfrac{x^3}{3!} + \\dfrac{x^5}{5!}$", "$x + \\dfrac{x^3}{3!} + \\dfrac{x^5}{5!}$", "$1 + \\dfrac{x^2}{2!} + \\dfrac{x^4}{4!}$"]
   }
 ]

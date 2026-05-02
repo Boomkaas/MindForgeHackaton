@@ -1,20 +1,50 @@
 [
   {
-    "world": "Eldoria",
-    "name": "Laws of the Arcane",
-    "description": "The fundamental rules governing magic in Eldoria.",
-    "theory": "All magic flows from the Ley Lines — invisible rivers of pure energy that crisscross the world. Those who learn to tap into them can reshape reality, but overuse causes Ley Burn: a sickness that slowly turns mages to stone."
+    "world": "English",
+    "name": "The Eight Parts of Speech",
+    "description": "The foundational building blocks of the English language.",
+    "theory": "Every word in English belongs to one of eight categories: Nouns (name people, places, things, or ideas), Pronouns (replace nouns), Verbs (express action or state), Adjectives (modify nouns), Adverbs (modify verbs, adjectives, or other adverbs), Prepositions (show relationships), Conjunctions (connect clauses), and Interjections (express emotion). Mastering these unlocks the structure of all sentences."
   },
   {
-    "world": "Eldoria",
-    "name": "The Six Elder Gods",
-    "description": "The pantheon believed to have shaped the world.",
-    "theory": "Six gods forged Eldoria from a dying star. Each rules a domain: Solmara (Light), Dusketh (Shadow), Terrum (Earth), Zephiel (Wind), Ignaris (Fire), and Aquovane (Water). They are dormant, imprisoned beneath the world's core."
+    "world": "English",
+    "name": "Verb Tenses Explained",
+    "description": "A guide to expressing time correctly in English.",
+    "theory": "English has three primary tenses: Past, Present, and Future. Each has four aspects: Simple, Continuous (Progressive), Perfect, and Perfect Continuous. This gives 12 tense forms in total. For example, 'she runs' (Present Simple) vs 'she has been running' (Present Perfect Continuous). Choosing the correct tense conveys precise meaning about when and how an action occurred."
   },
   {
-    "world": "Neon Abyss",
-    "name": "The Grid Protocol",
-    "description": "How the hacker underground communicates without being traced.",
-    "theory": "All underground communication routes through a decentralised mesh called The Grid. Nodes are maintained anonymously by volunteers. Data is fragmented across 512 shards, making interception nearly impossible. Corp agents have never cracked it."
+    "world": "History",
+    "name": "The Rise of Ancient Egypt",
+    "description": "How geography and the Nile shaped one of history's greatest civilizations.",
+    "theory": "Ancient Egypt emerged around 3100 BCE when Upper and Lower Egypt were unified under Pharaoh Narmer. The Nile River was the lifeblood of the civilization: its annual flooding deposited fertile silt, enabling agriculture in an otherwise arid desert. Egyptian society was organized around a strict hierarchy: Pharaoh at the top as god-king, followed by viziers, priests, scribes, craftsmen, farmers, and slaves. This stability allowed a continuous civilization lasting over 3,000 years."
+  },
+  {
+    "world": "History",
+    "name": "The Purpose of Pyramids",
+    "description": "Why ancient Egyptians built these monumental structures.",
+    "theory": "Pyramids were royal tombs designed to prepare the pharaoh for the afterlife. The ancient Egyptians believed in resurrection of the body, so the corpse was mummified and placed inside with food, treasure, and servants (shabti figurines) to serve the deceased in the next world. The pyramid's shape may have represented the rays of the sun or a primordial mound. The Great Pyramid of Giza, built for Pharaoh Khufu around 2560 BCE, required an estimated 20 years and 20,000 workers to complete."
+  },
+  {
+    "world": "Calculus",
+    "name": "The Essence of Limits",
+    "description": "Understanding functions near a point and resolving indeterminates.",
+    "theory": "A limit describes the value a function approaches as the input gets closer to a target. Formal definition uses epsilon-delta. However, practically, calculating limits often leads to a '0/0' indeterminate form. HOW TO SOLVE 0/0 LIMITS: Step 1) Try Direct Substitution. If it yields a real number, you're done. Step 2) If it yields 0/0, use Algebraic Manipulation: factor polynomials and cancel common terms (e.g., (x^2-4)/(x-2) factors to (x-2)(x+2)/(x-2) = x+2). Step 3) If roots are involved, multiply the numerator and denominator by the conjugate. Step 4) If algebraic manipulation fails, apply L'Hopital's Rule: differentiate the top and bottom separately and substitute again."
+  },
+  {
+    "world": "Calculus",
+    "name": "Derivatives & Rates of Change",
+    "description": "Measuring instantaneous slope and mastering the Chain Rule.",
+    "theory": "The derivative f'(x) measures the slope of the tangent line. While the definition relies on limits, we use rules for efficiency. The most critical is the Chain Rule for composite functions: d/dx [f(g(x))] = f'(g(x)) * g'(x). HOW TO APPLY THE CHAIN RULE: Step 1) Identify the 'outer' function f(u) and the 'inner' function g(x). Step 2) Differentiate the outer function, leaving the inner function untouched. Step 3) Multiply by the derivative of the inner function. Example: for y = sin(x^2), the outer is sin(u) and inner is x^2. Derivative = cos(x^2) * 2x."
+  },
+  {
+    "world": "Calculus",
+    "name": "Integrals & Substitution",
+    "description": "The bridge between derivatives and areas, and the U-Substitution method.",
+    "theory": "The Fundamental Theorem connects integration (finding area) to differentiation by stating the integral of f(x) from a to b is F(b) - F(a), where F is the antiderivative. HOW TO USE U-SUBSTITUTION (Reverse Chain Rule): Step 1) Choose 'u' as a part of the integrand, usually the 'inner' function (e.g., the exponent or term inside a root). Step 2) Find du/dx and solve for dx. Step 3) Substitute 'u' and 'dx' into the integral so all x's disappear. Step 4) Integrate with respect to u. Step 5) Replace 'u' back with the original expression of x (for indefinite integrals) or evaluate using new bounds (for definite integrals)."
+  },
+  {
+    "world": "Calculus",
+    "name": "Infinite Series & The Ratio Test",
+    "description": "Adding an infinite number of terms and checking convergence.",
+    "theory": "An infinite series is the sum of a sequence. To find if a series converges to a finite number, we use convergence tests. The most powerful is the Ratio Test, perfect for factorials and exponentials. HOW TO APPLY THE RATIO TEST: Step 1) Take the absolute value of the ratio of the (n+1)-th term to the n-th term: |a_{n+1} / a_n|. Step 2) Take the limit of this ratio as n approaches infinity. Let this limit be L. Step 3) Interpret L: If L < 1, the series converges absolutely. If L > 1, the series diverges. If L = 1, the test is inconclusive, and you must use a different test (like Integral or Comparison test)."
   }
 ]

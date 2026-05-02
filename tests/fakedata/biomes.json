@@ -1,17 +1,31 @@
 [
   {
-    "world": "Eldoria",
-    "name": "The Whispering Woods",
-    "description": "An ancient forest where the trees speak and the paths shift at night."
+    "world": "English",
+    "name": "Grammar Groves",
+    "description": "Enchanted groves where sentence structure and parts of speech grow as living vines and ancient runes."
   },
   {
-    "world": "Eldoria",
-    "name": "Scorched Badlands",
-    "description": "A desolate wasteland cursed by the Fire God Ignaris, littered with ruins of a forgotten civilisation."
+    "world": "History",
+    "name": "Ancient Empires",
+    "description": "Crumbling colosseums and pyramid tombs housing the knowledge of the world's earliest civilizations."
   },
   {
-    "world": "Neon Abyss",
-    "name": "District Zero",
-    "description": "The lawless outer ring of the city where gangs and rogue AIs battle for control."
+    "world": "Calculus",
+    "name": "Limits",
+    "description": "The boundaries of reality where functions approach their ultimate destinies — the gateway to all analysis."
+  },
+  {
+    "world": "Calculus",
+    "name": "Derivatives",
+  },
+  {
+    "world": "Calculus",
+    "name": "Integrals",
+    "description": "Vast oceans and endless landscapes where the sum of infinite infinitesimals calculates the totality."
+  },
+  {
+    "world": "Calculus",
+    "name": "Series",
+    "description": "Infinite sequences of stepping stones that may converge to solid ground or diverge into the void."
   }
 ]

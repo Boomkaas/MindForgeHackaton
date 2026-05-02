@@ -1,38 +1,121 @@
 [
   {
-    "world": "Eldoria",
-    "biome": "The Whispering Woods",
-    "dungeon": "The Root Labyrinth",
-    "name": "Silence the Lurker",
-    "description": "A blind beast guards the deepest passage. Defeat it without making a sound.",
-    "difficulty": 3,
-    "enemies": 1
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow",
+    "name": "Noun Hunter", "description": "Identify and classify nouns in a series of enchanted sentences to unlock the path forward.", "difficulty": 1, "enemies": 5
   },
   {
-    "world": "Eldoria",
-    "biome": "The Whispering Woods",
-    "dungeon": "The Root Labyrinth",
-    "name": "Collect the Glowshrooms",
-    "description": "Gather 5 rare glowshrooms from the root tunnels without disturbing the spider nests.",
-    "difficulty": 2,
-    "enemies": 8
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow",
+    "name": "Verb Vanquisher", "description": "Choose the correct verb tense and form to dispel the grammar curses blocking the grove's exit.", "difficulty": 2, "enemies": 6
   },
   {
-    "world": "Eldoria",
-    "biome": "Scorched Badlands",
-    "dungeon": "The Ember Catacombs",
-    "name": "Break the Curse Seal",
-    "description": "Locate and destroy the ancient seal maintaining the fire curse. Four flame elementals guard it.",
-    "difficulty": 5,
-    "enemies": 4
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive",
+    "name": "Secrets of the Nile", "description": "Answer questions about ancient Egyptian civilization and geography to unseal the archive's inner chambers.", "difficulty": 2, "enemies": 4
   },
   {
-    "world": "Neon Abyss",
-    "biome": "District Zero",
-    "dungeon": "Server Farm 7",
-    "name": "Jack into the Core",
-    "description": "Hack past three firewall layers and extract the AI's memory core before it self-destructs.",
-    "difficulty": 4,
-    "enemies": 0
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive",
+    "name": "Builder of Pyramids", "description": "Demonstrate knowledge of pharaonic dynasties and pyramid construction to claim the archive's grand prize.", "difficulty": 3, "enemies": 6
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties",
+    "name": "The Limit Gateway", "description": "Evaluate limits using direct substitution, factoring, and the fundamental limit laws.", "difficulty": 1, "enemies": 5
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties",
+    "name": "Algebraic Manipulation", "description": "Resolve 0/0 indeterminate forms by factoring, rationalization, and conjugate multiplication.", "difficulty": 2, "enemies": 7
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits",
+    "name": "The First Remarkable Limit", "description": "Master the limit $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$ and its algebraic variations.", "difficulty": 2, "enemies": 6
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits",
+    "name": "The Second Remarkable Limit", "description": "Conquer the limit $\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = e$ and its disguised forms.", "difficulty": 3, "enemies": 8
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Continuity & Asymptotes",
+    "name": "Continuity Checker", "description": "Determine continuity of piecewise functions and find parameter values that restore continuity.", "difficulty": 2, "enemies": 6
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Continuity & Asymptotes",
+    "name": "Asymptote Explorer", "description": "Find all vertical, horizontal, and oblique asymptotes of rational functions.", "difficulty": 3, "enemies": 8
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules",
+    "name": "The Derivative Definition", "description": "Compute derivatives from first principles using the limit definition $f'(x) = \\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}$.", "difficulty": 2, "enemies": 5
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules",
+    "name": "Power and Trig Rules", "description": "Apply the power, product, quotient, and standard trigonometric differentiation rules.", "difficulty": 2, "enemies": 8
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation",
+    "name": "Composite Conqueror", "description": "Apply the chain rule to differentiate composite functions of increasing complexity.", "difficulty": 3, "enemies": 8
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation",
+    "name": "Implicit Secrets", "description": "Find dy/dx for equations where y cannot be isolated using implicit differentiation.", "difficulty": 4, "enemies": 10
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "L'Hopital's Rule",
+    "name": "Zero Over Zero", "description": "Resolve 0/0 indeterminate forms by applying L'Hopital's Rule iteratively.", "difficulty": 3, "enemies": 8
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "L'Hopital's Rule",
+    "name": "Infinity Showdown", "description": "Handle infinity/infinity and exponential indeterminate forms using L'Hopital's Rule.", "difficulty": 4, "enemies": 10
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives",
+    "name": "Extrema Explorer", "description": "Find critical points, classify local extrema, and determine absolute extrema on closed intervals.", "difficulty": 3, "enemies": 8
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives",
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution",
+    "name": "Antiderivative Awakening", "description": "Master the basic power and exponential rules to reverse differentiation.", "difficulty": 2, "enemies": 5
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution",
+    "name": "The Substitution Method", "description": "Undo the chain rule by strategically substituting variables to simplify integrals.", "difficulty": 3, "enemies": 7
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts",
+    "name": "Area Under the Curve", "description": "Apply the Fundamental Theorem of Calculus to evaluate exact areas over intervals.", "difficulty": 2, "enemies": 6
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts",
+    "name": "Integration by Parts", "description": "Use the product rule in reverse to conquer integrals of multiplied functions.", "difficulty": 4, "enemies": 8
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)",
+    "name": "Infinite Horizons", "description": "Evaluate integrals where the limits stretch to positive or negative infinity.", "difficulty": 4, "enemies": 6
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)",
+    "name": "Infinite Asymptotes", "description": "Determine convergence for functions that shoot to infinity within the integration interval.", "difficulty": 5, "enemies": 8
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence",
+    "name": "Summing the Infinite", "description": "Explore the behavior of infinite sequences and identify basic divergence criteria.", "difficulty": 2, "enemies": 5
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence",
+    "name": "Geometric and Telescoping", "description": "Find exact sums for convergent geometric series and telescoping sequences.", "difficulty": 3, "enemies": 7
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests",
+    "name": "The Ratio Test", "description": "Apply the mighty ratio test to determine absolute convergence of series with factorials and exponentials.", "difficulty": 4, "enemies": 8
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests",
+    "name": "The Integral Test", "description": "Draw parallels between improper integrals and series convergence to test tricky summations.", "difficulty": 4, "enemies": 6
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series",
+    "name": "Radius of Convergence", "description": "Find the interval where a power series safely converges to a valid function.", "difficulty": 4, "enemies": 7
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series",
+    "name": "Taylor Polynomials", "description": "Approximate transcendental functions using infinite polynomial expansions centered at specific points.", "difficulty": 5, "enemies": 10
   }
 ]
