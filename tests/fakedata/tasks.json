@@ -1079,11 +1079,367 @@
     "question": "What was the main system that replaced the putting-out system?", "answer": "The factory system", "options": ["The guild system", "The factory system", "The manorial system", "The sharecropping system"]
   },
   {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
+    "question": "Determine convergence of $\\sum_{n=1}^\\infty \\dfrac{n^n}{e^n}$.", "answer": "Diverges", "options": ["Converges absolutely", "Converges conditionally", "Diverges", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Does the p-series $\\sum_{n=1}^\\infty \\dfrac{1}{n^2}$ converge?", "answer": "Converges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Does the series $\\sum_{n=2}^\\infty \\dfrac{1}{n\\ln n}$ converge?", "answer": "Diverges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Does the series $\\sum_{n=1}^\\infty \\dfrac{1}{\\sqrt{n}}$ converge?", "answer": "Diverges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Evaluate the improper integral associated with $\\sum_{n=1}^\\infty \\dfrac{n}{n^2+1}$.", "answer": "Diverges", "options": ["Converges to $\\ln 2$", "Converges to $\\pi/4$", "Diverges", "Converges to 1"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Does $\\sum_{n=1}^\\infty n e^{-n^2}$ converge?", "answer": "Converges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "According to the Integral Test, if $\\int_1^\\infty f(x) dx$ converges, then $\\sum a_n$:", "answer": "Converges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Does $\\sum_{n=1}^\\infty \\dfrac{1}{n^3+1}$ converge?", "answer": "Converges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the radius of convergence for $\\sum_{n=0}^\\infty \\dfrac{x^n}{2^n}$.", "answer": "2", "options": ["1", "2", "$\\infty$", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the radius of convergence for $\\sum_{n=1}^\\infty \\dfrac{(x-1)^n}{n}$.", "answer": "1", "options": ["1", "2", "$\\infty$", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the radius of convergence for $\\sum_{n=0}^\\infty n! x^n$.", "answer": "0", "options": ["1", "$\\infty$", "0", "-1"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the interval of convergence for $\\sum_{n=0}^\\infty \\dfrac{x^n}{n!}$.", "answer": "$(-\\infty, \\infty)$", "options": ["$(-1, 1)$", "$[-1, 1]$", "$(-\\infty, \\infty)$", "$x=0$ only"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the radius of convergence for $\\sum_{n=1}^\\infty \\dfrac{(-1)^n x^n}{\\sqrt{n}}$.", "answer": "1", "options": ["1", "0", "$\\infty$", "2"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "If a power series converges at $x=5$ and is centered at $x=0$, it must converge at:", "answer": "$x=-3$", "options": ["$x=6$", "$x=-6$", "$x=-3$", "$x=5.5$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the interval of convergence for $\\sum_{n=1}^\\infty \\dfrac{x^n}{n 3^n}$.", "answer": "$[-3, 3)$", "options": ["$(-3, 3)$", "$[-3, 3]$", "$[-3, 3)$", "$(-3, 3]$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Find the 3rd degree Maclaurin polynomial for $e^{2x}$.", "answer": "$1 + 2x + 2x^2 + \\dfrac{4}{3}x^3$"
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Find the Maclaurin series for $\\cos x$.", "answer": "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!}$"
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Find the Taylor series for $\\dfrac{1}{1-x}$ centered at $x=0$.", "answer": "$\\sum_{n=0}^\\infty x^n$", "options": ["$\\sum_{n=0}^\\infty \\dfrac{x^n}{n!}$", "$\\sum_{n=0}^\\infty x^n$", "$\\sum_{n=0}^\\infty (-1)^n x^n$", "$\\sum_{n=0}^\\infty nx^{n-1}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Find the first non-zero term of the Maclaurin series for $\\ln(1+x)$.", "answer": "$x$", "options": ["1", "$x$", "$x^2/2$", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Use the Maclaurin series of $\\sin x$ to find $\\lim_{x \\to 0} \\dfrac{\\sin x - x}{x^3}$.", "answer": "$-\\dfrac{1}{6}$", "options": ["1", "0", "$-\\dfrac{1}{6}$", "$\\dfrac{1}{6}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Find the Maclaurin series for $e^{-x^2}$.", "answer": "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{n!}$", "options": ["$\\sum_{n=0}^\\infty \\dfrac{x^{2n}}{n!}$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{n!}$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^n}{n!}$", "$\\sum_{n=0}^\\infty \\dfrac{-x^{2n}}{n!}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Pointwise vs Uniform Convergence",
+    "question": "What is the pointwise limit of $f_n(x) = x^n$ on $[0, 1)$?", "answer": "0", "options": ["0", "1", "$\\infty$", "$x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Pointwise vs Uniform Convergence",
+    "question": "Does $f_n(x) = x^n$ converge uniformly on $[0, 1]$?", "answer": "No", "options": ["Yes", "No", "Only at $x=0$", "Only at $x=1$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Pointwise vs Uniform Convergence",
+    "question": "If $f_n \\to f$ uniformly and all $f_n$ are continuous, is $f$ continuous?", "answer": "Yes", "options": ["Yes", "No", "Only if differentiable", "Only on $(0, 1)$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Weierstrass M-Test",
+    "question": "If $|f_n(x)| \\leq M_n$ and $\\sum M_n$ converges, what type of convergence does $\\sum f_n(x)$ exhibit?", "answer": "Uniform and absolute", "options": ["Pointwise only", "Uniform and absolute", "Conditional", "Divergent"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Weierstrass M-Test",
+    "question": "Use the M-Test on $\\sum \\dfrac{\\sin(nx)}{n^2}$. What is a suitable $M_n$?", "answer": "$\\dfrac{1}{n^2}$", "options": ["$\\dfrac{1}{n}$", "$\\dfrac{1}{n^2}$", "$\\sin(n)$", "$n^2$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Functional Sequences & Series", "quest": "Weierstrass M-Test",
+    "question": "Does $\\sum \\dfrac{\\cos(nx)}{n^3}$ converge uniformly on $\\mathbb{R}$?", "answer": "Yes", "options": ["Yes", "No", "Only on $[0, \\pi]$", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "The Gradient Vector",
+    "question": "Find $\\nabla f$ for $f(x,y) = x^2 y$.", "answer": "$\\langle 2xy, x^2 \\rangle$", "options": ["$\\langle 2x, y \\rangle$", "$\\langle x^2, 2xy \\rangle$", "$\\langle 2xy, x^2 \\rangle$", "$\\langle 2, 0 \\rangle$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "The Gradient Vector",
+    "question": "Find $f_x$ for $f(x,y) = e^{xy}$.", "answer": "$y e^{xy}$", "options": ["$e^{xy}$", "$x e^{xy}$", "$y e^{xy}$", "$xy e^{xy}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "The Gradient Vector",
+    "question": "What does the gradient vector point towards?", "answer": "The direction of steepest ascent", "options": ["The direction of steepest ascent", "The minimum", "The level curve", "The origin"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "Directional Derivatives",
+    "question": "If $\\nabla f = \\langle 1, 2 \\rangle$ and $\\vec{u} = \\langle \\dfrac{3}{5}, \\dfrac{4}{5} \\rangle$, what is $D_{\\vec{u}}f$?", "answer": "$\\dfrac{11}{5}$", "options": ["3", "$\\dfrac{11}{5}$", "$\\dfrac{3}{5}$", "2"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "Directional Derivatives",
+    "question": "The directional derivative is maximized when the unit vector is in the direction of:", "answer": "The gradient", "options": ["The x-axis", "The origin", "The gradient", "The orthogonal vector"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "Directional Derivatives",
+    "question": "Find $D_{\\vec{u}}f$ if $\\vec{u}$ is orthogonal to $\\nabla f$.", "answer": "0", "options": ["1", "0", "$\\infty$", "$-1$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Double Integrals over Rectangles",
+    "question": "Evaluate $\\iint_R xy \\, dA$ where $R = [0,1] \\times [0,2]$.", "answer": "1", "options": ["0", "1", "2", "4"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Double Integrals over Rectangles",
+    "question": "What theorem allows swapping the order of integration for continuous functions on a rectangle?", "answer": "Fubini's Theorem", "options": ["Stokes' Theorem", "Green's Theorem", "Fubini's Theorem", "Pythagorean Theorem"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Double Integrals over Rectangles",
+    "question": "Evaluate $\\int_0^1 \\int_0^1 1 \\, dx \\, dy$.", "answer": "1", "options": ["0", "1", "2", "0.5"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Polar Coordinates Integration",
+    "question": "What is the area element $dA$ in polar coordinates?", "answer": "$r \\, dr \\, d\\theta$", "options": ["$dr \\, d\\theta$", "$r \\, dr \\, d\\theta$", "$r^2 \\, dr \\, d\\theta$", "$\\theta \\, dr \\, d\\theta$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Polar Coordinates Integration",
+    "question": "Evaluate $\\iint_D 1 \\, dA$ where $D$ is the unit disk.", "answer": "$\\pi$", "options": ["1", "$\\pi$", "$2\\pi$", "$\\pi/2$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Multiple Integrals", "quest": "Polar Coordinates Integration",
+    "question": "Convert $x^2 + y^2 = 4$ to polar coordinates.", "answer": "$r = 2$", "options": ["$r = 4$", "$r = 2$", "$r = 2\\cos\\theta$", "$\\theta = \\pi/2$"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Hamlet's Soliloquy",
+    "question": "In Hamlet's 'To be, or not to be' speech, what is he contemplating?", "answer": "Life and death", "options": ["Marriage", "Revenge", "Life and death", "Fleeing Denmark"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Hamlet's Soliloquy",
+    "question": "Who is the 'undiscovered country' from whose bourn no traveler returns?", "answer": "Death", "options": ["Death", "France", "England", "Purgatory"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Hamlet's Soliloquy",
+    "question": "Complete the quote: 'Thus conscience does make ___ of us all.'", "answer": "cowards", "options": ["kings", "fools", "cowards", "heroes"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Macbeth's Ambition",
+    "question": "Who initially prophesies that Macbeth will become king?", "answer": "The Three Witches", "options": ["Lady Macbeth", "King Duncan", "The Three Witches", "Banquo"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Macbeth's Ambition",
+    "question": "What hallucinatory object does Macbeth see before murdering Duncan?", "answer": "A floating dagger", "options": ["A floating dagger", "A bloody crown", "A ghost", "A white owl"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Macbeth's Ambition",
+    "question": "What is Lady Macbeth trying to wash from her hands while sleepwalking?", "answer": "Blood", "options": ["Ink", "Poison", "Blood", "Dirt"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "Steam and Steel",
+    "question": "Which invention by James Watt drastically improved industrial power?", "answer": "The steam engine", "options": ["The spinning jenny", "The steam engine", "The cotton gin", "The telegraph"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "Steam and Steel",
+    "question": "In which country did the Industrial Revolution originate?", "answer": "Great Britain", "options": ["France", "United States", "Great Britain", "Germany"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "Steam and Steel",
+    "question": "What fuel source became dominant during the early Industrial Revolution?", "answer": "Coal", "options": ["Wood", "Oil", "Coal", "Natural Gas"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "The Rise of Factories",
+    "question": "What was the main system that replaced the putting-out system?", "answer": "The factory system", "options": ["The guild system", "The factory system", "The manorial system", "The sharecropping system"]
+  },
+  {
     "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "The Rise of Factories",
     "question": "Which industry was the first to be fully industrialized?", "answer": "Textiles", "options": ["Agriculture", "Metallurgy", "Textiles", "Transportation"]
   },
   {
     "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "The Rise of Factories",
     "question": "What term describes the rapid growth of cities due to industrialization?", "answer": "Urbanization", "options": ["Gentrification", "Urbanization", "Suburbanization", "Industrialization"]
+  },
+  {
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Adjective Adventure",
+    "question": "Which word in this sentence is an adjective: 'The silver moon shone brightly'?", "answer": "silver", "options": ["silver", "moon", "shone", "brightly"]
+  },
+  {
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Adjective Adventure",
+    "question": "Identify the comparative adjective in this set.", "answer": "faster", "options": ["fast", "faster", "fastest", "quickly"]
+  },
+  {
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Adjective Adventure",
+    "question": "Which of these is a superlative adjective?", "answer": "tallest", "options": ["tall", "taller", "tallest", "highly"]
+  },
+  {
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Adverb Ambush",
+    "question": "Identify the adverb in the sentence: 'He spoke very softly.'", "answer": "softly", "options": ["He", "spoke", "very", "softly"]
+  },
+  {
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Adverb Ambush",
+    "question": "Adverbs often answer which of the following questions?", "answer": "How?", "options": ["What?", "Who?", "How?", "Which one?"]
+  },
+  {
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Adverb Ambush",
+    "question": "Which of these adverbs modifies an adjective: 'The extremely large dog barked'?", "answer": "extremely", "options": ["extremely", "large", "dog", "barked"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "The Rosetta Stone",
+    "question": "The Rosetta Stone features the same text in how many different scripts?", "answer": "3", "options": ["1", "2", "3", "4"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "The Rosetta Stone",
+    "question": "Which French scholar is credited with deciphering the hieroglyphs on the Rosetta Stone?", "answer": "Jean-François Champollion", "options": ["Napoleon Bonaparte", "Jean-François Champollion", "Thomas Young", "Howard Carter"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "The Rosetta Stone",
+    "question": "The text on the Rosetta Stone is a decree issued by which Pharaoh?", "answer": "Ptolemy V", "options": ["Khufu", "Akhenaten", "Ptolemy V", "Cleopatra VII"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Gods of Egypt",
+    "question": "Who was the Egyptian god of the afterlife and rebirth, often depicted with green skin?", "answer": "Osiris", "options": ["Ra", "Anubis", "Osiris", "Horus"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Gods of Egypt",
+    "question": "Which jackal-headed god was associated with mummification and the protection of the dead?", "answer": "Anubis", "options": ["Sobek", "Anubis", "Thoth", "Set"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Gods of Egypt",
+    "question": "Who was the goddess of magic, motherhood, and fertility, and the wife of Osiris?", "answer": "Isis", "options": ["Bastet", "Sekhmet", "Isis", "Hathor"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Squeeze Theorem",
+    "question": "Evaluate $\\lim_{x \\to 0} x^2 \\sin(1/x)$.", "answer": "0", "options": ["0", "1", "$\\infty$", "Does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Squeeze Theorem",
+    "question": "If $g(x) \\le f(x) \\le h(x)$ and $\\lim_{x \\to a} g(x) = L = \\lim_{x \\to a} h(x)$, then $\\lim_{x \\to a} f(x) = $?", "answer": "L", "options": ["0", "L", "$\\infty$", "undefined"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Squeeze Theorem",
+    "question": "To use the Squeeze Theorem for $\\lim_{x \\to \\infty} \\frac{\\cos x}{x}$, which lower and upper bounds are most appropriate?", "answer": "$-1/x$ and $1/x$", "options": ["$-1$ and $1$", "$-x$ and $x$", "$-1/x$ and $1/x$", "$0$ and $1/x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "Chain Rule in 3D",
+    "question": "If $z = f(x, y)$, $x = g(t)$, and $y = h(t)$, what is $dz/dt$?", "answer": "$\\frac{\\partial z}{\\partial x} \\frac{dx}{dt} + \\frac{\\partial z}{\\partial y} \\frac{dy}{dt}$", "options": ["$\\frac{\\partial z}{\\partial x} + \\frac{\\partial z}{\\partial y}$", "$\\frac{\\partial z}{\\partial x} \\frac{dx}{dt}$", "$\\frac{\\partial z}{\\partial x} \\frac{dx}{dt} + \\frac{\\partial z}{\\partial y} \\frac{dy}{dt}$", "$\\frac{dz}{dx} + \\frac{dz}{dy}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "Chain Rule in 3D",
+    "question": "Find $dz/dt$ if $z = x^2 + y^2$, $x = \\cos t$, $y = \\sin t$.", "answer": "0", "options": ["$2t$", "$\\cos t + \\sin t$", "1", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives", "quest": "Chain Rule in 3D",
+    "question": "The tree diagram for the chain rule of $w = f(x, y, z)$ where $x, y, z$ depend on $s, t$ has how many branches ending in $s$?", "answer": "3", "options": ["1", "2", "3", "6"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Othello's Jealousy",
+    "question": "What object is used by Iago to convince Othello of Desdemona's infidelity?", "answer": "A handkerchief", "options": ["A letter", "A ring", "A handkerchief", "A sword"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Othello's Jealousy",
+    "question": "What is Iago's primary motivation for destroying Othello?", "answer": "Resentment and professional jealousy", "options": ["He loves Desdemona", "Resentment and professional jealousy", "He wants to become King", "Othello killed his father"]
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies", "quest": "Othello's Jealousy",
+    "question": "Othello is often referred to by what title/epithet?", "answer": "The Moor of Venice", "options": ["The Prince of Tyre", "The Moor of Venice", "The Thane of Cawdor", "The King of Denmark"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "Child Labor Laws",
+    "question": "The Factory Act of 1833 in Britain set the minimum age for factory work at:", "answer": "9", "options": ["6", "9", "12", "15"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "Child Labor Laws",
+    "question": "Which social reformer is famous for his work exposing child labor in the US through photography?", "answer": "Lewis Hine", "options": ["Jacob Riis", "Lewis Hine", "Upton Sinclair", "Robert Owen"]
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution", "quest": "Child Labor Laws",
+    "question": "Industrialization initially led to which of the following labor conditions?", "answer": "Long hours and dangerous environments", "options": ["High wages and safe conditions", "Universal education", "Long hours and dangerous environments", "The 40-hour work week"]
+  },
+  {
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Noun Hunter",
+    "question": "Identify the abstract noun in this sentence: 'His bravery inspired everyone.'", "answer": "bravery", "options": ["His", "bravery", "inspired", "everyone"]
+  },
+  {
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow", "quest": "Noun Hunter",
+    "question": "Which of these is a collective noun?", "answer": "flock", "options": ["bird", "flying", "flock", "sky"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Secrets of the Nile",
+    "question": "The Nile River flows in which primary direction?", "answer": "North", "options": ["North", "South", "East", "West"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Secrets of the Nile",
+    "question": "What was the fertile land immediately surrounding the Nile called?", "answer": "The Black Land", "options": ["The Red Land", "The Black Land", "The Delta", "The Oasis"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{\\sin(3x)}{x}$.", "answer": "3", "options": ["1", "0", "3", "$\\infty$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{\\tan x}{x}$.", "answer": "1", "options": ["0", "1", "$\\pi$", "undefined"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Second Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to \\infty} (1 + 1/x)^{2x}$.", "answer": "$e^2$", "options": ["$e$", "$e^2$", "$2e$", "1"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Continuity & Asymptotes", "quest": "Continuity Checker",
+    "question": "A function $f(x)$ is continuous at $x=a$ if $\\lim_{x \\to a} f(x) = $?", "answer": "$f(a)$", "options": ["0", "$f(a)$", "$\\infty$", "1"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Continuity & Asymptotes", "quest": "Continuity Checker",
+    "question": "Find $k$ such that $f(x) = \\begin{cases} x+k, & x < 2 \\\\ 3x-1, & x \\ge 2 \\end{cases}$ is continuous at $x=2$.", "answer": "3", "options": ["1", "2", "3", "5"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "If $f(x) = c$, where $c$ is a constant, what is $f'(x)$?", "answer": "0", "options": ["1", "c", "0", "$x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "The derivative $f'(x)$ represents the ___ of the tangent line.", "answer": "slope", "options": ["length", "slope", "intercept", "curvature"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "Find $dy/dx$ for $x^2 + y^2 = 25$.", "answer": "$-x/y$", "options": ["$x/y$", "$-x/y$", "$2x/2y$", "$y/x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "Differentiate $xy = 1$ implicitly.", "answer": "$y + x \\dfrac{dy}{dx} = 0$", "options": ["$\\dfrac{dy}{dx} = 1$", "$y + x \\dfrac{dy}{dx} = 0$", "$x + y \\dfrac{dy}{dx} = 0$", "$\\dfrac{dy}{dx} = -x/y$"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Secrets of the Nile",
+    "question": "Which season in ancient Egypt was known as 'Akhet' or the season of inundation (flooding)?", "answer": "Flood season", "options": ["Planting season", "Harvest season", "Flood season", "Drought season"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Builder of Pyramids",
+    "question": "What was the primary material used for the casing of the Great Pyramid?", "answer": "Limestone", "options": ["Granite", "Sandstone", "Limestone", "Mudbrick"]
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive", "quest": "Builder of Pyramids",
+    "question": "The Step Pyramid of Djoser was designed by which famous architect?", "answer": "Imhotep", "options": ["Hemiunu", "Imhotep", "Senenmut", "Khafre"]
   }
 ]

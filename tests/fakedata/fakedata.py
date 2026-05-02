@@ -250,6 +250,10 @@ def seed_tasks(tasks_data: list, quest_ids: dict[str, str]):
             )
             print(f"  ✓ Task   : \"{t['question'][:55]}…\"  (quest={t['quest']})")
         conn.commit()
+    except KeyError as exc:
+        conn.rollback()
+        print(f"  ✗ Error: Task refers to non-existent quest '{exc.args[0]}'. Check tasks.json vs quests.json.")
+        sys.exit(1)
     except Exception as exc:
         conn.rollback()
         print(f"  ✗ DB error: {exc}")

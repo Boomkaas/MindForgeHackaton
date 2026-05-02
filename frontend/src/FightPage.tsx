@@ -95,6 +95,7 @@ export default function FightPage({
   const [phase, setPhase]           = useState<Phase>('loading')
   const [task, setTask]             = useState<Task | null>(null)
   const [selected, setSelected]     = useState<string | null>(null)
+  const [textInput, setTextInput]   = useState<string>('')
   const [feedback, setFeedback]     = useState<string>('')
   const [xpGained, setXpGained]     = useState(0)
   const [hpLost, setHpLost]         = useState(0)
@@ -105,6 +106,7 @@ export default function FightPage({
   const [playerShake, setPlayerShake] = useState(false)
   const [totalRounds, setTotalRounds] = useState(0)
   const [correctRounds, setCorrectRounds] = useState(0)
+  const [correctAnswer, setCorrectAnswer] = useState<string | null>(null)
 
   const mountedRef = useRef(true)
   useEffect(() => () => { mountedRef.current = false }, [])
@@ -114,7 +116,9 @@ export default function FightPage({
     if (!mountedRef.current) return
     setPhase('loading')
     setSelected(null)
+    setTextInput('')
     setFeedback('')
+    setCorrectAnswer(null)
     try {
       const t = await fetchRandomTask(worldId, dungeon.biome.id, dungeon.id, quest.id)
       if (!mountedRef.current) return
@@ -165,6 +169,7 @@ export default function FightPage({
         setXpGained(0)
         setHpLost(res.health_lost)
         setFeedback(res.message)
+        setCorrectAnswer(res.correct_answer || null)
         setPlayerShake(true)
         setTimeout(() => setPlayerShake(false), 600)
         setPhase('wrong')
@@ -358,34 +363,66 @@ export default function FightPage({
             </div>
 
             <div className="fight-options">
-              {task.options.map((opt, i) => {
-                let cls = 'fight-option'
-                if (selected) {
-                  if (opt === selected && phase === 'correct') cls += ' fight-option--correct'
-                  else if (opt === selected && phase === 'wrong') cls += ' fight-option--wrong'
-                  else cls += ' fight-option--disabled'
-                }
-                return (
-                  <button
-                    key={i}
-                    className={cls}
-                    onClick={() => handleAnswer(opt)}
+              {(!task.options || task.options.length === 0) ? (
+                <div className="fight-input-wrapper">
+                  <input
+                    type="text"
+                    className={`fight-text-input${phase === 'wrong' ? ' fight-text-input--wrong' : ''}${phase === 'correct' ? ' fight-text-input--correct' : ''}`}
+                    placeholder="Type your answer..."
+                    value={textInput}
+                    onChange={(e) => setTextInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && textInput.trim() && !selected) {
+                        handleAnswer(textInput.trim())
+                      }
+                    }}
                     disabled={!!selected}
-                    id={`fight-option-${i}`}
+                    autoFocus
+                  />
+                  <button
+                    className="fight-btn fight-btn--gold fight-input-strike"
+                    onClick={() => handleAnswer(textInput.trim())}
+                    disabled={!textInput.trim() || !!selected}
                   >
-                    <span className="fight-option__letter">{String.fromCharCode(65 + i)}</span>
-                    <span className="fight-option__text">
-                      <ReactMarkdown 
-                        remarkPlugins={[remarkMath]} 
-                        rehypePlugins={[rehypeKatex]}
-                        components={{ p: ({node, ...props}) => <span {...props} /> }}
-                      >
-                        {opt}
-                      </ReactMarkdown>
-                    </span>
+                    Strike
                   </button>
-                )
-              })}
+                  {phase === 'wrong' && correctAnswer && (
+                    <div className="fight-input-correct-reveal">
+                      Correct answer: <span className="gold-text">{correctAnswer}</span>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                task.options.map((opt, i) => {
+                  let cls = 'fight-option'
+                  if (selected) {
+                    if (opt === selected && phase === 'correct') cls += ' fight-option--correct'
+                    else if (opt === selected && phase === 'wrong') cls += ' fight-option--wrong'
+                    else if (phase === 'wrong' && correctAnswer && opt === correctAnswer) cls += ' fight-option--highlight-correct'
+                    else cls += ' fight-option--disabled'
+                  }
+                  return (
+                    <button
+                      key={i}
+                      className={cls}
+                      onClick={() => handleAnswer(opt)}
+                      disabled={!!selected}
+                      id={`fight-option-${i}`}
+                    >
+                      <span className="fight-option__letter">{String.fromCharCode(65 + i)}</span>
+                      <span className="fight-option__text">
+                        <ReactMarkdown 
+                          remarkPlugins={[remarkMath]} 
+                          rehypePlugins={[rehypeKatex]}
+                          components={{ p: ({node, ...props}) => <span {...props} /> }}
+                        >
+                          {opt}
+                        </ReactMarkdown>
+                      </span>
+                    </button>
+                  )
+                })
+              )}
             </div>
           </>
         )}

@@ -8,6 +8,7 @@ import {
 import MapView from './MapView'
 import QuestPanel from './QuestPanel'
 import FightPage from './FightPage'
+import AuthPage from './AuthPage'
 
 // ─── Enriched types ───────────────────────────────────────────────────────────
 
@@ -159,6 +160,7 @@ function WorldSidebar({ worlds, current, onSelect }: WorldSidebarProps) {
 // ─── App ──────────────────────────────────────────────────────────────────────
 
 export default function App() {
+  const [hasToken, setHasToken] = useState(() => !!sessionStorage.getItem('vk_token'))
   const [worlds, setWorlds]           = useState<World[]>([])
   const [world, setWorld]             = useState<World | null>(null)
   const [biomes, setBiomes]           = useState<Biome[]>([])
@@ -269,6 +271,10 @@ export default function App() {
 
   const visibleDungeons = dungeons
 
+  if (!hasToken) {
+    return <AuthPage onAuthSuccess={() => setHasToken(true)} />
+  }
+
   if (loading) {
     return (
       <div className="loading-overlay">
@@ -290,7 +296,7 @@ export default function App() {
         {/* Topbar */}
         <header className="topbar">
           <div className="topbar__left">
-            <span className="topbar__logo">⚔ VIBEKODERY</span>
+            <span className="topbar__logo">⚔ MINDFORGE</span>
             <div className="topbar__sep" />
             {world && (
               <div className="topbar__world-info">

@@ -1041,8 +1041,81 @@ html, body, #root {
   border-color: var(--ember);
   color: var(--ember);
 }
+.fight-option--highlight-correct {
+  background: rgba(80,200,120,.12) !important;
+  border-color: #50c878 !important;
+  color: #70e898 !important;
+  box-shadow: 0 0 14px rgba(80,200,120,.2);
+  animation: pulse-correct 1.5s infinite;
+}
+.fight-option--highlight-correct .fight-option__letter {
+  background: rgba(80,200,120,.2);
+  border-color: #50c878;
+  color: #70e898;
+}
+@keyframes pulse-correct {
+  0% { box-shadow: 0 0 14px rgba(80,200,120,.2); }
+  50% { box-shadow: 0 0 24px rgba(80,200,120,.5); }
+  100% { box-shadow: 0 0 14px rgba(80,200,120,.2); }
+}
 .fight-option--disabled {
   opacity: .4;
+}
+
+/* ─── Text Input for non-multiple-choice tasks ─── */
+.fight-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 500px;
+  animation: slidedown .3s ease;
+}
+.fight-text-input {
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+  transition: all .2s;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.5);
+}
+.fight-text-input:focus {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 20px rgba(201,168,76,.15), inset 0 2px 10px rgba(0,0,0,.5);
+  background: var(--bg-card-hover);
+}
+.fight-text-input--correct {
+  border-color: #50c878 !important;
+  color: #70e898 !important;
+  box-shadow: 0 0 20px rgba(80,200,120,.2) !important;
+}
+.fight-text-input--wrong {
+  border-color: var(--ember) !important;
+  color: var(--ember) !important;
+}
+.fight-input-strike {
+  min-width: 160px;
+  margin-top: 0;
+}
+.fight-input-correct-reveal {
+  font-size: 14px;
+  color: var(--text-muted);
+  letter-spacing: .5px;
+  background: rgba(0,0,0,.3);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+.gold-text {
+  color: var(--gold-bright);
+  font-weight: 600;
 }
 
 /* ─── General fight buttons ──────────────────────────────────────────────────── */
@@ -1163,3 +1236,217 @@ html, body, #root {
 .fight-result__stat-val--gold { color: var(--gold-bright); }
 .fight-result__stat-val--hp   { color: #ff7755; }
 
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Auth Page (Login / Sign Up)
+═══════════════════════════════════════════════════════════════════════════════ */
+
+/* Full-screen shell */
+.auth-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(201,168,76,.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(88,101,242,.06) 0%, transparent 55%),
+    var(--bg-deep);
+  overflow: hidden;
+}
+
+/* Decorative corner runes */
+.auth-rune {
+  position: absolute;
+  font-size: 160px;
+  color: var(--border);
+  pointer-events: none;
+  user-select: none;
+  opacity: .18;
+  line-height: 1;
+}
+.auth-rune--tl { top: -40px;  left: -30px; transform: rotate(-20deg); }
+.auth-rune--br { bottom: -40px; right: -30px; transform: rotate(160deg); }
+
+/* Card */
+.auth-card {
+  position: relative;
+  z-index: 10;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px 44px 36px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow), 0 0 60px rgba(0,0,0,.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  animation: popscale .35s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Logo & heading */
+.auth-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e1b14, #2a240e);
+  border: 2px solid var(--gold-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--gold);
+  text-shadow: 0 0 14px rgba(201,168,76,.7);
+  margin-bottom: 14px;
+  box-shadow: var(--glow);
+}
+.auth-title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  color: var(--gold);
+  text-shadow: 0 0 18px rgba(201,168,76,.45);
+  margin-bottom: 4px;
+}
+.auth-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+/* Mode tabs */
+.auth-tabs {
+  display: flex;
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: 22px;
+}
+.auth-tab {
+  flex: 1;
+  padding: 8px 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s;
+}
+.auth-tab:hover:not(.active) {
+  color: var(--parchment);
+  background: rgba(255,255,255,.04);
+}
+.auth-tab.active {
+  background: linear-gradient(135deg, rgba(201,168,76,.18), rgba(224,139,46,.1));
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-bright);
+  box-shadow: 0 0 10px rgba(201,168,76,.15);
+}
+
+/* Form */
+.auth-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.auth-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.auth-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.auth-input::placeholder { color: var(--text-dim); }
+.auth-input:focus {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 0 3px rgba(201,168,76,.1);
+}
+.auth-input:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Error */
+.auth-error {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255,90,31,.1);
+  border: 1px solid rgba(255,90,31,.25);
+  color: var(--ember);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Submit button — reuses quest-fight-btn visual pattern */
+.auth-submit {
+  width: 100%;
+  padding: 12px 0;
+  margin-top: 4px;
+  background: linear-gradient(135deg, rgba(201,168,76,.2), rgba(224,139,46,.12));
+  border: 1px solid var(--gold-dim);
+  border-radius: 8px;
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s;
+}
+.auth-submit:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(201,168,76,.32), rgba(224,139,46,.22));
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  box-shadow: 0 0 20px rgba(201,168,76,.28);
+  transform: translateY(-1px);
+}
+.auth-submit:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Footer link */
+.auth-footer {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.auth-switch-link {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color .2s;
+}
+.auth-switch-link:hover { color: var(--gold-bright); }
