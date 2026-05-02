@@ -166,7 +166,7 @@ export default function FightPage({
         }
       } else {
         setXpGained(0)
-        const damage = Math.floor(Math.random() * (40 - 25 + 1)) + 25
+        const damage = 10
         const newHp = Math.max(0, playerHp - damage)
         setPlayerHp(newHp)
         setHpLost(damage)

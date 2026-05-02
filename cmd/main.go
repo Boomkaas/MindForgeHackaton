@@ -36,23 +36,23 @@ func main() {
 	defer pool.Close()
 
 	// ── Repositories ──────────────────────────────────────────────────────────
-	userRepo    := repository.NewUserRepository(pool)
-	worldRepo   := repository.NewWorldRepository(pool)
-	theoryRepo  := repository.NewTheoryRepository(pool)
-	biomeRepo   := repository.NewBiomeRepository(pool)
+	userRepo := repository.NewUserRepository(pool)
+	worldRepo := repository.NewWorldRepository(pool)
+	theoryRepo := repository.NewTheoryRepository(pool)
+	biomeRepo := repository.NewBiomeRepository(pool)
 	dungeonRepo := repository.NewDungeonRepository(pool)
-	questRepo   := repository.NewQuestRepository(pool)
-	taskRepo    := repository.NewTaskRepository(pool)
+	questRepo := repository.NewQuestRepository(pool)
+	taskRepo := repository.NewTaskRepository(pool)
 
 	// ── Handlers ──────────────────────────────────────────────────────────────
-	authH    := handler.NewAuthHandler(userRepo, cfg.JWTSecret, cfg.JWTExpirationHours)
-	userH    := handler.NewUserHandler(userRepo)
-	worldH   := handler.NewWorldHandler(worldRepo, userRepo)
-	theoryH  := handler.NewTheoryHandler(theoryRepo)
-	biomeH   := handler.NewBiomeHandler(biomeRepo)
+	authH := handler.NewAuthHandler(userRepo, cfg.JWTSecret, cfg.JWTExpirationHours)
+	userH := handler.NewUserHandler(userRepo)
+	worldH := handler.NewWorldHandler(worldRepo, userRepo)
+	theoryH := handler.NewTheoryHandler(theoryRepo)
+	biomeH := handler.NewBiomeHandler(biomeRepo)
 	dungeonH := handler.NewDungeonHandler(dungeonRepo)
-	questH   := handler.NewQuestHandler(questRepo)
-	taskH    := handler.NewTaskHandler(taskRepo, worldRepo)
+	questH := handler.NewQuestHandler(questRepo)
+	taskH := handler.NewTaskHandler(taskRepo, worldRepo)
 
 	// ── Router ────────────────────────────────────────────────────────────────
 	r := router.New(authH, userH, worldH, theoryH, biomeH, dungeonH, questH, taskH, cfg.JWTSecret)
