@@ -27,32 +27,13 @@ function StatCard({ icon, label, value, sub, accent }: {
 
 function AccuracyRing({ correct, total }: { correct: number; total: number }) {
   const pct = total === 0 ? 0 : Math.round((correct / total) * 100)
-  const r = 44
-  const circ = 2 * Math.PI * r
-  const dash = (pct / 100) * circ
-
-  const color = pct >= 70 ? '#50c878' : pct >= 40 ? '#c9a84c' : '#ff5a1f'
+  const color = pct >= 70 ? 'var(--neon-green)' : pct >= 40 ? 'var(--neon-yellow)' : 'var(--neon-red)'
 
   return (
     <div className="stats-ring-wrap">
-      <svg width="110" height="110" viewBox="0 0 110 110">
-        {/* Track */}
-        <circle cx="55" cy="55" r={r} fill="none" stroke="rgba(255,255,255,.06)" strokeWidth="10" />
-        {/* Fill */}
-        <circle
-          cx="55" cy="55" r={r}
-          fill="none"
-          stroke={color}
-          strokeWidth="10"
-          strokeDasharray={`${dash} ${circ}`}
-          strokeLinecap="round"
-          transform="rotate(-90 55 55)"
-          style={{ transition: 'stroke-dasharray 1s ease', filter: `drop-shadow(0 0 6px ${color})` }}
-        />
-      </svg>
       <div className="stats-ring-label">
         <span className="stats-ring-pct" style={{ color }}>{pct}%</span>
-        <span className="stats-ring-sub">accuracy</span>
+        <span className="stats-ring-sub">ACCURACY</span>
       </div>
     </div>
   )
@@ -128,19 +109,19 @@ export default function StatsPage({ stats, onReset }: Props) {
       {/* ── Header ── */}
       <div className="stats-header">
         <div className="stats-header__left">
-          <h2 className="stats-title">📊 Your Progress</h2>
-          <p className="stats-subtitle">Track your learning journey across all quests</p>
+          <h2 className="stats-title">SYSTEM STATUS</h2>
+          <p className="stats-subtitle">SESSION METRICS AND HISTORICAL DATA</p>
         </div>
-        <button className="stats-reset-btn" onClick={onReset} title="Reset all statistics">
-          🗑 Reset
+        <button className="stats-reset-btn" onClick={onReset}>
+          WIPE DATA
         </button>
       </div>
 
       {isEmpty ? (
         <div className="stats-empty">
-          <div className="stats-empty__icon">⚔️</div>
-          <div className="stats-empty__title">No battles yet</div>
-          <div className="stats-empty__sub">Complete some quests to see your statistics here.</div>
+          <div className="stats-empty__icon">?</div>
+          <div className="stats-empty__title">NO DATA FOUND</div>
+          <div className="stats-empty__sub">INITIATE COMBAT TO GENERATE METRICS</div>
         </div>
       ) : (
         <>
