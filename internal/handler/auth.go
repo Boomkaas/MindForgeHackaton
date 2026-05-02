@@ -42,7 +42,7 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 
 	user, err := h.users.Create(r.Context(), req.Username, req.Email, string(hashed))
 	if err != nil {
-		writeError(w, http.StatusConflict, "username or email already taken")
+		writeError(w, http.StatusConflict, fmt.Sprintf("username or email already taken (or db error): %v", err))
 		return
 	}
 
@@ -63,7 +63,7 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 
 	user, hashed, err := h.users.GetByUsername(r.Context(), req.Username)
 	if err != nil {
-		writeError(w, http.StatusUnauthorized, "invalid credentials")
+		writeError(w, http.StatusUnauthorized, fmt.Sprintf("invalid credentials (or db error): %v", err))
 		return
 	}
 

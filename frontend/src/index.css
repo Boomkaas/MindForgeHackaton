@@ -571,47 +571,6 @@ html, body, #root {
   color: var(--ember);
 }
 
-/* ─── Task drawer ────────────────────────────────────────────────────────────── */
-.task-drawer {
-  border-top: 1px solid var(--border);
-  background: #10111a;
-  padding: 18px;
-  flex-shrink: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height .35s ease;
-}
-.task-drawer.open { max-height: 280px; }
-
-.task-drawer__label {
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--text-dim);
-  margin-bottom: 12px;
-}
-.task-drawer__question {
-  font-size: 14px;
-  color: var(--parchment);
-  line-height: 1.7;
-  margin-bottom: 14px;
-}
-.task-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.task-option {
-  padding: 8px 12px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 12px;
-  color: var(--text-primary);
-  cursor: default;
-  transition: border-color .15s;
-  line-height: 1.4;
-}
 
 /* ─── Loading / error ────────────────────────────────────────────────────────── */
 .loading-overlay {
@@ -653,3 +612,581 @@ html, body, #root {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Quest Fight Button
+═══════════════════════════════════════════════════════════════════════════════ */
+.quest-fight-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, rgba(201,168,76,.15), rgba(224,139,46,.1));
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s;
+}
+.quest-fight-btn:hover {
+  background: linear-gradient(135deg, rgba(201,168,76,.28), rgba(224,139,46,.2));
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  box-shadow: 0 0 14px rgba(201,168,76,.25);
+  transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Fight Page — full-screen overlay
+═══════════════════════════════════════════════════════════════════════════════ */
+.fight-page {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255,90,31,.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 30%, rgba(201,168,76,.07) 0%, transparent 50%),
+    var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ─── Fight Header ───────────────────────────────────────────────────────────── */
+.fight-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  height: 58px;
+  background: linear-gradient(to bottom, #12131a, #0e0f16);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  gap: 16px;
+}
+.fight-back {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.fight-back:hover {
+  border-color: var(--ember);
+  color: var(--ember);
+}
+.fight-header__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.fight-header__dungeon {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.fight-header__quest {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: .8px;
+}
+.fight-header__difficulty { flex-shrink: 0; }
+.fight-stars { font-size: 14px; letter-spacing: 2px; }
+.fight-stars .lit  { color: var(--gold); }
+.fight-stars .dim  { color: var(--text-dim); }
+
+/* ─── Arena ──────────────────────────────────────────────────────────────────── */
+.fight-arena {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  flex: 0 0 auto;
+  padding: 28px 48px 20px;
+  background:
+    linear-gradient(to bottom, rgba(14,15,22,.0), rgba(14,15,22,.6));
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─── Combatant block ────────────────────────────────────────────────────────── */
+.fight-combatant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 280px;
+}
+.fight-combatant__name {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--parchment);
+}
+
+/* Sprite */
+.fight-sprite {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fight-sprite__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gold-dim);
+  background: radial-gradient(circle, #1e1a10 35%, #0e0d08 100%);
+  box-shadow: 0 0 32px rgba(201,168,76,.12), inset 0 0 20px rgba(0,0,0,.6);
+}
+.fight-sprite__bg--player {
+  border-color: #5865f2;
+  background: radial-gradient(circle, #12141e 35%, #0a0b10 100%);
+  box-shadow: 0 0 32px rgba(88,101,242,.18), inset 0 0 20px rgba(0,0,0,.6);
+}
+.fight-sprite__emoji {
+  position: relative;
+  font-size: 60px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.8));
+  z-index: 2;
+}
+
+/* Hit FX */
+.fight-hit-fx {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  font-size: 28px;
+  z-index: 10;
+  animation: hitpop .5s ease-out forwards;
+  pointer-events: none;
+}
+.fight-hit-fx--player { color: var(--ember); }
+.fight-hit-fx--enemy  { color: var(--gold-bright); }
+@keyframes hitpop {
+  0%   { transform: scale(0.5) rotate(-15deg); opacity: 0; }
+  40%  { transform: scale(1.4) rotate(10deg);  opacity: 1; }
+  100% { transform: scale(1.0) rotate(0deg);   opacity: 0; }
+}
+
+/* Shake */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px) rotate(-2deg); }
+  40%      { transform: translateX(8px)  rotate(2deg); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(5px); }
+}
+.fight-sprite.shake { animation: shake 0.55s ease; }
+
+/* HP bar */
+.hpbar { width: 100%; }
+.hpbar__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.hpbar__val { font-weight: 600; color: var(--text-primary); }
+.hpbar__track {
+  height: 8px;
+  background: rgba(255,255,255,.06);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.hpbar__fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width .6s ease;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Enemy count skulls */
+.fight-enemy-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  margin-top: 2px;
+}
+.fight-skull { font-size: 14px; transition: all .3s; }
+.fight-skull.dead { filter: grayscale(1); opacity: .35; }
+
+/* XP badge */
+.fight-xp-badge {
+  font-size: 11px;
+  padding: 3px 12px;
+  border-radius: 14px;
+  background: rgba(201,168,76,.1);
+  border: 1px solid rgba(201,168,76,.2);
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+
+/* ─── VS divider ─────────────────────────────────────────────────────────────── */
+.fight-vs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+.fight-vs__circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: #1a1b28;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+.fight-progress-bar {
+  width: 4px;
+  height: 80px;
+  background: rgba(255,255,255,.06);
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column-reverse;
+}
+.fight-progress-bar__fill {
+  width: 100%;
+  background: linear-gradient(to top, var(--ember), var(--gold));
+  border-radius: 2px;
+  transition: height .6s ease;
+  box-shadow: 0 0 8px rgba(201,168,76,.5);
+}
+
+/* ─── Feedback banner ────────────────────────────────────────────────────────── */
+.fight-feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+  animation: slidedown .25s ease;
+}
+@keyframes slidedown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fight-feedback--correct {
+  background: rgba(80,200,120,.08);
+  color: #60d080;
+}
+.fight-feedback--wrong {
+  background: rgba(255,90,31,.08);
+  color: var(--ember);
+}
+.fight-feedback__icon { font-size: 16px; }
+.fight-feedback__msg  { flex: 1; }
+.fight-feedback__xp {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  color: var(--gold-bright);
+  background: rgba(201,168,76,.12);
+  border: 1px solid rgba(201,168,76,.2);
+  border-radius: 12px;
+  padding: 2px 10px;
+}
+.fight-feedback__hp {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  color: var(--ember);
+  background: rgba(255,90,31,.1);
+  border: 1px solid rgba(255,90,31,.2);
+  border-radius: 12px;
+  padding: 2px 10px;
+}
+
+/* ─── Question area ──────────────────────────────────────────────────────────── */
+.fight-question-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 40px;
+  overflow-y: auto;
+  gap: 20px;
+}
+
+/* Loading state */
+.fight-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-dim);
+}
+.fight-loading__rune {
+  font-size: 40px;
+  animation: spin 2s linear infinite;
+}
+.fight-loading__text {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+/* Question card */
+.fight-question {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  width: 100%;
+  max-width: 680px;
+  position: relative;
+}
+.fight-question::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--gold), var(--amber));
+  border-radius: 3px 0 0 3px;
+}
+.fight-question__num {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  display: block;
+  margin-bottom: 10px;
+}
+.fight-question__text {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--parchment);
+  line-height: 1.7;
+}
+
+/* Options grid */
+.fight-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  max-width: 680px;
+}
+.fight-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all .18s;
+  text-align: left;
+  line-height: 1.45;
+}
+.fight-option:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+  border-color: var(--gold-dim);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+.fight-option:disabled { cursor: default; }
+.fight-option__letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(201,168,76,.1);
+  border: 1px solid rgba(201,168,76,.2);
+  color: var(--gold-dim);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.fight-option__text { flex: 1; }
+
+/* Answer states */
+.fight-option--correct {
+  background: rgba(80,200,120,.12) !important;
+  border-color: #50c878 !important;
+  color: #70e898 !important;
+  box-shadow: 0 0 14px rgba(80,200,120,.2);
+}
+.fight-option--correct .fight-option__letter {
+  background: rgba(80,200,120,.2);
+  border-color: #50c878;
+  color: #70e898;
+}
+.fight-option--wrong {
+  background: rgba(255,90,31,.1) !important;
+  border-color: var(--ember) !important;
+  color: var(--ember) !important;
+}
+.fight-option--wrong .fight-option__letter {
+  background: rgba(255,90,31,.15);
+  border-color: var(--ember);
+  color: var(--ember);
+}
+.fight-option--disabled {
+  opacity: .4;
+}
+
+/* ─── General fight buttons ──────────────────────────────────────────────────── */
+.fight-btn {
+  padding: 12px 32px;
+  border-radius: 8px;
+  border: 1px solid;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s;
+  margin-top: 8px;
+}
+.fight-btn--gold {
+  background: linear-gradient(135deg, rgba(201,168,76,.2), rgba(224,139,46,.12));
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+.fight-btn--gold:hover {
+  background: linear-gradient(135deg, rgba(201,168,76,.32), rgba(224,139,46,.22));
+  box-shadow: 0 0 20px rgba(201,168,76,.3);
+  transform: translateY(-1px);
+}
+.fight-btn--ember {
+  background: linear-gradient(135deg, rgba(255,90,31,.15), rgba(200,50,20,.1));
+  border-color: var(--ember);
+  color: var(--ember);
+}
+.fight-btn--ember:hover {
+  background: linear-gradient(135deg, rgba(255,90,31,.25), rgba(200,50,20,.18));
+  box-shadow: 0 0 20px rgba(255,90,31,.3);
+  transform: translateY(-1px);
+}
+
+/* ─── Victory / Defeat overlay ───────────────────────────────────────────────── */
+.fight-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadein .4s ease;
+}
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.fight-overlay--victory {
+  background: radial-gradient(ellipse at center, rgba(201,168,76,.12) 0%, rgba(12,13,17,.96) 70%);
+}
+.fight-overlay--defeat {
+  background: radial-gradient(ellipse at center, rgba(255,40,40,.10) 0%, rgba(12,13,17,.96) 70%);
+}
+
+.fight-result {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: var(--shadow), 0 0 60px rgba(0,0,0,.6);
+  animation: popscale .35s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popscale {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+.fight-result__emoji { font-size: 72px; line-height: 1; }
+.fight-result__title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--gold-bright);
+}
+.fight-overlay--defeat .fight-result__title { color: var(--ember); }
+.fight-result__sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: .5px;
+  text-align: center;
+}
+.fight-result__stats {
+  display: flex;
+  gap: 20px;
+  margin: 10px 0 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.fight-result__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 18px;
+  min-width: 90px;
+}
+.fight-result__stat-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+.fight-result__stat-val {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+}
+.fight-result__stat-val--gold { color: var(--gold-bright); }
+.fight-result__stat-val--hp   { color: #ff7755; }
+

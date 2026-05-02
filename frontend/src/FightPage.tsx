@@ -1,0 +1,381 @@
+// src/FightPage.tsx — RPG combat screen
+
+import { useState, useEffect, useCallback, useRef } from 'react'
+import { fetchRandomTask, submitAnswer, type Task } from './api'
+import type { DungeonWithContext, QuestWithTask } from './App'
+
+// ─── Enemy sprites by name keyword ───────────────────────────────────────────
+function enemyEmoji(questName: string): string {
+  const n = questName.toLowerCase()
+  if (n.includes('goblin'))   return '👺'
+  if (n.includes('dragon'))   return '🐲'
+  if (n.includes('skeleton') || n.includes('bone')) return '💀'
+  if (n.includes('witch') || n.includes('mage'))    return '🧙'
+  if (n.includes('troll'))    return '👹'
+  if (n.includes('wolf'))     return '🐺'
+  if (n.includes('demon'))    return '😈'
+  if (n.includes('spider'))   return '🕷️'
+  if (n.includes('orc'))      return '👿'
+  if (n.includes('undead') || n.includes('zombie')) return '🧟'
+  if (n.includes('king'))     return '👑'
+  if (n.includes('server') || n.includes('data'))   return '🤖'
+  return '⚔️'
+}
+
+function enemyTitle(questName: string): string {
+  const n = questName.toLowerCase()
+  if (n.includes('goblin'))   return 'Goblin Warlord'
+  if (n.includes('dragon'))   return 'Ancient Dragon'
+  if (n.includes('skeleton')) return 'Bone Revenant'
+  if (n.includes('witch') || n.includes('mage')) return 'Dark Mage'
+  if (n.includes('troll'))    return 'Stone Troll'
+  if (n.includes('wolf'))     return 'Dire Wolf'
+  if (n.includes('demon'))    return 'Infernal Demon'
+  if (n.includes('orc'))      return 'Orc Berserker'
+  if (n.includes('king'))     return 'Ancient King'
+  if (n.includes('server'))   return 'Corrupted AI'
+  return 'Shadow Wraith'
+}
+
+// ─── Stars component ──────────────────────────────────────────────────────────
+function Stars({ n }: { n: number }) {
+  return (
+    <span className="fight-stars">
+      {Array.from({ length: 5 }, (_, i) => (
+        <span key={i} className={i < n ? 'lit' : 'dim'}>{i < n ? '★' : '☆'}</span>
+      ))}
+    </span>
+  )
+}
+
+// ─── Health bar ───────────────────────────────────────────────────────────────
+function HealthBar({ current, max, label, colorVar }: { current: number; max: number; label: string; colorVar: string }) {
+  const pct = Math.max(0, Math.min(100, (current / max) * 100))
+  return (
+    <div className="hpbar">
+      <div className="hpbar__labels">
+        <span className="hpbar__name">{label}</span>
+        <span className="hpbar__val">{current} / {max}</span>
+      </div>
+      <div className="hpbar__track">
+        <div
+          className="hpbar__fill"
+          style={{ width: `${pct}%`, background: `var(${colorVar})` }}
+        />
+      </div>
+    </div>
+  )
+}
+
+// ─── Props ────────────────────────────────────────────────────────────────────
+interface FightPageProps {
+  dungeon:       DungeonWithContext
+  quest:         QuestWithTask
+  worldId:       string
+  charHp:        number
+  charMaxHp:     number
+  charXp:        number
+  onClose:       () => void
+  onStatUpdate:  (hp: number, xp: number) => void
+}
+
+type Phase = 'loading' | 'question' | 'correct' | 'wrong' | 'victory' | 'defeat'
+
+export default function FightPage({
+  dungeon, quest, worldId,
+  charHp, charMaxHp, charXp,
+  onClose, onStatUpdate,
+}: FightPageProps) {
+  const totalEnemies = Math.max(1, quest.enemies)
+
+  // ── state ──────────────────────────────────────────────────────────────────
+  const [phase, setPhase]           = useState<Phase>('loading')
+  const [task, setTask]             = useState<Task | null>(null)
+  const [selected, setSelected]     = useState<string | null>(null)
+  const [feedback, setFeedback]     = useState<string>('')
+  const [xpGained, setXpGained]     = useState(0)
+  const [hpLost, setHpLost]         = useState(0)
+  const [enemiesLeft, setEnemiesLeft] = useState(totalEnemies)
+  const [playerHp, setPlayerHp]     = useState(charHp)
+  const [playerXp, setPlayerXp]     = useState(charXp)
+  const [enemyShake, setEnemyShake] = useState(false)
+  const [playerShake, setPlayerShake] = useState(false)
+  const [totalRounds, setTotalRounds] = useState(0)
+  const [correctRounds, setCorrectRounds] = useState(0)
+
+  const mountedRef = useRef(true)
+  useEffect(() => () => { mountedRef.current = false }, [])
+
+  // ── load a task ────────────────────────────────────────────────────────────
+  const loadTask = useCallback(async () => {
+    if (!mountedRef.current) return
+    setPhase('loading')
+    setSelected(null)
+    setFeedback('')
+    try {
+      const t = await fetchRandomTask(worldId, dungeon.biome.id, dungeon.id, quest.id)
+      if (!mountedRef.current) return
+      setTask(t)
+      setPhase('question')
+    } catch {
+      if (!mountedRef.current) return
+      setPhase('question')
+    }
+  }, [worldId, dungeon, quest])
+
+  useEffect(() => { loadTask() }, [loadTask])
+
+  // ── submit answer ──────────────────────────────────────────────────────────
+  async function handleAnswer(option: string) {
+    if (!task || selected || phase !== 'question') return
+    setSelected(option)
+
+    try {
+      const res = await submitAnswer(worldId, dungeon.biome.id, dungeon.id, quest.id, task.id, option)
+      if (!mountedRef.current) return
+
+      const newHp = res.character_current_health
+      const newXp = res.character_xp
+      setPlayerHp(newHp)
+      setPlayerXp(newXp)
+      onStatUpdate(newHp, newXp)
+      setTotalRounds(r => r + 1)
+
+      if (res.correct) {
+        setXpGained(res.xp_gained)
+        setHpLost(0)
+        setFeedback(res.message)
+        setCorrectRounds(r => r + 1)
+        setEnemyShake(true)
+        setTimeout(() => setEnemyShake(false), 600)
+
+        const newEnemies = enemiesLeft - 1
+        setEnemiesLeft(newEnemies)
+        setPhase('correct')
+
+        if (newEnemies <= 0) {
+          setTimeout(() => { if (mountedRef.current) setPhase('victory') }, 1400)
+        } else {
+          setTimeout(() => { if (mountedRef.current) loadTask() }, 1600)
+        }
+      } else {
+        setXpGained(0)
+        setHpLost(res.health_lost)
+        setFeedback(res.message)
+        setPlayerShake(true)
+        setTimeout(() => setPlayerShake(false), 600)
+        setPhase('wrong')
+
+        if (newHp <= 0) {
+          setTimeout(() => { if (mountedRef.current) setPhase('defeat') }, 1400)
+        } else {
+          setTimeout(() => { if (mountedRef.current) loadTask() }, 1800)
+        }
+      }
+    } catch {
+      if (!mountedRef.current) return
+      setPhase('question')
+      setSelected(null)
+    }
+  }
+
+  // ── derived ────────────────────────────────────────────────────────────────
+  const enemyMaxHp   = totalEnemies * 10
+  const enemyHp      = enemiesLeft * 10
+  const sprite       = enemyEmoji(quest.name)
+  const enemyName    = enemyTitle(quest.name)
+  const progressPct  = ((totalEnemies - enemiesLeft) / totalEnemies) * 100
+
+  // ── overlay screens ────────────────────────────────────────────────────────
+  if (phase === 'victory') {
+    return (
+      <div className="fight-overlay fight-overlay--victory">
+        <div className="fight-result">
+          <div className="fight-result__emoji">🏆</div>
+          <h2 className="fight-result__title">Victory!</h2>
+          <p className="fight-result__sub">Quest complete — all enemies defeated</p>
+          <div className="fight-result__stats">
+            <div className="fight-result__stat">
+              <span className="fight-result__stat-label">Rounds won</span>
+              <span className="fight-result__stat-val fight-result__stat-val--gold">{correctRounds}/{totalRounds}</span>
+            </div>
+            <div className="fight-result__stat">
+              <span className="fight-result__stat-label">XP gained</span>
+              <span className="fight-result__stat-val fight-result__stat-val--gold">+{playerXp - charXp}</span>
+            </div>
+            <div className="fight-result__stat">
+              <span className="fight-result__stat-label">HP remaining</span>
+              <span className="fight-result__stat-val fight-result__stat-val--hp">{playerHp}/{charMaxHp}</span>
+            </div>
+          </div>
+          <button className="fight-btn fight-btn--gold" onClick={onClose} id="fight-close-victory">
+            Return to Map
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  if (phase === 'defeat') {
+    return (
+      <div className="fight-overlay fight-overlay--defeat">
+        <div className="fight-result">
+          <div className="fight-result__emoji">💀</div>
+          <h2 className="fight-result__title">Defeated</h2>
+          <p className="fight-result__sub">Your health has been depleted</p>
+          <div className="fight-result__stats">
+            <div className="fight-result__stat">
+              <span className="fight-result__stat-label">Enemies slain</span>
+              <span className="fight-result__stat-val fight-result__stat-val--gold">{totalEnemies - enemiesLeft}/{totalEnemies}</span>
+            </div>
+            <div className="fight-result__stat">
+              <span className="fight-result__stat-label">XP gained</span>
+              <span className="fight-result__stat-val fight-result__stat-val--gold">+{Math.max(0, playerXp - charXp)}</span>
+            </div>
+          </div>
+          <button className="fight-btn fight-btn--ember" onClick={onClose} id="fight-close-defeat">
+            Retreat to Map
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  // ── main fight UI ──────────────────────────────────────────────────────────
+  return (
+    <div className="fight-page">
+
+      {/* ── Header ── */}
+      <div className="fight-header">
+        <button className="fight-back" onClick={onClose} id="fight-back-btn" title="Flee combat">
+          ← Flee
+        </button>
+        <div className="fight-header__center">
+          <span className="fight-header__dungeon">{dungeon.name}</span>
+          <span className="fight-header__quest">⚔ {quest.name}</span>
+        </div>
+        <div className="fight-header__difficulty">
+          <Stars n={quest.difficulty} />
+        </div>
+      </div>
+
+      {/* ── Arena ── */}
+      <div className="fight-arena">
+
+        {/* Enemy side */}
+        <div className="fight-combatant fight-combatant--enemy">
+          <div className={`fight-sprite fight-sprite--enemy${enemyShake ? ' shake' : ''}`}>
+            <div className="fight-sprite__bg" />
+            <div className="fight-sprite__emoji">{sprite}</div>
+            {phase === 'correct' && (
+              <div className="fight-hit-fx fight-hit-fx--enemy">⚡</div>
+            )}
+          </div>
+          <div className="fight-combatant__name">{enemyName}</div>
+          <HealthBar
+            current={enemyHp}
+            max={enemyMaxHp}
+            label="Enemy HP"
+            colorVar="--ember"
+          />
+          <div className="fight-enemy-count">
+            {Array.from({ length: totalEnemies }, (_, i) => (
+              <span key={i} className={`fight-skull${i < (totalEnemies - enemiesLeft) ? ' dead' : ''}`}>
+                {i < (totalEnemies - enemiesLeft) ? '💀' : '👾'}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* VS divider */}
+        <div className="fight-vs">
+          <div className="fight-vs__circle">VS</div>
+          <div className="fight-progress-bar">
+            <div className="fight-progress-bar__fill" style={{ height: `${progressPct}%` }} />
+          </div>
+        </div>
+
+        {/* Player side */}
+        <div className="fight-combatant fight-combatant--player">
+          <div className={`fight-sprite fight-sprite--player${playerShake ? ' shake' : ''}`}>
+            <div className="fight-sprite__bg fight-sprite__bg--player" />
+            <div className="fight-sprite__emoji">🧙‍♂️</div>
+            {phase === 'wrong' && (
+              <div className="fight-hit-fx fight-hit-fx--player">💢</div>
+            )}
+          </div>
+          <div className="fight-combatant__name">Hero</div>
+          <HealthBar
+            current={playerHp}
+            max={charMaxHp}
+            label="Your HP"
+            colorVar="--gold"
+          />
+          <div className="fight-xp-badge">
+            ⚔ {playerXp} XP
+          </div>
+        </div>
+      </div>
+
+      {/* ── Feedback banner ── */}
+      {feedback && (phase === 'correct' || phase === 'wrong') && (
+        <div className={`fight-feedback fight-feedback--${phase}`}>
+          {phase === 'correct' && <span className="fight-feedback__icon">✅</span>}
+          {phase === 'wrong'   && <span className="fight-feedback__icon">❌</span>}
+          <span className="fight-feedback__msg">{feedback}</span>
+          {phase === 'correct' && xpGained > 0 && (
+            <span className="fight-feedback__xp">+{xpGained} XP</span>
+          )}
+          {phase === 'wrong' && hpLost > 0 && (
+            <span className="fight-feedback__hp">−{hpLost} HP</span>
+          )}
+        </div>
+      )}
+
+      {/* ── Question area ── */}
+      <div className="fight-question-area">
+        {phase === 'loading' && (
+          <div className="fight-loading">
+            <div className="fight-loading__rune">⚔️</div>
+            <div className="fight-loading__text">Summoning challenge…</div>
+          </div>
+        )}
+
+        {(phase === 'question' || phase === 'correct' || phase === 'wrong') && task && (
+          <>
+            <div className="fight-question">
+              <span className="fight-question__num">
+                Enemy {totalEnemies - enemiesLeft + 1} of {totalEnemies}
+              </span>
+              <p className="fight-question__text">{task.question}</p>
+            </div>
+
+            <div className="fight-options">
+              {task.options.map((opt, i) => {
+                let cls = 'fight-option'
+                if (selected) {
+                  if (opt === selected && phase === 'correct') cls += ' fight-option--correct'
+                  else if (opt === selected && phase === 'wrong') cls += ' fight-option--wrong'
+                  else cls += ' fight-option--disabled'
+                }
+                return (
+                  <button
+                    key={i}
+                    className={cls}
+                    onClick={() => handleAnswer(opt)}
+                    disabled={!!selected}
+                    id={`fight-option-${i}`}
+                  >
+                    <span className="fight-option__letter">{String.fromCharCode(65 + i)}</span>
+                    <span className="fight-option__text">{opt}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </>
+        )}
+      </div>
+
+    </div>
+  )
+}

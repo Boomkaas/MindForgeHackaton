@@ -8,6 +8,7 @@ interface Props {
   quests: QuestWithTask[]
   loading: boolean
   onQuestClick: (q: QuestWithTask) => void
+  onFightQuest: (q: QuestWithTask) => void
 }
 
 function Stars({ n }: { n: number }) {
@@ -22,10 +23,9 @@ function Stars({ n }: { n: number }) {
   )
 }
 
-export default function QuestPanel({ dungeon, quests, loading, onQuestClick }: Props) {
+export default function QuestPanel({ dungeon, quests, loading, onQuestClick, onFightQuest }: Props) {
   const [expandedQuestId, setExpandedQuestId] = useState<string | null>(null)
 
-  // Reset expanded when dungeon changes
   if (!dungeon) {
     return (
       <aside className="quest-panel empty">
@@ -72,7 +72,7 @@ export default function QuestPanel({ dungeon, quests, loading, onQuestClick }: P
           function toggle() {
             if (!isExpanded) {
               setExpandedQuestId(q.id)
-              onQuestClick(q) // triggers task load
+              onQuestClick(q)
             } else {
               setExpandedQuestId(null)
             }
@@ -99,28 +99,19 @@ export default function QuestPanel({ dungeon, quests, loading, onQuestClick }: P
                     </span>
                   )}
                 </div>
+
+                {/* Fight button */}
+                <button
+                  className="quest-fight-btn"
+                  onClick={e => { e.stopPropagation(); onFightQuest(q) }}
+                  id={`fight-btn-${q.id}`}
+                  title="Enter combat for this quest"
+                >
+                  ⚔ Fight!
+                </button>
               </div>
 
-              {/* Inline task drawer */}
-              <div className={`task-drawer${isExpanded ? ' open' : ''}`}>
-                {q.taskLoading && (
-                  <div style={{ color: 'var(--text-dim)', fontSize: 11 }}>Loading task…</div>
-                )}
-                {!q.taskLoading && q.task === null && (
-                  <div style={{ color: 'var(--text-dim)', fontSize: 11 }}>No tasks available for this quest.</div>
-                )}
-                {!q.taskLoading && q.task && (
-                  <>
-                    <div className="task-drawer__label">⚡ Random Challenge</div>
-                    <div className="task-drawer__question">{q.task.question}</div>
-                    <div className="task-options">
-                      {q.task.options.map((opt, i) => (
-                        <div key={i} className="task-option">{opt}</div>
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
+
             </div>
           )
         })}

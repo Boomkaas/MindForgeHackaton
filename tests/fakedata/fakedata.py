@@ -86,6 +86,7 @@ def wipe_all_data():
     conn = psycopg2.connect(PG_DSN)
     cur = conn.cursor()
     try:
+        print(f"  ⌛ Wiping data in {PG_DSN.split('dbname=')[1].split(' ')[0]}...")
         cur.execute("""
             DO $$ BEGIN
                 TRUNCATE tasks, quests, dungeons, biomes, theories, worlds, users
@@ -116,10 +117,13 @@ def seed_users(users_data: list) -> dict[str, str]:
             headers={"Content-Type": "application/json"},
             timeout=10,
         )
-        if not r.ok:
+        if r.status_code == 409:
+            print(f"  ℹ User already exists: {u['username']}")
+        elif not r.ok:
             print(f"  ✗ Register failed for {u['username']}: {r.status_code} {r.text}")
             sys.exit(1)
-        print(f"  ✓ Registered  : {u['username']}")
+        else:
+            print(f"  ✓ Registered  : {u['username']}")
 
         resp = post("/api/auth/login", {"username": u["username"], "password": u["password"]})
         tokens[u["username"]] = resp["token"]

@@ -7,6 +7,7 @@ import {
 } from './api'
 import MapView from './MapView'
 import QuestPanel from './QuestPanel'
+import FightPage from './FightPage'
 
 // ─── Enriched types ───────────────────────────────────────────────────────────
 
@@ -113,6 +114,7 @@ export default function App() {
   const [questsLoading, setQuestsLoading] = useState(false)
   const [loading, setLoading]         = useState(true)
   const [error, setError]             = useState<string | null>(null)
+  const [fightQuest, setFightQuest]   = useState<QuestWithTask | null>(null)
 
   // ── Load biomes + dungeons for a world ────────────────────────────────────
   const loadWorld = useCallback(async (w: World) => {
@@ -255,12 +257,29 @@ export default function App() {
             quests={quests}
             loading={questsLoading}
             onQuestClick={loadTask}
+            onFightQuest={setFightQuest}
           />
         </main>
 
       </div>
 
       {error && <div className="error-banner">⚠ {error}</div>}
+
+      {/* ── Fight overlay ─────────────────────────────────────────────────── */}
+      {fightQuest && selDungeon && world && (
+        <FightPage
+          dungeon={selDungeon}
+          quest={fightQuest}
+          worldId={world.id}
+          charHp={world.character_current_health}
+          charMaxHp={world.character_max_health}
+          charXp={world.character_xp}
+          onClose={() => setFightQuest(null)}
+          onStatUpdate={(hp, xp) => {
+            setWorld(prev => prev ? { ...prev, character_current_health: hp, character_xp: xp } : prev)
+          }}
+        />
+      )}
     </div>
   )
 }

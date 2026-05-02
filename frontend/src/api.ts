@@ -128,3 +128,36 @@ export async function fetchRandomTask(
 export async function fetchTheories(worldId: string): Promise<Theory[]> {
   return apiFetch<Theory[]>(`/${worldId}/theory`)
 }
+
+export interface AnswerResult {
+  correct: boolean
+  message: string
+  xp_gained: number
+  health_lost: number
+  character_xp: number
+  character_current_health: number
+}
+
+export async function submitAnswer(
+  worldId: string,
+  biomeId: string,
+  dungeonId: string,
+  questId: string,
+  taskId: string,
+  answer: string,
+): Promise<AnswerResult> {
+  const token = await getToken()
+  const res = await fetch(
+    `${BASE}/${worldId}/${biomeId}/${dungeonId}/${questId}/${taskId}/answer`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ answer }),
+    },
+  )
+  if (!res.ok) throw new Error(`POST answer → ${res.status}`)
+  return res.json()
+}
