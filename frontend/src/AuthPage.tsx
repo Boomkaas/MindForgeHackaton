@@ -74,7 +74,7 @@ export default function AuthPage({ onAuthSuccess }: AuthPageProps) {
       <div className="auth-card">
         {/* Logo */}
         <div className="auth-logo">⚔</div>
-        <h1 className="auth-title">VIBEKODERY</h1>
+        <h1 className="auth-title">MINDFORGE</h1>
         <p className="auth-subtitle">
           {isLogin ? 'Enter the realm' : 'Begin your legend'}
         </p>
@@ -191,18 +191,6 @@ export default function AuthPage({ onAuthSuccess }: AuthPageProps) {
           </button>
         </form>
 
-        {/* Footer link */}
-        <p className="auth-footer">
-          {isLogin ? "No account yet? " : 'Already a hero? '}
-          <button
-            id={isLogin ? 'auth-goto-register' : 'auth-goto-login'}
-            type="button"
-            className="auth-switch-link"
-            onClick={() => switchMode(isLogin ? 'register' : 'login')}
-          >
-            {isLogin ? 'Sign Up' : 'Log In'}
-          </button>
-        </p>
       </div>
     </div>
   )
