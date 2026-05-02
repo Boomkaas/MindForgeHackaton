@@ -74,6 +74,26 @@ Retrieves the currently authenticated user's profile.
 
 ## Worlds
 
+### `GET /api/worlds`
+Returns all worlds owned by the authenticated user.
+
+**Response (200 OK):**
+```json
+[
+  {
+    "id": "123e4567-e89b-12d3-a456-426614174000",
+    "user_id": "123e4567-e89b-12d3-a456-426614174000",
+    "name": "Fantasy Realm",
+    "description": "A world full of magic and dragons.",
+    "tags": ["fantasy", "magic"],
+    "created_at": "2026-05-02T12:00:00Z",
+    "updated_at": "2026-05-02T12:00:00Z"
+  }
+]
+```
+
+---
+
 ### `POST /api/worlds`
 Creates a new world for the authenticated user.
 

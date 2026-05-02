@@ -17,6 +17,32 @@ func NewWorldRepository(pool *pgxpool.Pool) *WorldRepository {
 	return &WorldRepository{pool: pool}
 }
 
+func (r *WorldRepository) ListByUser(ctx context.Context, userID string) ([]models.World, error) {
+	const q = `
+		SELECT id, user_id, name, description, tags, created_at, updated_at
+		FROM worlds WHERE user_id = $1
+		ORDER BY created_at ASC`
+
+	rows, err := r.pool.Query(ctx, q, userID)
+	if err != nil {
+		return nil, fmt.Errorf("WorldRepository.ListByUser: %w", err)
+	}
+	defer rows.Close()
+
+	var result []models.World
+	for rows.Next() {
+		var w models.World
+		if err := rows.Scan(&w.ID, &w.UserID, &w.Name, &w.Description, &w.Tags, &w.CreatedAt, &w.UpdatedAt); err != nil {
+			return nil, fmt.Errorf("WorldRepository.ListByUser scan: %w", err)
+		}
+		result = append(result, w)
+	}
+	if result == nil {
+		result = []models.World{}
+	}
+	return result, rows.Err()
+}
+
 func (r *WorldRepository) Create(ctx context.Context, userID string, req *models.CreateWorldRequest) (*models.World, error) {
 	const q = `
 		INSERT INTO worlds (user_id, name, description, tags)

@@ -18,6 +18,17 @@ func NewWorldHandler(worlds *repository.WorldRepository) *WorldHandler {
 	return &WorldHandler{worlds: worlds}
 }
 
+// List handles GET /api/worlds — returns all worlds for the authenticated user
+func (h *WorldHandler) List(w http.ResponseWriter, r *http.Request) {
+	userID := middleware.GetUserID(r)
+	worlds, err := h.worlds.ListByUser(r.Context(), userID)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to fetch worlds")
+		return
+	}
+	writeJSON(w, http.StatusOK, worlds)
+}
+
 // Create handles POST /api/worlds
 func (h *WorldHandler) Create(w http.ResponseWriter, r *http.Request) {
 	userID := middleware.GetUserID(r)

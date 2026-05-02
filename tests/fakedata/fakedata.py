@@ -79,27 +79,46 @@ def section(title: str):
 
 # ─── Seed logic ───────────────────────────────────────────────────────────────
 
+def wipe_all_data():
+    """Truncates all tables so fakedata is fully idempotent. Safe on a fresh DB."""
+    conn = psycopg2.connect(PG_DSN)
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            DO $$ BEGIN
+                TRUNCATE tasks, quests, dungeons, biomes, theories, worlds, users
+                    RESTART IDENTITY CASCADE;
+            EXCEPTION WHEN undefined_table THEN
+                RAISE NOTICE 'Tables not found — migrations may not have run yet';
+            END $$;
+        """)
+        conn.commit()
+        print("  ✓ Wiped existing data")
+    except Exception as exc:
+        conn.rollback()
+        print(f"  ✗ Wipe failed: {exc}")
+        sys.exit(1)
+    finally:
+        cur.close()
+        conn.close()
+
+
 def seed_users(users_data: list) -> dict[str, str]:
-    """Registers all users, returns {username: token}."""
+    """Registers all users fresh, returns {username: token}."""
     section("Users")
     tokens: dict[str, str] = {}
     for u in users_data:
-        # Try register (may already exist)
         r = requests.post(
             f"{BASE_URL}/api/auth/register",
             json={"username": u["username"], "email": u["email"], "password": u["password"]},
             headers={"Content-Type": "application/json"},
             timeout=10,
         )
-        if r.ok:
-            print(f"  ✓ Registered  : {u['username']}")
-        elif r.status_code == 409:
-            print(f"  ~ Already exists: {u['username']}")
-        else:
+        if not r.ok:
             print(f"  ✗ Register failed for {u['username']}: {r.status_code} {r.text}")
             sys.exit(1)
+        print(f"  ✓ Registered  : {u['username']}")
 
-        # Login
         resp = post("/api/auth/login", {"username": u["username"], "password": u["password"]})
         tokens[u["username"]] = resp["token"]
         print(f"  ✓ Logged in   : {u['username']}")
@@ -243,15 +262,18 @@ def main():
 
     wait_for_backend()
 
-    users_data   = load("users.json")
-    worlds_data  = load("worlds.json")
+    users_data    = load("users.json")
+    worlds_data   = load("worlds.json")
     theories_data = load("theories.json")
-    biomes_data  = load("biomes.json")
+    biomes_data   = load("biomes.json")
     dungeons_data = load("dungeons.json")
-    quests_data  = load("quests.json")
-    tasks_data   = load("tasks.json")
+    quests_data   = load("quests.json")
+    tasks_data    = load("tasks.json")
 
-    tokens     = seed_users(users_data)
+    section("Reset")
+    wipe_all_data()
+
+    tokens      = seed_users(users_data)
     world_ids  = seed_worlds(worlds_data, tokens)
     seed_theories(theories_data, tokens, world_ids, worlds_data)
     biome_ids  = seed_biomes(biomes_data, tokens, world_ids, worlds_data)
