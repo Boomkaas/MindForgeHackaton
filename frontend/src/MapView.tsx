@@ -46,36 +46,8 @@ export default function MapView({ dungeons, gridMap, selectedDungeon, onSelectDu
      * .map-area  — static viewport, overflow:hidden so the panning world
      *              never spills into the sidebar or topbar.
      */
-    <div
-      className="map-area"
-      style={{
-        backgroundColor: '#1d2b53',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '40px',
-        overflow: 'hidden',
-      }}
-    >
-      {/*
-       * .map-canvas — the visible frame (border, shadow).
-       * overflow:hidden clips the oversized .map-world so the frame border
-       * is never exposed during the pan/zoom cycle.
-       */}
-      <div
-        className="map-canvas"
-        style={{
-          position: 'relative',
-          width: '100%',
-          maxWidth: '1200px',
-          aspectRatio: '3 / 2',
-          boxSizing: 'border-box',
-          boxShadow: '0 0 50px rgba(0,0,0,0.8)',
-          border: '8px solid #3e2723',
-          borderRadius: '8px',
-          overflow: 'hidden',
-        }}
-      >
+    <div className="map-area">
+      <div className="map-canvas">
         {/*
          * .map-world — the single animated layer.
          * BOTH the map image AND the dungeon pins live here.
