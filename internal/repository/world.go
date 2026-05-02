@@ -21,13 +21,13 @@ func NewWorldRepository(pool *pgxpool.Pool) *WorldRepository {
 func scanWorld(row interface{ Scan(...any) error }, w *models.World) error {
 	return row.Scan(
 		&w.ID, &w.UserID, &w.Name, &w.Description, &w.Tags,
-		&w.CharacterXP, &w.CharacterMaxHealth, &w.CharacterCurrentHealth,
+		&w.CharacterXP,
 		&w.CreatedAt, &w.UpdatedAt,
 	)
 }
 
 const worldColumns = `id, user_id, name, description, tags,
-	character_xp, character_max_health, character_current_health,
+	character_xp,
 	created_at, updated_at`
 
 func (r *WorldRepository) ListByUser(ctx context.Context, userID string) ([]models.World, error) {
@@ -120,17 +120,3 @@ func (r *WorldRepository) AddXP(ctx context.Context, worldID string, xp int) (*m
 	return w, nil
 }
 
-// TakeDamage decrements character_current_health (clamped to 0) and returns the updated world.
-func (r *WorldRepository) TakeDamage(ctx context.Context, worldID string, damage int) (*models.World, error) {
-	q := `UPDATE worlds
-		SET character_current_health = GREATEST(0, character_current_health - $1)
-		WHERE id = $2
-		RETURNING ` + worldColumns
-
-	w := &models.World{}
-	err := scanWorld(r.pool.QueryRow(ctx, q, damage, worldID), w)
-	if err != nil {
-		return nil, fmt.Errorf("WorldRepository.TakeDamage: %w", err)
-	}
-	return w, nil
-}

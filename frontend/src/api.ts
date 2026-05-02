@@ -9,8 +9,6 @@ export interface World {
   description: string
   tags: string[]
   character_xp: number
-  character_max_health: number
-  character_current_health: number
   created_at: string
   updated_at: string
 }
@@ -158,10 +156,8 @@ export interface AnswerResult {
   correct: boolean
   message: string
   xp_gained: number
-  health_lost: number
   correct_answer?: string
   character_xp: number
-  character_current_health: number
 }
 
 export async function submitAnswer(

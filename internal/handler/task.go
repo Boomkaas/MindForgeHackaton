@@ -12,7 +12,6 @@ import (
 
 const (
 	xpPerCorrectAnswer    = 100
-	healthPerWrongAnswer  = 10
 )
 
 type TaskHandler struct {
@@ -72,20 +71,18 @@ func (h *TaskHandler) Answer(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusInternalServerError, "failed to update character XP")
 			return
 		}
-		resp.CharacterXP            = updated.CharacterXP
-		resp.CharacterCurrentHealth = updated.CharacterCurrentHealth
+		resp.CharacterXP = updated.CharacterXP
 	} else {
-		resp.Message    = "Incorrect. Try again."
-		resp.HealthLost = healthPerWrongAnswer
+		resp.Message       = "Incorrect. Try again."
+		resp.CorrectAnswer = task.Answer
 
-		updated, err := h.worlds.TakeDamage(r.Context(), worldID, healthPerWrongAnswer)
+		// We still need to fetch the world to get the current XP (or we could just return the old XP)
+		world, err := h.worlds.GetByID(r.Context(), worldID)
 		if err != nil {
-			writeError(w, http.StatusInternalServerError, "failed to update character health")
+			writeError(w, http.StatusInternalServerError, "failed to fetch world info")
 			return
 		}
-		resp.CharacterXP            = updated.CharacterXP
-		resp.CharacterCurrentHealth = updated.CharacterCurrentHealth
-		resp.CorrectAnswer          = task.Answer
+		resp.CharacterXP = world.CharacterXP
 	}
 
 	writeJSON(w, http.StatusOK, resp)

@@ -216,7 +216,6 @@ function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: Wor
             <div className="world-sidebar__tooltip">
               <strong>{w.name}</strong>
               <span>⚔ {w.character_xp} xp</span>
-              <span>❤ {w.character_current_health}/{w.character_max_health}</span>
             </div>
           </div>
         )
@@ -451,9 +450,6 @@ export default function App() {
                 <span className="topbar__world-name">{world.name}</span>
                 <div className="topbar__stats">
                   <span className="topbar__stat topbar__stat--xp">⚔ {world.character_xp} XP</span>
-                  <span className="topbar__stat topbar__stat--hp">
-                    ❤ {world.character_current_health}/{world.character_max_health}
-                  </span>
                 </div>
               </div>
             )}
@@ -503,9 +499,6 @@ export default function App() {
           dungeon={selDungeon}
           quest={fightQuest}
           worldId={world.id}
-          charHp={world.character_current_health}
-          charMaxHp={world.character_max_health}
-          charXp={world.character_xp}
           onClose={() => {
             setFightQuest(null)
             // Re-fetch world to get updated stats from server
@@ -514,8 +507,8 @@ export default function App() {
               if (updated) setWorld(updated)
             }).catch(() => {})
           }}
-          onStatUpdate={(hp, xp) => {
-            setWorld(prev => prev ? { ...prev, character_current_health: hp, character_xp: xp } : prev)
+          onStatUpdate={(xp) => {
+            setWorld(prev => prev ? { ...prev, character_xp: xp } : prev)
           }}
           onRoundResult={(correct) => {
             if (selDungeon && fightQuest) {

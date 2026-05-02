@@ -26,8 +26,6 @@ CREATE TABLE worlds(
     tags TEXT[] DEFAULT '{}',
 
     character_xp INT NOT NULL DEFAULT 0,
-    character_max_health INT NOT NULL DEFAULT 100,
-    character_current_health INT NOT NULL DEFAULT 100,
 
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP

@@ -20,8 +20,6 @@ type World struct {
 	Description           string    `json:"description"`
 	Tags                  []string  `json:"tags"`
 	CharacterXP           int       `json:"character_xp"`
-	CharacterMaxHealth    int       `json:"character_max_health"`
-	CharacterCurrentHealth int      `json:"character_current_health"`
 	CreatedAt             time.Time `json:"created_at"`
 	UpdatedAt             time.Time `json:"updated_at"`
 }
@@ -135,10 +133,8 @@ type AnswerResponse struct {
 	Correct               bool   `json:"correct"`
 	Message               string `json:"message"`
 	XPGained              int    `json:"xp_gained"`
-	HealthLost            int    `json:"health_lost"`
 	CorrectAnswer         string `json:"correct_answer,omitempty"`
 	CharacterXP           int    `json:"character_xp"`
-	CharacterCurrentHealth int   `json:"character_current_health"`
 }
 
 type ErrorResponse struct {

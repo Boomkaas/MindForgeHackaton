@@ -75,11 +75,8 @@ interface FightPageProps {
   dungeon:       DungeonWithContext
   quest:         QuestWithTask
   worldId:       string
-  charHp:        number
-  charMaxHp:     number
-  charXp:        number
   onClose:       () => void
-  onStatUpdate:  (hp: number, xp: number) => void
+  onStatUpdate:  (xp: number) => void
   onRoundResult?: (correct: boolean) => void
   onVictory?:    () => void
 }
@@ -88,7 +85,6 @@ type Phase = 'loading' | 'question' | 'correct' | 'wrong' | 'victory' | 'defeat'
 
 export default function FightPage({
   dungeon, quest, worldId,
-  charHp, charMaxHp, charXp,
   onClose, onStatUpdate, onRoundResult, onVictory,
 }: FightPageProps) {
   const totalEnemies = Math.max(1, quest.enemies)
@@ -102,8 +98,9 @@ export default function FightPage({
   const [xpGained, setXpGained]     = useState(0)
   const [hpLost, setHpLost]         = useState(0)
   const [enemiesLeft, setEnemiesLeft] = useState(totalEnemies)
-  const [playerHp, setPlayerHp]     = useState(charHp)
-  const [playerXp, setPlayerXp]     = useState(charXp)
+  const [playerHp, setPlayerHp]     = useState(100)
+  const [playerMaxHp]               = useState(100)
+  const [playerXp, setPlayerXp]     = useState(0) // Internal XP tracking for the session
   const [enemyShake, setEnemyShake] = useState(false)
   const [playerShake, setPlayerShake] = useState(false)
   const [totalRounds, setTotalRounds] = useState(0)
@@ -143,11 +140,9 @@ export default function FightPage({
       const res = await submitAnswer(worldId, dungeon.biome.id, dungeon.id, quest.id, task.id, option)
       if (!mountedRef.current) return
 
-      const newHp = res.character_current_health
       const newXp = res.character_xp
-      setPlayerHp(newHp)
       setPlayerXp(newXp)
-      onStatUpdate(newHp, newXp)
+      onStatUpdate(newXp)
       setTotalRounds(r => r + 1)
 
       if (res.correct) {
@@ -171,7 +166,10 @@ export default function FightPage({
         }
       } else {
         setXpGained(0)
-        setHpLost(res.health_lost)
+        const damage = Math.floor(Math.random() * (40 - 25 + 1)) + 25
+        const newHp = Math.max(0, playerHp - damage)
+        setPlayerHp(newHp)
+        setHpLost(damage)
         setFeedback(res.message)
         setCorrectAnswer(res.correct_answer || null)
         onRoundResult?.(false)
@@ -228,11 +226,11 @@ export default function FightPage({
             </div>
             <div className="fight-result__stat">
               <span className="fight-result__stat-label">XP gained</span>
-              <span className="fight-result__stat-val fight-result__stat-val--gold">+{playerXp - charXp}</span>
+              <span className="fight-result__stat-val fight-result__stat-val--gold">Done</span>
             </div>
             <div className="fight-result__stat">
               <span className="fight-result__stat-label">HP remaining</span>
-              <span className="fight-result__stat-val fight-result__stat-val--hp">{playerHp}/{charMaxHp}</span>
+              <span className="fight-result__stat-val fight-result__stat-val--hp">{playerHp}/{playerMaxHp}</span>
             </div>
           </div>
           <button className="fight-btn fight-btn--gold" onClick={onClose} id="fight-close-victory">
@@ -257,7 +255,7 @@ export default function FightPage({
             </div>
             <div className="fight-result__stat">
               <span className="fight-result__stat-label">XP gained</span>
-              <span className="fight-result__stat-val fight-result__stat-val--gold">+{Math.max(0, playerXp - charXp)}</span>
+              <span className="fight-result__stat-val fight-result__stat-val--gold">Retry needed</span>
             </div>
           </div>
           <button className="fight-btn fight-btn--ember" onClick={onClose} id="fight-close-defeat">
@@ -334,7 +332,7 @@ export default function FightPage({
           <div className="fight-combatant__name">Hero</div>
           <HealthBar
             current={playerHp}
-            max={charMaxHp}
+            max={playerMaxHp}
             label="Your HP"
             colorVar="--gold"
           />
