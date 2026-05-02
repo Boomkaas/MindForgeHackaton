@@ -158,5 +158,37 @@
   {
     "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution",
     "name": "The Rise of Factories", "description": "Understand the societal shifts from agrarian living to urban industrial centers.", "difficulty": 3, "enemies": 5
+  },
+  {
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow",
+    "name": "Adjective Adventure", "description": "Master the art of description by identifying and using adjectives to paint vivid mental pictures.", "difficulty": 1, "enemies": 5
+  },
+  {
+    "world": "English", "biome": "Grammar Groves", "dungeon": "Parts of Speech Hollow",
+    "name": "Adverb Ambush", "description": "Understand how adverbs modify verbs, adjectives, and other adverbs to add precision to sentences.", "difficulty": 2, "enemies": 6
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive",
+    "name": "The Rosetta Stone", "description": "Discover the key to deciphering hieroglyphics and unlocking the lost history of ancient Egypt.", "difficulty": 3, "enemies": 5
+  },
+  {
+    "world": "History", "biome": "Ancient Empires", "dungeon": "Pharaoh's Archive",
+    "name": "Gods of Egypt", "description": "Identify the powerful deities of the Egyptian pantheon and their roles in the afterlife.", "difficulty": 2, "enemies": 4
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits",
+    "name": "The Squeeze Theorem", "description": "Use the Squeeze (Sandwich) Theorem to find limits of functions trapped between two known bounds.", "difficulty": 2, "enemies": 6
+  },
+  {
+    "world": "Calculus", "biome": "Multivariable Calculus", "dungeon": "Partial Derivatives",
+    "name": "Chain Rule in 3D", "description": "Extend the chain rule to functions of multiple variables to track rates of change along complex paths.", "difficulty": 4, "enemies": 8
+  },
+  {
+    "world": "English", "biome": "Classic Literature", "dungeon": "Shakespearean Tragedies",
+    "name": "Othello's Jealousy", "description": "Analyze the tragic downfall of the Moor of Venice and the manipulative schemes of Iago.", "difficulty": 4, "enemies": 7
+  },
+  {
+    "world": "History", "biome": "Modern Era", "dungeon": "The Industrial Revolution",
+    "name": "Child Labor Laws", "description": "Explore the dark side of industrialization and the long struggle for labor rights and protections.", "difficulty": 3, "enemies": 6
   }
 ]
