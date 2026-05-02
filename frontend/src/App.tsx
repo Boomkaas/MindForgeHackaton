@@ -136,8 +136,6 @@ function WorldSidebar({ worlds, current, onSelect }: WorldSidebarProps) {
 
       {worlds.map((w, i) => {
         const isActive = current?.id === w.id
-        // Initials: up to 2 chars
-        const initials = w.name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase()
         const color    = WORLD_COLORS[i % WORLD_COLORS.length]
 
         return (
@@ -153,7 +151,7 @@ function WorldSidebar({ worlds, current, onSelect }: WorldSidebarProps) {
               aria-label={`Switch to ${w.name}`}
               id={`world-btn-${w.id}`}
             >
-              {initials}
+              {w.name}
             </button>
 
             {/* Tooltip */}

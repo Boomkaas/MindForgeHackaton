@@ -151,13 +151,18 @@ html, body, #root {
   align-items: center;
   justify-content: center;
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: 8px;
   font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+  text-align: center;
   color: #fff;
   cursor: pointer;
   transition: border-radius .2s ease, box-shadow .2s ease, transform .15s ease;
   position: relative;
-  letter-spacing: 1px;
+  padding: 4px;
   flex-shrink: 0;
 }
 .world-sidebar__icon:hover {
