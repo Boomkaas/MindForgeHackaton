@@ -85,6 +85,7 @@ func (h *TaskHandler) Answer(w http.ResponseWriter, r *http.Request) {
 		}
 		resp.CharacterXP            = updated.CharacterXP
 		resp.CharacterCurrentHealth = updated.CharacterCurrentHealth
+		resp.CorrectAnswer          = task.Answer
 	}
 
 	writeJSON(w, http.StatusOK, resp)
