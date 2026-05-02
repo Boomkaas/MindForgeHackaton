@@ -63,7 +63,32 @@ export interface Task {
   updated_at: string
 }
 
-// Auto-login with the demo user seeded by fakedata
+// ── Public auth helpers (used by AuthPage) ────────────────────────────────
+
+export async function loginUser(username: string, password: string): Promise<string> {
+  const res = await fetch(`${BASE}/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password }),
+  })
+  if (!res.ok) throw new Error('Invalid username or password.')
+  const { token } = await res.json()
+  return token
+}
+
+export async function registerUser(username: string, email: string, password: string): Promise<void> {
+  const res = await fetch(`${BASE}/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, email, password }),
+  })
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}))
+    throw new Error(body?.message ?? 'Registration failed.')
+  }
+}
+
+// ── Internal token retrieval (falls back to sessionStorage) ───────────────
 const DEMO_USER = { username: 'hero_alice', password: 'password123' }
 
 async function getToken(): Promise<string> {
