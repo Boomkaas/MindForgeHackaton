@@ -3,16 +3,14 @@
 import type { Biome } from './api'
 import type { DungeonWithContext, BiomeLayout } from './App'
 
-// Dungeon icons based on name keywords
+// Dungeon icons based on name hash to give variety
 function dungeonIcon(name: string): string {
-  const n = name.toLowerCase()
-  if (n.includes('root') || n.includes('labyrinth')) return '🌿'
-  if (n.includes('glade') || n.includes('moon'))     return '🌙'
-  if (n.includes('ember') || n.includes('fire') || n.includes('catacombs')) return '🔥'
-  if (n.includes('server') || n.includes('farm'))    return '💾'
-  if (n.includes('crypt') || n.includes('tomb'))     return '💀'
-  if (n.includes('keep') || n.includes('fort'))      return '🏰'
-  return '⚔️'
+  const icons = ['🏰', '🏛️', '⛩️', '🏯', '🕍', '🕳️', '🕸️', '💀', '🏚️', '🛖', '⛺', '⛓️', '🚪']
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return icons[Math.abs(hash) % icons.length]
 }
 
 interface Props {
@@ -26,45 +24,62 @@ interface Props {
 export default function MapView({ dungeons, biomes, biomeLayouts, selectedDungeon, onSelectDungeon }: Props) {
   return (
     <div className="map-area">
-      <div className="map-canvas">
-        {/* ── Terrain zones ──────────────────────────────────────────────── */}
-        {biomes.map((b, i) => {
-          const t = biomeLayouts[b.id]
-          if (!t) return null
-          
-          const classes = ['terrain-forest', 'terrain-badlands', 'terrain-cyber']
-          const cls = classes[i % classes.length]
+      <svg style={{ position: 'absolute', width: 0, height: 0 }}>
+        <filter id="handdrawn" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+          <feDropShadow dx="0" dy="12" stdDeviation="10" floodColor="#000" floodOpacity="0.5" />
+        </filter>
+      </svg>
 
-          return (
-            <div key={b.id}>
+      <div className="map-canvas">
+        {/* Base continent layer with distortion */}
+        <div style={{ position: 'absolute', top: '10%', bottom: '15%', left: '10%', right: '10%', filter: 'url(#handdrawn)' }}>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{ width: '100%', height: '100%' }}>
+            <g stroke="rgba(0,0,0,0.8)" strokeWidth="0.8" strokeLinejoin="round">
+              {biomes.map((b, i) => {
+                const t = biomeLayouts[b.id]
+                if (!t) return null
+                const colors = ['#5c8b52', '#e0ac4a', '#b0c4de', '#8e4a3b', '#3b5f30', '#7b68ee']
+                const fill = colors[i % colors.length]
+                return (
+                  <polygon key={b.id} points={t.poly} fill={fill} />
+                )
+              })}
+            </g>
+          </svg>
+        </div>
+
+        {/* Overlay layer for labels and pins (NOT distorted) */}
+        <div style={{ position: 'absolute', top: '10%', bottom: '15%', left: '10%', right: '10%', pointerEvents: 'none' }}>
+          {biomes.map((b) => {
+            const t = biomeLayouts[b.id]
+            if (!t) return null
+            return (
               <div
-                className={`terrain-zone ${cls}`}
-                style={{ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%`, borderRadius: '16px', border: '2px dashed rgba(255,255,255,0.1)' }}
-              />
-              <div
+                key={`label-${b.id}`}
                 className="terrain-label"
-                style={{ left: `${t.x + 2}%`, top: `${t.y + 2}%`, transform: 'none', background: 'rgba(0,0,0,0.6)', padding: '2px 8px', borderRadius: '4px' }}
+                style={{ left: `${t.x + t.w/2}%`, top: `${t.y + t.h/2}%`, transform: 'translate(-50%, -50%)', color: 'rgba(255,255,255,0.9)', textShadow: '0 2px 4px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,1)', fontSize: '18px', fontWeight: 'bold' }}
               >
                 {b.name}
               </div>
-            </div>
-          )
-        })}
+            )
+          })}
 
-        {/* ── Dungeon pins ───────────────────────────────────────────────── */}
-        {dungeons.map(d => (
-          <div
-            key={d.id}
-            className={`dungeon-pin${selectedDungeon?.id === d.id ? ' active' : ''}`}
-            style={{ left: `${d.mapX}%`, top: `${d.mapY}%` }}
-            onClick={() => onSelectDungeon(selectedDungeon?.id === d.id ? null : d)}
-            title={d.name}
-          >
-            <div className="dungeon-pin__label">{d.name}</div>
-            <div className="dungeon-pin__icon">{dungeonIcon(d.name)}</div>
-            <div className="dungeon-pin__biome">{d.biome.name}</div>
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'auto' }}>
+            {dungeons.map(d => (
+              <div
+                key={d.id}
+                className={`dungeon-pin${selectedDungeon?.id === d.id ? ' active' : ''}`}
+                style={{ left: `${d.mapX}%`, top: `${d.mapY}%` }}
+                onClick={() => onSelectDungeon(selectedDungeon?.id === d.id ? null : d)}
+                title={d.name}
+              >
+                <div className="dungeon-pin__icon">{dungeonIcon(d.name)}</div>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     </div>
   )
