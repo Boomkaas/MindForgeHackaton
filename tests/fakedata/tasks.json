@@ -452,7 +452,7 @@
   },
   {
     "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
-    "question": "Evaluate $\\lim_{x \\to -3} \\dfrac{x^2 - 9}{2x^2 + 7x + 3}$.", "answer": "$\\dfrac{6}{5}$"
+    "question": "Evaluate $\\lim_{x \\to -3} \\dfrac{x^2 - 9}{2x^2 + 7x + 3}$.", "answer": "$\\dfrac{6}{5}$", "options": ["$\\dfrac{3}{5}$", "$\\dfrac{6}{5}$", "0", "$1$"]
   },
   {
     "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
@@ -580,7 +580,7 @@
   },
   {
     "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
-    "question": "Find $f'(x)$ for $f(x) = (2x^3 - x + 4)^5$.", "answer": "$5(2x^3 - x + 4)^4 (6x^2 - 1)$"
+    "question": "Find $f'(x)$ for $f(x) = (2x^3 - x + 4)^5$.", "answer": "$5(2x^3 - x + 4)^4 (6x^2 - 1)$", "options": ["$5(2x^3 - x + 4)^4$", "$5(2x^3 - x + 4)^4 (6x^2 - 1)$", "$30x^2 (2x^3 - x + 4)^4$", "$(6x^2 - 1)^5$"]
   },
   {
     "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
@@ -608,11 +608,11 @@
   },
   {
     "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
-    "question": "Find $y'$ implicitly for $x^2 y + y^2 = 8$.", "answer": "$\\dfrac{-2xy}{x^2 + 2y}$"
+    "question": "Find $y'$ implicitly for $x^2 y + y^2 = 8$.", "answer": "$\\dfrac{-2xy}{x^2 + 2y}$", "options": ["$\\dfrac{-2xy}{x^2 + 2y}$", "$\\dfrac{2xy}{x^2 + 2y}$", "$\\dfrac{-2x}{x^2 + 2y}$", "$\\dfrac{-y}{x^2 + 2y}$"]
   },
   {
     "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
-    "question": "Find $y'$ implicitly for $\\sin(xy) = x$.", "answer": "$\\dfrac{1 - y\\cos(xy)}{x\\cos(xy)}$"
+    "question": "Find $y'$ implicitly for $\\sin(xy) = x$.", "answer": "$\\dfrac{1 - y\\cos(xy)}{x\\cos(xy)}$", "options": ["$\\dfrac{1}{x\\cos(xy)}$", "$\\dfrac{1 - y\\cos(xy)}{x\\cos(xy)}$", "$\\dfrac{\\cos(xy)}{x}$", "$\\dfrac{1 - y}{x}$"]
   },
   {
     "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
@@ -664,7 +664,7 @@
   },
   {
     "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
-    "question": "Evaluate $\\int 3x^2 (x^3+1)^4 \\, dx$.", "answer": "$\\dfrac{(x^3+1)^5}{5} + C$"
+    "question": "Evaluate $\\int 3x^2 (x^3+1)^4 \\, dx$.", "answer": "$\\dfrac{(x^3+1)^5}{5} + C$", "options": ["$\\dfrac{(x^3+1)^5}{5} + C$", "$(x^3+1)^5 + C$", "$\\dfrac{x^3(x^3+1)^5}{5} + C$", "$\\dfrac{(x^3+1)^4}{4} + C$"]
   },
   {
     "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
@@ -728,7 +728,7 @@
   },
   {
     "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
-    "question": "Evaluate $\\int x^2 e^x \\, dx$.", "answer": "$e^x(x^2 - 2x + 2) + C$"
+    "question": "Evaluate $\\int x^2 e^x \\, dx$.", "answer": "$e^x(x^2 - 2x + 2) + C$", "options": ["$e^x(x^2 - 2x + 2) + C$", "$x^2 e^x + C$", "$e^x(x^2 + 2x + 2) + C$", "$e^x(x^2 - 2x) + C$"]
   },
   {
     "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
@@ -736,7 +736,7 @@
   },
   {
     "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
-    "question": "Evaluate $\\int e^x \\sin x \\, dx$.", "answer": "$\\dfrac{e^x(\\sin x - \\cos x)}{2} + C$"
+    "question": "Evaluate $\\int e^x \\sin x \\, dx$.", "answer": "$\\dfrac{e^x(\\sin x - \\cos x)}{2} + C$", "options": ["$e^x \\cos x + C$", "$\\dfrac{e^x(\\sin x - \\cos x)}{2} + C$", "$e^x(\\sin x + \\cos x) + C$", "$\\dfrac{e^x(\\sin x + \\cos x)}{2} + C$"]
   },
   {
     "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
@@ -764,7 +764,7 @@
   },
   {
     "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
-    "question": "Evaluate $\\int_0^\\infty \\dfrac{1}{1+x^2} \\, dx$.", "answer": "$\\dfrac{\\pi}{2}$"
+    "question": "Evaluate $\\int_0^\\infty \\dfrac{1}{1+x^2} \\, dx$.", "answer": "$\\dfrac{\\pi}{2}$", "options": ["$\\pi$", "$\\dfrac{\\pi}{2}$", "$\\dfrac{\\pi}{4}$", "1"]
   },
   {
     "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
@@ -840,7 +840,7 @@
   },
   {
     "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
-    "question": "Find the sum of $\\sum_{n=1}^\\infty \\left(\\dfrac{1}{n+1} - \\dfrac{1}{n+2}\\right)$.", "answer": "$\\dfrac{1}{2}$"
+    "question": "Find the sum of $\\sum_{n=1}^\\infty \\left(\\dfrac{1}{n+1} - \\dfrac{1}{n+2}\\right)$.", "answer": "$\\dfrac{1}{2}$", "options": ["$1$", "$\\dfrac{1}{2}$", "$\\dfrac{1}{3}$", "0"]
   },
   {
     "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
@@ -860,7 +860,7 @@
   },
   {
     "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
-    "question": "Determine convergence of $\\sum_{n=1}^\\infty \\dfrac{3^n}{n!}$.", "answer": "Converges absolutely"
+    "question": "Determine convergence of $\\sum_{n=1}^\\infty \\dfrac{3^n}{n!}$.", "answer": "Converges absolutely", "options": ["Converges absolutely", "Converges conditionally", "Diverges", "Inconclusive"]
   },
   {
     "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
@@ -944,11 +944,11 @@
   },
   {
     "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
-    "question": "Find the 3rd degree Maclaurin polynomial for $e^{2x}$.", "answer": "$1 + 2x + 2x^2 + \\dfrac{4}{3}x^3$"
+    "question": "Find the 3rd degree Maclaurin polynomial for $e^{2x}$.", "answer": "$1 + 2x + 2x^2 + \\dfrac{4}{3}x^3$", "options": ["$1 + x + x^2 + x^3$", "$1 + 2x + 2x^2 + \\dfrac{4}{3}x^3$", "$1 + 2x + 4x^2 + 8x^3$", "$1 + 2x + x^2 + \\dfrac{1}{3}x^3$"]
   },
   {
     "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
-    "question": "Find the Maclaurin series for $\\cos x$.", "answer": "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!}$"
+    "question": "Find the Maclaurin series for $\\cos x$.", "answer": "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!}$", "options": ["$\\sum_{n=0}^\\infty \\dfrac{x^n}{n!}$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!}$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n+1}}{(2n+1)!}$", "$\\sum_{n=0}^\\infty \\dfrac{x^{2n}}{(2n)!}$"]
   },
   {
     "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
@@ -1140,11 +1140,11 @@
   },
   {
     "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
-    "question": "Find the 3rd degree Maclaurin polynomial for $e^{2x}$.", "answer": "$1 + 2x + 2x^2 + \\dfrac{4}{3}x^3$"
+    "question": "Find the 3rd degree Maclaurin polynomial for $e^{2x}$.", "answer": "$1 + 2x + 2x^2 + \\dfrac{4}{3}x^3$", "options": ["$1 + x + x^2 + x^3$", "$1 + 2x + 2x^2 + \\dfrac{4}{3}x^3$", "$1 + 2x + 4x^2 + 8x^3$", "$1 + 2x + x^2 + \\dfrac{1}{3}x^3$"]
   },
   {
     "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
-    "question": "Find the Maclaurin series for $\\cos x$.", "answer": "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!}$"
+    "question": "Find the Maclaurin series for $\\cos x$.", "answer": "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!}$", "options": ["$\\sum_{n=0}^\\infty \\dfrac{x^n}{n!}$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!}$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n+1}}{(2n+1)!}$", "$\\sum_{n=0}^\\infty \\dfrac{x^{2n}}{(2n)!}$"]
   },
   {
     "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
