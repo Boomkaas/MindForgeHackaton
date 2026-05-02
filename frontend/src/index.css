@@ -3,16 +3,17 @@
 
 /* ─── Design tokens (Adventure Fantasy x Retro) ─────────────────────────────────── */
 :root {
-  --bg-deep:       #2c241b; 
-  --bg-sidebar:    #352b21;
-  --bg-panel:      #3d3124;
-  --bg-card:       rgba(74, 58, 41, 0.85);
-  --bg-card-hover: #5c4833;
+  --bg-deep:       linear-gradient(135deg, #2b1f15 0%, #17110a 100%);
+  --bg-sidebar:    linear-gradient(180deg, #3d2c1e 0%, #2b1f15 100%);
+  --bg-panel:      linear-gradient(135deg, #4c3826 0%, #322316 100%);
+  --bg-card:       linear-gradient(145deg, rgba(92, 69, 48, 0.95) 0%, rgba(61, 44, 30, 0.98) 100%);
+  --bg-card-hover: linear-gradient(145deg, #8b6845 0%, #5c422b 100%);
   
-  --border:        #a38a4d;
-  --border-glow:   #d4af37;
+  --border:        #cfa35f;
+  --border-glow:   #f5d38f;
+  --border-dark:   #523a24;
 
-  --neon-green:    #50c878; 
+  --magic-blue:    #4aa3df; 
   --neon-red:      #ff5a36; 
   --neon-cyan:     #00ced1; 
   --neon-yellow:   #ffdf00; 
@@ -69,9 +70,12 @@ body::after {
 /* ─── Layout shell ───────────────────────────────────────────────────────────── */
 .shell {
   display: flex;
-  height: 100vh;
+  height: calc(100vh - 20px);
   overflow: hidden;
-  border: 2px solid var(--border);
+  background: var(--bg-deep);
+  border: 12px solid #523a24;
+  border-image: linear-gradient(45deg, #785535, #3d2a1a, #785535) 1;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.9), 0 8px 32px rgba(0,0,0,0.8);
   margin: 10px;
 }
 
@@ -91,7 +95,8 @@ body::after {
   width: var(--sidebar-w);
   flex-shrink: 0;
   background: var(--bg-sidebar);
-  border-right: 2px solid var(--border);
+  border-right: 4px solid var(--border-dark);
+  box-shadow: inset -2px 0 0 var(--border);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -104,13 +109,14 @@ body::after {
 .world-sidebar__logo {
   width: 50px;
   height: 50px;
-  background: #000;
+  background: var(--bg-card);
   border: 2px solid var(--border);
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  color: var(--neon-green);
+  color: var(--magic-blue);
   margin-bottom: 8px;
 }
 
@@ -134,7 +140,7 @@ body::after {
   position: absolute;
   left: 0;
   width: 4px;
-  background: var(--neon-green);
+  background: var(--magic-blue);
   display: none;
 }
 .world-sidebar__pill.active {
@@ -145,8 +151,9 @@ body::after {
 .world-sidebar__icon {
   width: 50px;
   height: 50px;
-  background: #000;
+  background: var(--bg-card);
   border: 2px solid var(--border);
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -157,9 +164,9 @@ body::after {
   transition: all .1s;
 }
 .world-sidebar__icon:hover, .world-sidebar__icon.active {
-  border-color: var(--neon-green);
-  color: var(--neon-green);
-  box-shadow: 0 0 10px var(--neon-green);
+  border-color: var(--magic-blue);
+  color: var(--magic-blue);
+  box-shadow: 0 0 10px var(--magic-blue);
 }
 
 .world-sidebar__tooltip {
@@ -173,8 +180,9 @@ body::after {
   justify-content: space-between;
   padding: 0 28px;
   height: 64px;
-  background: #000;
-  border-bottom: 2px solid var(--border);
+  background: linear-gradient(180deg, #352b21 0%, #241b12 100%);
+  border-bottom: 4px solid var(--border-dark);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.8);
   flex-shrink: 0;
   z-index: 10;
   gap: 20px;
@@ -188,7 +196,7 @@ body::after {
 .topbar__logo {
   font-family: var(--font-retro);
   font-size: 14px;
-  color: var(--neon-green);
+  color: var(--magic-blue);
   letter-spacing: 2px;
 }
 .topbar__sep { width: 2px; height: 32px; background: var(--border); }
@@ -252,7 +260,8 @@ body::after {
   flex: 1;
   position: relative;
   overflow: hidden;
-  background: #2b455b; /* Ocean blue like Meluna map */
+  background: radial-gradient(circle at 50% 50%, #e6d8c3 0%, #c1a88b 100%); /* Beige parchment */
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.4);
 }
 
 /* Parchment texture overlay */
@@ -260,10 +269,11 @@ body::after {
   content: '';
   position: absolute; inset: 0;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 1;
-  opacity: .6;
+  opacity: .8;
+  mix-blend-mode: multiply;
 }
 
 /* Fog edges */
@@ -325,7 +335,7 @@ body::after {
 }
 .dungeon-pin:hover, .dungeon-pin.active {
   transform: translate(-50%, -50%) scale(1.2) !important;
-  filter: drop-shadow(0 0 8px var(--neon-green));
+  filter: drop-shadow(0 0 8px var(--magic-blue));
 }
 
 .dungeon-pin__title {
@@ -336,7 +346,7 @@ body::after {
   font-size: 8px;
   color: #fff;
   white-space: nowrap;
-  background: #000;
+  background: var(--bg-card);
   border: 1px solid #fff;
   padding: 2px 6px;
 }
@@ -345,8 +355,9 @@ body::after {
 .quest-panel {
   width: 400px;
   flex-shrink: 0;
-  background: #000;
-  border-left: 2px solid var(--border);
+  background: linear-gradient(135deg, #3d3124 0%, #221a11 100%);
+  border-left: 4px solid var(--border-dark);
+  box-shadow: -4px 0 16px rgba(0,0,0,0.8);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -356,12 +367,12 @@ body::after {
 .quest-panel__header {
   padding: 24px;
   border-bottom: 2px solid var(--border);
-  background: #000;
+  background: var(--bg-card);
   flex-shrink: 0;
 }
 .quest-panel__title {
   font-size: 14px;
-  color: var(--neon-green);
+  color: var(--magic-blue);
   margin-bottom: 8px;
 }
 .quest-panel__sub {
@@ -394,7 +405,7 @@ body::after {
 
 /* ─── Quest card ─────────────────────────────────────────────────────────────── */
 .quest-card {
-  background: #000;
+  background: var(--bg-card);
   border: 2px solid var(--border);
   padding: 16px;
   margin-bottom: 12px;
@@ -403,8 +414,8 @@ body::after {
   position: relative;
 }
 .quest-card:hover, .quest-card.selected {
-  border-color: var(--neon-green);
-  box-shadow: 0 0 10px var(--neon-green);
+  border-color: var(--magic-blue);
+  box-shadow: 0 0 10px var(--magic-blue);
 }
 
 .quest-card__name {
@@ -510,7 +521,7 @@ body::after {
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: #000;
+  background: var(--bg-card);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -524,12 +535,12 @@ body::after {
   justify-content: space-between;
   padding: 0 24px;
   height: 64px;
-  background: #000;
+  background: var(--bg-card);
   border-bottom: 2px solid var(--border);
   flex-shrink: 0;
 }
 .fight-back {
-  background: #000;
+  background: var(--bg-card);
   border: 2px solid var(--border);
   color: #fff;
   font-family: var(--font-retro);
@@ -553,7 +564,7 @@ body::after {
 }
 .fight-header__quest {
   font-size: 12px;
-  color: var(--neon-green);
+  color: var(--magic-blue);
 }
 .fight-stars { font-size: 10px; }
 .fight-stars .lit  { color: var(--neon-yellow); }
@@ -567,7 +578,7 @@ body::after {
   gap: 40px;
   flex: 0 0 auto;
   padding: 40px;
-  background: #000;
+  background: var(--bg-card);
   border-bottom: 2px solid var(--border);
 }
 
@@ -591,7 +602,7 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #000;
+  background: var(--bg-card);
   border: 2px solid var(--border);
 }
 .fight-sprite__bg {
@@ -631,7 +642,7 @@ body::after {
 .hpbar__val { color: var(--neon-cyan); }
 .hpbar__track {
   height: 12px;
-  background: #000;
+  background: var(--bg-card);
   border: 2px solid var(--border);
   position: relative;
 }
@@ -762,7 +773,7 @@ body::after {
   justify-content: center;
   padding: 40px;
   gap: 32px;
-  background: #000;
+  background: var(--bg-card);
 }
 
 .fight-question {
@@ -782,7 +793,7 @@ body::after {
 }
 
 .fight-choice {
-  background: #000;
+  background: var(--bg-card);
   border: 2px solid var(--border);
   padding: 24px;
   color: #fff;
@@ -796,9 +807,9 @@ body::after {
   gap: 16px;
 }
 .fight-choice:hover {
-  border-color: var(--neon-green);
-  color: var(--neon-green);
-  box-shadow: 0 0 10px var(--neon-green);
+  border-color: var(--magic-blue);
+  color: var(--magic-blue);
+  box-shadow: 0 0 10px var(--magic-blue);
 }
 .fight-choice__key {
   color: var(--text-dim);
@@ -1470,7 +1481,7 @@ body::after {
 
 /* Accuracy ring */
 .stats-ring-card {
-  background: #000;
+  background: var(--bg-card);
   border: 2px solid var(--border);
   padding: 32px;
   display: flex;
@@ -1483,7 +1494,7 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #000;
+  background: var(--bg-card);
   border: 4px double var(--border);
 }
 .stats-ring-label {
@@ -1494,7 +1505,7 @@ body::after {
 }
 .stats-ring-pct {
   font-size: 16px;
-  color: var(--neon-green);
+  color: var(--magic-blue);
 }
 .stats-ring-sub {
   font-size: 8px;
@@ -1511,7 +1522,7 @@ body::after {
   min-width: 200px;
 }
 .stats-card {
-  background: #000;
+  background: var(--bg-card);
   border: 2px solid var(--border);
   padding: 16px;
   display: flex;
@@ -1525,7 +1536,7 @@ body::after {
   color: #fff;
 }
 .stats-card--gold .stats-card__val  { color: var(--neon-yellow); }
-.stats-card--green .stats-card__val { color: var(--neon-green); }
+.stats-card--green .stats-card__val { color: var(--magic-blue); }
 .stats-card--red .stats-card__val   { color: var(--neon-red); }
 .stats-card--blue .stats-card__val  { color: var(--neon-cyan); }
 
@@ -1541,7 +1552,7 @@ body::after {
 
 /* XP / HP row */
 .stats-xp-row {
-  background: #000;
+  background: var(--bg-card);
   border: 2px solid var(--border);
   padding: 24px;
   display: flex;

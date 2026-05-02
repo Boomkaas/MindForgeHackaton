@@ -30,7 +30,7 @@ function StatCard({ icon, label, value, sub, accent }: {
 
 function AccuracyRing({ correct, total }: { correct: number; total: number }) {
   const pct = total === 0 ? 0 : Math.round((correct / total) * 100)
-  const color = pct >= 70 ? 'var(--neon-green)' : pct >= 40 ? 'var(--neon-yellow)' : 'var(--neon-red)'
+  const color = pct >= 70 ? 'var(--magic-blue)' : pct >= 40 ? 'var(--neon-yellow)' : 'var(--neon-red)'
 
   return (
     <div className="stats-ring-wrap">
