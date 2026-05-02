@@ -16,6 +16,7 @@ export interface DungeonWithContext extends Dungeon {
   worldId: string
   mapX: number
   mapY: number
+  regionIdx: number
 }
 
 export interface QuestWithTask extends Quest {
@@ -23,42 +24,68 @@ export interface QuestWithTask extends Quest {
   taskLoading?: boolean
 }
 
-export interface BiomeLayout {
-  poly: string;
-  x: number; y: number; w: number; h: number;
-  safePoints: {x: number, y: number}[];
+export interface Tile {
+  x: number;
+  y: number;
+  biomeIdx: number; // -1 for water
+  decor: number;
 }
 
-const REGIONS: BiomeLayout[] = [
-  { poly: "50,5 72,8 88,28 65,42 50,48 44,28 25,15", x: 40, y: 15, w: 25, h: 25, safePoints: [{x: 55, y: 20}, {x: 65, y: 30}, {x: 45, y: 25}, {x: 55, y: 35}, {x: 70, y: 20}] },
-  { poly: "88,28 96,48 85,75 58,62 50,48 65,42", x: 65, y: 35, w: 20, h: 25, safePoints: [{x: 75, y: 50}, {x: 82, y: 40}, {x: 65, y: 55}, {x: 80, y: 60}, {x: 70, y: 45}] },
-  { poly: "85,75 70,92 45,95 20,85 36,68 58,62", x: 35, y: 75, w: 35, h: 15, safePoints: [{x: 50, y: 80}, {x: 65, y: 80}, {x: 35, y: 80}, {x: 45, y: 85}, {x: 55, y: 72}] },
-  { poly: "20,85 4,60 12,35 32,45 36,68", x: 10, y: 45, w: 15, h: 30, safePoints: [{x: 20, y: 60}, {x: 18, y: 50}, {x: 25, y: 70}, {x: 28, y: 55}, {x: 15, y: 70}] },
-  { poly: "25,15 44,28 32,45 12,35", x: 20, y: 20, w: 15, h: 15, safePoints: [{x: 28, y: 30}, {x: 22, y: 25}, {x: 35, y: 35}, {x: 25, y: 38}, {x: 32, y: 25}] },
-  { poly: "44,28 50,48 58,62 36,68 32,45", x: 40, y: 45, w: 10, h: 15, safePoints: [{x: 45, y: 48}, {x: 50, y: 40}, {x: 42, y: 55}, {x: 48, y: 55}, {x: 38, y: 45}] }
-]
-
-function computeBiomeLayouts(biomes: Biome[]): Record<string, BiomeLayout> {
-  const layouts: Record<string, BiomeLayout> = {}
-  biomes.forEach((b, i) => {
-    layouts[b.id] = REGIONS[i % REGIONS.length]
-  })
-  
-  return layouts
+export interface GridMap {
+  cols: number;
+  rows: number;
+  tiles: Tile[][];
 }
 
-// Return hardcoded safe positions for dungeons in a biome
-function getBiomePositions(count: number, layout: BiomeLayout) {
-  if (!layout) return []
-  
-  // Use the pre-defined safe points that are guaranteed to be far from the water and well-spaced.
-  // If we somehow have more dungeons than safe points, we just wrap around or reuse them (though unlikely)
-  const positions = []
-  for (let i = 0; i < count; i++) {
-    positions.push(layout.safePoints[i % layout.safePoints.length])
+const REGIONS_POLY = [
+  "50,5 72,8 88,28 65,42 50,48 44,28 25,15",
+  "88,28 96,48 85,75 58,62 50,48 65,42",
+  "85,75 70,92 45,95 20,85 36,68 58,62",
+  "20,85 4,60 12,35 32,45 36,68",
+  "25,15 44,28 32,45 12,35",
+  "44,28 50,48 58,62 36,68 32,45"
+].map(p => p.split(' ').map(c => c.split(',').map(Number)));
+
+function pointInPolygon(px: number, py: number, poly: number[][]) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    let xi = poly[i][0], yi = poly[i][1];
+    let xj = poly[j][0], yj = poly[j][1];
+    let intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi);
+    if (intersect) inside = !inside;
   }
+  return inside;
+}
+
+function generateGrid(): GridMap {
+  const COLS = 50;
+  const ROWS = 50;
+  const tiles: Tile[][] = [];
   
-  return positions
+  for (let y = 0; y < ROWS; y++) {
+    const row: Tile[] = [];
+    for (let x = 0; x < COLS; x++) {
+      const px = x * 2 + 1;
+      const py = y * 2 + 1;
+      let biomeIdx = -1;
+      
+      for (let i = 0; i < REGIONS_POLY.length; i++) {
+        if (pointInPolygon(px, py, REGIONS_POLY[i])) {
+          biomeIdx = i;
+          break;
+        }
+      }
+      
+      let decor = 0;
+      if (biomeIdx !== -1 && Math.random() > 0.8) {
+        decor = Math.floor(Math.random() * 3) + 1; // 1, 2, or 3
+      }
+      
+      row.push({ x, y, biomeIdx, decor });
+    }
+    tiles.push(row);
+  }
+  return { cols: COLS, rows: ROWS, tiles };
 }
 
 // Palette for world icon backgrounds
@@ -135,7 +162,7 @@ export default function App() {
   const [worlds, setWorlds]           = useState<World[]>([])
   const [world, setWorld]             = useState<World | null>(null)
   const [biomes, setBiomes]           = useState<Biome[]>([])
-  const [biomeLayouts, setBiomeLayouts] = useState<Record<string, BiomeLayout>>({})
+  const [gridMap, setGridMap]         = useState<GridMap | null>(null)
   const [dungeons, setDungeons]       = useState<DungeonWithContext[]>([])
   const [selDungeon, setSelDungeon]   = useState<DungeonWithContext | null>(null)
   const [quests, setQuests]           = useState<QuestWithTask[]>([])
@@ -151,28 +178,52 @@ export default function App() {
     setQuests([])
     setBiomes([])
     setDungeons([])
+    setGridMap(null)
 
     const bs = await fetchBiomes(w.id)
     setBiomes(bs)
     
-    const layouts = computeBiomeLayouts(bs)
-    setBiomeLayouts(layouts)
+    const grid = generateGrid()
+    setGridMap(grid)
 
     const groups = await Promise.all(
-      bs.map(b =>
-        fetchDungeons(w.id, b.id).then(ds => {
-          const positions = getBiomePositions(ds.length, layouts[b.id])
-          return ds.map((d, i): DungeonWithContext => ({
-            ...d,
-            biome: b,
-            worldId: w.id,
-            mapX: positions[i] ? positions[i].x : 50,
-            mapY: positions[i] ? positions[i].y : 50,
-          }))
-        })
-      )
+      bs.map(b => fetchDungeons(w.id, b.id))
     )
-    setDungeons(groups.flat())
+    
+    const placed: DungeonWithContext[] = []
+    const availTiles = new Map<number, Tile[]>()
+    
+    for (let y = 0; y < grid.rows; y++) {
+      for (let x = 0; x < grid.cols; x++) {
+        const t = grid.tiles[y][x];
+        if (t.biomeIdx !== -1) {
+          if (!availTiles.has(t.biomeIdx)) availTiles.set(t.biomeIdx, []);
+          availTiles.get(t.biomeIdx)!.push(t);
+        }
+      }
+    }
+
+    groups.forEach((group, biomeIdx) => {
+      const bTiles = availTiles.get(biomeIdx % REGIONS_POLY.length) || [];
+      bTiles.sort(() => Math.random() - 0.5); // Shuffle safe tiles
+      
+      group.forEach((d, i) => {
+        const t = bTiles[i % bTiles.length];
+        if (t) {
+           t.decor = 0; // Clear any decoration
+           placed.push({
+             ...d,
+             biome: bs[biomeIdx],
+             worldId: w.id,
+             mapX: t.x * 2 + 1,
+             mapY: t.y * 2 + 1,
+             regionIdx: biomeIdx % REGIONS_POLY.length
+           })
+        }
+      })
+    })
+    
+    setDungeons(placed)
   }, [])
 
   // ── Bootstrap ─────────────────────────────────────────────────────────────
@@ -261,7 +312,7 @@ export default function App() {
           <MapView
             dungeons={visibleDungeons}
             biomes={biomes}
-            biomeLayouts={biomeLayouts}
+            gridMap={gridMap}
             selectedDungeon={selDungeon}
             onSelectDungeon={(d: DungeonWithContext | null) => setSelDungeon(d)}
           />
