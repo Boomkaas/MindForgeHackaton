@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Eldoria",
+    "description": "A vast fantasy world teeming with ancient magic, forgotten gods, and warring kingdoms.",
+    "tags": ["fantasy", "magic", "kingdoms"],
+    "owner": "hero_alice"
+  },
+  {
+    "name": "Neon Abyss",
+    "description": "A cyberpunk dystopia where megacorporations rule and hackers are the last line of resistance.",
+    "tags": ["cyberpunk", "sci-fi", "dystopia"],
+    "owner": "dungeon_master_bob"
+  }
+]

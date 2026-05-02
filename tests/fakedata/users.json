@@ -1,0 +1,12 @@
+[
+  {
+    "username": "hero_alice",
+    "email": "alice@vibekodery.dev",
+    "password": "password123"
+  },
+  {
+    "username": "dungeon_master_bob",
+    "email": "bob@vibekodery.dev",
+    "password": "password123"
+  }
+]

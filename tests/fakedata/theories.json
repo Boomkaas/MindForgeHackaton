@@ -1,0 +1,20 @@
+[
+  {
+    "world": "Eldoria",
+    "name": "Laws of the Arcane",
+    "description": "The fundamental rules governing magic in Eldoria.",
+    "theory": "All magic flows from the Ley Lines — invisible rivers of pure energy that crisscross the world. Those who learn to tap into them can reshape reality, but overuse causes Ley Burn: a sickness that slowly turns mages to stone."
+  },
+  {
+    "world": "Eldoria",
+    "name": "The Six Elder Gods",
+    "description": "The pantheon believed to have shaped the world.",
+    "theory": "Six gods forged Eldoria from a dying star. Each rules a domain: Solmara (Light), Dusketh (Shadow), Terrum (Earth), Zephiel (Wind), Ignaris (Fire), and Aquovane (Water). They are dormant, imprisoned beneath the world's core."
+  },
+  {
+    "world": "Neon Abyss",
+    "name": "The Grid Protocol",
+    "description": "How the hacker underground communicates without being traced.",
+    "theory": "All underground communication routes through a decentralised mesh called The Grid. Nodes are maintained anonymously by volunteers. Data is fragmented across 512 shards, making interception nearly impossible. Corp agents have never cracked it."
+  }
+]

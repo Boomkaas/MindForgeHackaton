@@ -1,0 +1,38 @@
+[
+  {
+    "world": "Eldoria",
+    "biome": "The Whispering Woods",
+    "dungeon": "The Root Labyrinth",
+    "name": "Silence the Lurker",
+    "description": "A blind beast guards the deepest passage. Defeat it without making a sound.",
+    "difficulty": 3,
+    "enemies": 1
+  },
+  {
+    "world": "Eldoria",
+    "biome": "The Whispering Woods",
+    "dungeon": "The Root Labyrinth",
+    "name": "Collect the Glowshrooms",
+    "description": "Gather 5 rare glowshrooms from the root tunnels without disturbing the spider nests.",
+    "difficulty": 2,
+    "enemies": 8
+  },
+  {
+    "world": "Eldoria",
+    "biome": "Scorched Badlands",
+    "dungeon": "The Ember Catacombs",
+    "name": "Break the Curse Seal",
+    "description": "Locate and destroy the ancient seal maintaining the fire curse. Four flame elementals guard it.",
+    "difficulty": 5,
+    "enemies": 4
+  },
+  {
+    "world": "Neon Abyss",
+    "biome": "District Zero",
+    "dungeon": "Server Farm 7",
+    "name": "Jack into the Core",
+    "description": "Hack past three firewall layers and extract the AI's memory core before it self-destructs.",
+    "difficulty": 4,
+    "enemies": 0
+  }
+]

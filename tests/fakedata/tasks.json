@@ -1,0 +1,65 @@
+[
+  {
+    "world": "Eldoria",
+    "biome": "The Whispering Woods",
+    "dungeon": "The Root Labyrinth",
+    "quest": "Silence the Lurker",
+    "question": "What is the weakness of a creature that hunts by sound?",
+    "answer": "silence",
+    "options": ["fire", "silence", "water", "light"]
+  },
+  {
+    "world": "Eldoria",
+    "biome": "The Whispering Woods",
+    "dungeon": "The Root Labyrinth",
+    "quest": "Silence the Lurker",
+    "question": "How many senses does a blind predator primarily rely on to hunt?",
+    "answer": "2",
+    "options": ["1", "2", "3", "5"]
+  },
+  {
+    "world": "Eldoria",
+    "biome": "The Whispering Woods",
+    "dungeon": "The Root Labyrinth",
+    "quest": "Collect the Glowshrooms",
+    "question": "Which environment do glowshrooms typically thrive in?",
+    "answer": "dark and damp",
+    "options": ["sunny and dry", "dark and damp", "windy and cold", "hot and arid"]
+  },
+  {
+    "world": "Eldoria",
+    "biome": "Scorched Badlands",
+    "dungeon": "The Ember Catacombs",
+    "quest": "Break the Curse Seal",
+    "question": "What element is the curse sealed with?",
+    "answer": "fire",
+    "options": ["water", "earth", "fire", "wind"]
+  },
+  {
+    "world": "Eldoria",
+    "biome": "Scorched Badlands",
+    "dungeon": "The Ember Catacombs",
+    "quest": "Break the Curse Seal",
+    "question": "How many elementals guard the curse seal?",
+    "answer": "4",
+    "options": ["2", "3", "4", "6"]
+  },
+  {
+    "world": "Neon Abyss",
+    "biome": "District Zero",
+    "dungeon": "Server Farm 7",
+    "quest": "Jack into the Core",
+    "question": "How many firewall layers must you bypass to reach the AI's core?",
+    "answer": "3",
+    "options": ["1", "2", "3", "4"]
+  },
+  {
+    "world": "Neon Abyss",
+    "biome": "District Zero",
+    "dungeon": "Server Farm 7",
+    "quest": "Jack into the Core",
+    "question": "What will the AI do if you take too long inside the server farm?",
+    "answer": "self-destruct",
+    "options": ["call for backup", "self-destruct", "lock all exits", "shut down"]
+  }
+]

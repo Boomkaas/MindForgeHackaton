@@ -7,31 +7,31 @@ import (
 )
 
 type Config struct {
-	ServerHost        string
-	ServerPort        string
-	ReadTimeout       int
-	WriteTimeout      int
-	IdleTimeout       int
-	ShutdownTimeout   int
-	PostgresHost      string
-	PostgresPort      string
-	PostgresUser      string
-	PostgresPassword  string
-	PostgresDB        string
-	JWTSecret         string
+	ServerHost         string
+	ServerPort         string
+	ReadTimeout        int
+	WriteTimeout       int
+	IdleTimeout        int
+	ShutdownTimeout    int
+	PostgresHost       string
+	PostgresPort       string
+	PostgresUser       string
+	PostgresPassword   string
+	PostgresDB         string
+	JWTSecret          string
 	JWTExpirationHours int
 }
 
 func Load() (*Config, error) {
 	cfg := &Config{
-		ServerHost:         getEnv("SERVER_HOST", "localhost"),
-		ServerPort:         getEnv("SERVER_PORT", "8080"),
-		PostgresHost:       getEnv("POSTGRES_HOST", "localhost"),
-		PostgresPort:       getEnv("POSTGRES_PORT", "5432"),
-		PostgresUser:       getEnv("POSTGRES_USER", ""),
-		PostgresPassword:   getEnv("POSTGRES_PASSWORD", ""),
-		PostgresDB:         getEnv("POSTGRES_DB", ""),
-		JWTSecret:          getEnv("JWT_SECRET", ""),
+		ServerHost:       getEnv("SERVER_HOST", "localhost"),
+		ServerPort:       getEnv("SERVER_PORT", "8080"),
+		PostgresHost:     getEnv("POSTGRES_HOST", "localhost"),
+		PostgresPort:     getEnv("POSTGRES_PORT", "5432"),
+		PostgresUser:     getEnv("POSTGRES_USER", ""),
+		PostgresPassword: getEnv("POSTGRES_PASSWORD", ""),
+		PostgresDB:       getEnv("POSTGRES_DB", ""),
+		JWTSecret:        getEnv("JWT_SECRET", ""),
 	}
 
 	var err error

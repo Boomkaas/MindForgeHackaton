@@ -1,0 +1,17 @@
+[
+  {
+    "world": "Eldoria",
+    "name": "The Whispering Woods",
+    "description": "An ancient forest where the trees speak and the paths shift at night."
+  },
+  {
+    "world": "Eldoria",
+    "name": "Scorched Badlands",
+    "description": "A desolate wasteland cursed by the Fire God Ignaris, littered with ruins of a forgotten civilisation."
+  },
+  {
+    "world": "Neon Abyss",
+    "name": "District Zero",
+    "description": "The lawless outer ring of the city where gangs and rogue AIs battle for control."
+  }
+]
