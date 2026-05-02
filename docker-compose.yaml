@@ -39,8 +39,9 @@ services:
 
   frontend:
     build:
-      context: ./public
+      context: ./frontend
       dockerfile: Dockerfile
+      network: host
     container_name: frontend
     ports:
       - "3000:80"
