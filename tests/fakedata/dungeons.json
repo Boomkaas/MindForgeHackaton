@@ -118,5 +118,29 @@
     "biome": "Modern Era",
     "name": "The Industrial Revolution",
     "description": "Navigate the societal, economic, and technological upheavals that birthed the modern world."
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "name": "World War I Trenches",
+    "description": "Navigate the complex political alliances and technological shifts of the Great War."
+  },
+  {
+    "world": "English",
+    "biome": "Classic Literature",
+    "name": "Victorian Novels",
+    "description": "Explore the social critiques and intricate plots of 19th-century British literature."
+  },
+  {
+    "world": "History",
+    "biome": "Ancient Empires",
+    "name": "Roman Colosseum",
+    "description": "Gladiatorial arena of facts where the rise and fall of Rome are debated."
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "name": "The Syntax Swamp",
+    "description": "A dense swamp where dangling modifiers and run-on sentences lurk."
   }
 ]

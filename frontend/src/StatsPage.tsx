@@ -1,9 +1,12 @@
 // src/StatsPage.tsx — Statistics tab
 
+import { useState } from 'react'
 import type { SessionStats, HistoryEntry } from './App'
+import type { World } from './api'
 
 interface Props {
   stats: SessionStats
+  worlds: World[]
   onReset: () => void
 }
 
@@ -100,8 +103,12 @@ function StreakBar({ history }: { history: HistoryEntry[] }) {
   )
 }
 
-export default function StatsPage({ stats, onReset }: Props) {
-  const isEmpty = stats.totalAnswered === 0
+export default function StatsPage({ stats, worlds, onReset }: Props) {
+  const [selectedWorldId, setSelectedWorldId] = useState<string>('global')
+
+  const currentStats = selectedWorldId === 'global' ? stats : (stats.perWorld?.[selectedWorldId] || { totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [] })
+
+  const isEmpty = currentStats.totalAnswered === 0
 
   return (
     <div className="stats-page">
@@ -117,6 +124,27 @@ export default function StatsPage({ stats, onReset }: Props) {
         </button>
       </div>
 
+      {/* ── World Tabs ── */}
+      <div className="stats-tabs" style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
+        <button 
+          className={`stats-tab ${selectedWorldId === 'global' ? 'active' : ''}`}
+          onClick={() => setSelectedWorldId('global')}
+          style={{ padding: '8px 16px', background: selectedWorldId === 'global' ? 'var(--gold)' : 'var(--bg-panel)', color: selectedWorldId === 'global' ? '#000' : 'var(--gold)', border: '1px solid var(--gold)', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+        >
+          Global
+        </button>
+        {worlds.map(w => (
+          <button
+            key={w.id}
+            className={`stats-tab ${selectedWorldId === w.id ? 'active' : ''}`}
+            onClick={() => setSelectedWorldId(w.id)}
+            style={{ padding: '8px 16px', background: selectedWorldId === w.id ? 'var(--gold)' : 'var(--bg-panel)', color: selectedWorldId === w.id ? '#000' : 'var(--gold)', border: '1px solid var(--gold)', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+          >
+            {w.name}
+          </button>
+        ))}
+      </div>
+
       {isEmpty ? (
         <div className="stats-empty">
           <div className="stats-empty__icon">?</div>
@@ -128,16 +156,16 @@ export default function StatsPage({ stats, onReset }: Props) {
           {/* ── Top row: accuracy ring + key stats ── */}
           <div className="stats-top-row">
             <div className="stats-ring-card">
-              <AccuracyRing correct={stats.totalCorrect} total={stats.totalAnswered} />
+              <AccuracyRing correct={currentStats.totalCorrect} total={currentStats.totalAnswered} />
             </div>
 
             <div className="stats-cards-grid">
-              <StatCard icon="📝" label="Total answered" value={stats.totalAnswered} accent="gold" />
-              <StatCard icon="✅" label="Correct" value={stats.totalCorrect} accent="green"
-                sub={`${stats.totalAnswered > 0 ? Math.round(stats.totalCorrect / stats.totalAnswered * 100) : 0}%`} />
-              <StatCard icon="❌" label="Wrong" value={stats.totalWrong} accent="red"
-                sub={`${stats.totalAnswered > 0 ? Math.round(stats.totalWrong / stats.totalAnswered * 100) : 0}%`} />
-              <StatCard icon="🏆" label="Quests done" value={stats.questsCompleted} accent="blue" />
+              <StatCard icon="📝" label="Total answered" value={currentStats.totalAnswered} accent="gold" />
+              <StatCard icon="✅" label="Correct" value={currentStats.totalCorrect} accent="green"
+                sub={`${currentStats.totalAnswered > 0 ? Math.round(currentStats.totalCorrect / currentStats.totalAnswered * 100) : 0}%`} />
+              <StatCard icon="❌" label="Wrong" value={currentStats.totalWrong} accent="red"
+                sub={`${currentStats.totalAnswered > 0 ? Math.round(currentStats.totalWrong / currentStats.totalAnswered * 100) : 0}%`} />
+              <StatCard icon="🏆" label="Quests done" value={currentStats.questsCompleted} accent="blue" />
             </div>
           </div>
 
@@ -146,7 +174,7 @@ export default function StatsPage({ stats, onReset }: Props) {
             <div className="stats-xp-item">
               <span className="stats-xp-icon">⚔</span>
               <div>
-                <div className="stats-xp-val">{stats.xpEarned.toLocaleString()} XP</div>
+                <div className="stats-xp-val">{currentStats.xpEarned.toLocaleString()} XP</div>
                 <div className="stats-xp-label">Total XP earned</div>
               </div>
             </div>
@@ -154,16 +182,16 @@ export default function StatsPage({ stats, onReset }: Props) {
             <div className="stats-xp-item">
               <span className="stats-xp-icon" style={{ color: '#ff7755' }}>❤</span>
               <div>
-                <div className="stats-xp-val" style={{ color: '#ff7755' }}>{stats.hpLost} HP</div>
+                <div className="stats-xp-val" style={{ color: '#ff7755' }}>{currentStats.hpLost} HP</div>
                 <div className="stats-xp-label">Total HP lost</div>
               </div>
             </div>
             <div className="stats-xp-sep" />
-            <StreakBar history={stats.history} />
+            <StreakBar history={currentStats.history} />
           </div>
 
           {/* ── Mini bar chart: correct vs wrong ── */}
-          {stats.totalAnswered > 0 && (
+          {currentStats.totalAnswered > 0 && (
             <div className="stats-bar-section">
               <div className="stats-bar-label">
                 <span style={{ color: '#50c878' }}>■ Correct</span>
@@ -172,22 +200,22 @@ export default function StatsPage({ stats, onReset }: Props) {
               <div className="stats-bar-track">
                 <div
                   className="stats-bar-fill stats-bar-fill--correct"
-                  style={{ width: `${(stats.totalCorrect / stats.totalAnswered) * 100}%` }}
+                  style={{ width: `${(currentStats.totalCorrect / currentStats.totalAnswered) * 100}%` }}
                 />
                 <div
                   className="stats-bar-fill stats-bar-fill--wrong"
-                  style={{ width: `${(stats.totalWrong / stats.totalAnswered) * 100}%` }}
+                  style={{ width: `${(currentStats.totalWrong / currentStats.totalAnswered) * 100}%` }}
                 />
               </div>
             </div>
           )}
 
           {/* ── Recent history ── */}
-          {stats.history.length > 0 && (
+          {currentStats.history.length > 0 && (
             <div className="stats-history-section">
               <div className="stats-history-title">Recent answers</div>
               <div className="stats-history-list">
-                {stats.history.slice(0, 20).map((h, i) => (
+                {currentStats.history.slice(0, 20).map((h, i) => (
                   <HistoryRow key={i} entry={h} idx={i} />
                 ))}
               </div>

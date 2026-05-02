@@ -41,15 +41,19 @@ export interface GridMap {
 
 // ─── Stats ────────────────────────────────────────────────────────────────────
 
-export interface SessionStats {
+export interface BasicStats {
   totalAnswered: number
   totalCorrect: number
   totalWrong: number
   xpEarned: number
   hpLost: number
   questsCompleted: number
-  // per-quest history
   history: HistoryEntry[]
+}
+
+export interface SessionStats extends BasicStats {
+  // perWorld stats
+  perWorld: Record<string, BasicStats>
 }
 
 export interface HistoryEntry {
@@ -62,11 +66,16 @@ export interface HistoryEntry {
 const STATS_KEY = 'vk_stats'
 
 export function loadStats(): SessionStats {
+  const emptyBasic = (): BasicStats => ({ totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [] })
   try {
     const raw = localStorage.getItem(STATS_KEY)
-    if (raw) return JSON.parse(raw) as SessionStats
+    if (raw) {
+      const parsed = JSON.parse(raw) as SessionStats
+      if (!parsed.perWorld) parsed.perWorld = {}
+      return parsed
+    }
   } catch { /* ignore */ }
-  return { totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [] }
+  return { ...emptyBasic(), perWorld: {} }
 }
 
 export function saveStats(s: SessionStats) {
@@ -276,6 +285,22 @@ export default function App() {
 
   function recordRound(correct: boolean, quest: QuestWithTask, dungeon: DungeonWithContext, xp: number, hp: number) {
     setStats(prev => {
+      const wid = dungeon.worldId
+      const emptyBasic = (): BasicStats => ({ totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [] })
+      const wStats = prev.perWorld[wid] || emptyBasic()
+
+      const newHistoryEntry = { questName: quest.name, dungeonName: dungeon.name, correct, timestamp: Date.now() }
+
+      const nextWStats: BasicStats = {
+        totalAnswered: wStats.totalAnswered + 1,
+        totalCorrect: wStats.totalCorrect + (correct ? 1 : 0),
+        totalWrong: wStats.totalWrong + (correct ? 0 : 1),
+        xpEarned: wStats.xpEarned + xp,
+        hpLost: wStats.hpLost + hp,
+        questsCompleted: wStats.questsCompleted,
+        history: [newHistoryEntry, ...wStats.history].slice(0, 100),
+      }
+
       const next: SessionStats = {
         totalAnswered: prev.totalAnswered + 1,
         totalCorrect: prev.totalCorrect + (correct ? 1 : 0),
@@ -283,10 +308,11 @@ export default function App() {
         xpEarned: prev.xpEarned + xp,
         hpLost: prev.hpLost + hp,
         questsCompleted: prev.questsCompleted,
-        history: [
-          { questName: quest.name, dungeonName: dungeon.name, correct, timestamp: Date.now() },
-          ...prev.history,
-        ].slice(0, 100),
+        history: [newHistoryEntry, ...prev.history].slice(0, 100),
+        perWorld: {
+          ...prev.perWorld,
+          [wid]: nextWStats,
+        }
       }
       saveStats(next)
       return next
@@ -295,7 +321,22 @@ export default function App() {
 
   function recordQuestComplete() {
     setStats(prev => {
-      const next = { ...prev, questsCompleted: prev.questsCompleted + 1 }
+      if (!selDungeon) return prev
+      const wid = selDungeon.worldId
+      const wStats = prev.perWorld[wid]
+      if (!wStats) return prev
+
+      const next: SessionStats = { 
+        ...prev, 
+        questsCompleted: prev.questsCompleted + 1,
+        perWorld: {
+          ...prev.perWorld,
+          [wid]: {
+            ...wStats,
+            questsCompleted: wStats.questsCompleted + 1
+          }
+        }
+      }
       saveStats(next)
       return next
     })
@@ -481,9 +522,10 @@ export default function App() {
           ) : (
             <StatsPage
               stats={stats}
+              worlds={worlds}
               onReset={() => {
                 resetStats()
-                setStats({ totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [] })
+                setStats({ totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [], perWorld: {} })
               }}
             />
           )}

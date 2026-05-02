@@ -1,31 +1,39 @@
 /* ─── Google Fonts ───────────────────────────────────────────────────────────── */
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap');
 
-/* ─── Design tokens (Horripilant Retro Style) ─────────────────────────────────── */
+/* ─── Design tokens (Adventure Fantasy x Retro) ─────────────────────────────────── */
 :root {
-  --bg-deep:       #000000;
-  --bg-sidebar:    #000000;
-  --bg-panel:      #000000;
-  --bg-card:       #000000;
-  --bg-card-hover: #111111;
+  --bg-deep:       #2c241b; 
+  --bg-sidebar:    #352b21;
+  --bg-panel:      #3d3124;
+  --bg-card:       rgba(74, 58, 41, 0.85);
+  --bg-card-hover: #5c4833;
   
-  --border:        #ffffff;
-  --border-glow:   #00ff00;
+  --border:        #a38a4d;
+  --border-glow:   #d4af37;
 
-  --neon-green:    #00ff00;
-  --neon-red:      #ff0033;
-  --neon-cyan:     #00ffff;
-  --neon-yellow:   #ffff00;
+  --neon-green:    #50c878; 
+  --neon-red:      #ff5a36; 
+  --neon-cyan:     #00ced1; 
+  --neon-yellow:   #ffdf00; 
   
-  --text-primary:  #ffffff;
-  --text-muted:    #aaaaaa;
-  --text-dim:      #666666;
+  --text-primary:  #f4e8d1; 
+  --text-muted:    #b8a98a;
+  --text-dim:      #8c7e61;
+
+  --gold:          #d4af37;
+  --gold-dim:      #997a00;
+  --gold-bright:   #ffdf00;
+  --parchment:     #f4e8d1;
+  --ember:         #e25822;
+  --amber:         #ffbf00;
 
   --font-body:    'Inter', system-ui, sans-serif;
   --font-retro:   'Press Start 2P', cursive;
+  --font-heading: 'Press Start 2P', cursive;
 
-  --radius:   0px;
-  --shadow:   none;
+  --radius:   6px;
+  --shadow:   0 4px 12px rgba(0,0,0,0.4);
   --sidebar-w: 80px;
 }
 
@@ -36,10 +44,14 @@ html, body, #root {
   height: 100%;
   background: var(--bg-deep);
   color: var(--text-primary);
-  font-family: var(--font-retro);
-  font-size: 12px; /* Smaller base size for retro font */
+  font-family: var(--font-body);
+  font-size: 14px; /* Standard readable size for Inter */
   overflow: hidden;
-  text-transform: uppercase; /* Match the aggressive retro style */
+}
+
+h1, h2, h3, h4, h5, h6, .retro-text {
+  font-family: var(--font-retro);
+  text-transform: uppercase;
 }
 
 /* Scanline effect overlay */
