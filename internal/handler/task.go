@@ -26,12 +26,20 @@ func NewTaskHandler(tasks *repository.TaskRepository, worlds *repository.WorldRe
 // RandomTask handles GET /api/{worldID}/{biomeID}/{dungeonID}/{questID}/random-task
 func (h *TaskHandler) RandomTask(w http.ResponseWriter, r *http.Request) {
 	questID := chi.URLParam(r, "questID")
-	task, err := h.tasks.GetRandom(r.Context(), questID)
+	var task *models.Task
+	var err error
+
+	if strings.HasPrefix(questID, "infinite-") {
+		dungeonID := strings.TrimPrefix(questID, "infinite-")
+		task, err = h.tasks.GetRandomFromDungeon(r.Context(), dungeonID)
+	} else {
+		task, err = h.tasks.GetRandom(r.Context(), questID)
+	}
+
 	if err != nil {
-		writeError(w, http.StatusNotFound, "no tasks found for this quest")
+		writeError(w, http.StatusNotFound, "no tasks found")
 		return
 	}
-	// answer field is excluded via json:"-" on the model — safe to return directly
 	writeJSON(w, http.StatusOK, task)
 }
 

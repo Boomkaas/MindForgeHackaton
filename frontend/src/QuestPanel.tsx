@@ -113,7 +113,12 @@ export default function QuestPanel({ dungeon, quests, loading, onQuestClick, onF
 
                 <div className="quest-meta">
                   <Stars n={q.difficulty} />
-                  {q.enemies > 0 && (
+                  {q.enemies === 999 && (
+                    <span className="quest-badge quest-badge--infinite">
+                      ∞ Infinite Mode
+                    </span>
+                  )}
+                  {q.enemies > 0 && q.enemies !== 999 && (
                     <span className="quest-badge">
                       💀 {q.enemies} {q.enemies === 1 ? 'enemy' : 'enemies'}
                     </span>
