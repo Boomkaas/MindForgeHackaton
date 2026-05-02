@@ -80,6 +80,8 @@ interface FightPageProps {
   charXp:        number
   onClose:       () => void
   onStatUpdate:  (hp: number, xp: number) => void
+  onRoundResult?: (correct: boolean) => void
+  onVictory?:    () => void
 }
 
 type Phase = 'loading' | 'question' | 'correct' | 'wrong' | 'victory' | 'defeat'
@@ -87,7 +89,7 @@ type Phase = 'loading' | 'question' | 'correct' | 'wrong' | 'victory' | 'defeat'
 export default function FightPage({
   dungeon, quest, worldId,
   charHp, charMaxHp, charXp,
-  onClose, onStatUpdate,
+  onClose, onStatUpdate, onRoundResult, onVictory,
 }: FightPageProps) {
   const totalEnemies = Math.max(1, quest.enemies)
 
@@ -95,7 +97,7 @@ export default function FightPage({
   const [phase, setPhase]           = useState<Phase>('loading')
   const [task, setTask]             = useState<Task | null>(null)
   const [selected, setSelected]     = useState<string | null>(null)
-  const [textInput, setTextInput]   = useState<string>('')
+  const [numericInput, setNumericInput] = useState<string>('')
   const [feedback, setFeedback]     = useState<string>('')
   const [xpGained, setXpGained]     = useState(0)
   const [hpLost, setHpLost]         = useState(0)
@@ -116,7 +118,7 @@ export default function FightPage({
     if (!mountedRef.current) return
     setPhase('loading')
     setSelected(null)
-    setTextInput('')
+    setNumericInput('')
     setFeedback('')
     setCorrectAnswer(null)
     try {
@@ -153,6 +155,7 @@ export default function FightPage({
         setHpLost(0)
         setFeedback(res.message)
         setCorrectRounds(r => r + 1)
+        onRoundResult?.(true)
         setEnemyShake(true)
         setTimeout(() => setEnemyShake(false), 600)
 
@@ -161,6 +164,7 @@ export default function FightPage({
         setPhase('correct')
 
         if (newEnemies <= 0) {
+          onVictory?.()
           setTimeout(() => { if (mountedRef.current) setPhase('victory') }, 1400)
         } else {
           setTimeout(() => { if (mountedRef.current) loadTask() }, 1600)
@@ -170,6 +174,7 @@ export default function FightPage({
         setHpLost(res.health_lost)
         setFeedback(res.message)
         setCorrectAnswer(res.correct_answer || null)
+        onRoundResult?.(false)
         setPlayerShake(true)
         setTimeout(() => setPlayerShake(false), 600)
         setPhase('wrong')
@@ -184,6 +189,20 @@ export default function FightPage({
       if (!mountedRef.current) return
       setPhase('question')
       setSelected(null)
+    }
+  }
+
+  // ── numeric input handler — only digits, minus, dot ───────────────────────
+  function handleNumericChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const raw = e.target.value
+    // Allow: digits, one leading minus, one dot
+    const cleaned = raw.replace(/[^0-9.\-]/g, '')
+    setNumericInput(cleaned)
+  }
+
+  function handleNumericKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter' && numericInput.trim() && !selected) {
+      handleAnswer(numericInput.trim())
     }
   }
 
@@ -364,25 +383,25 @@ export default function FightPage({
 
             <div className="fight-options">
               {(!task.options || task.options.length === 0) ? (
+                /* ── Numeric-only input ── */
                 <div className="fight-input-wrapper">
+                  <div className="fight-input-hint">Enter a number</div>
                   <input
                     type="text"
+                    inputMode="decimal"
+                    pattern="-?[0-9]*\.?[0-9]*"
                     className={`fight-text-input${phase === 'wrong' ? ' fight-text-input--wrong' : ''}${phase === 'correct' ? ' fight-text-input--correct' : ''}`}
-                    placeholder="Type your answer..."
-                    value={textInput}
-                    onChange={(e) => setTextInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && textInput.trim() && !selected) {
-                        handleAnswer(textInput.trim())
-                      }
-                    }}
+                    placeholder="0"
+                    value={numericInput}
+                    onChange={handleNumericChange}
+                    onKeyDown={handleNumericKeyDown}
                     disabled={!!selected}
                     autoFocus
                   />
                   <button
                     className="fight-btn fight-btn--gold fight-input-strike"
-                    onClick={() => handleAnswer(textInput.trim())}
-                    disabled={!textInput.trim() || !!selected}
+                    onClick={() => handleAnswer(numericInput.trim())}
+                    disabled={!numericInput.trim() || !!selected}
                   >
                     Strike
                   </button>
@@ -411,10 +430,10 @@ export default function FightPage({
                     >
                       <span className="fight-option__letter">{String.fromCharCode(65 + i)}</span>
                       <span className="fight-option__text">
-                        <ReactMarkdown 
-                          remarkPlugins={[remarkMath]} 
+                        <ReactMarkdown
+                          remarkPlugins={[remarkMath]}
                           rehypePlugins={[rehypeKatex]}
-                          components={{ p: ({node, ...props}) => <span {...props} /> }}
+                          components={{ p: ({node: _node, ...props}) => <span {...props} /> }}
                         >
                           {opt}
                         </ReactMarkdown>
