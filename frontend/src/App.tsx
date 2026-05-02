@@ -434,7 +434,19 @@ export default function App() {
     if (!selDungeon) { setQuests([]); return }
     setQuestsLoading(true)
     fetchQuests(selDungeon.worldId, selDungeon.biome.id, selDungeon.id)
-      .then(qs => setQuests(qs.map(q => ({ ...q, task: undefined, taskLoading: false }))))
+      .then(qs => {
+        const infiniteQuest: QuestWithTask = {
+          id: `infinite-${selDungeon.id}`,
+          dungeon_id: selDungeon.id,
+          name: '∞ Infinite Mode',
+          description: 'Test your endurance with endless random tasks from this dungeon. How long can you survive?',
+          difficulty: 5,
+          enemies: 999, // Special value for UI
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        }
+        setQuests([infiniteQuest, ...qs.map(q => ({ ...q, task: undefined, taskLoading: false }))])
+      })
       .catch(() => setQuests([]))
       .finally(() => setQuestsLoading(false))
   }, [selDungeon])

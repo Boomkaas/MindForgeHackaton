@@ -60,7 +60,8 @@ export default function FightPage({
   dungeon, quest, worldId,
   onClose, onStatUpdate, onRoundResult, onVictory,
 }: FightPageProps) {
-  const totalEnemies = Math.max(1, quest.enemies)
+  const isInfinite = quest.id.startsWith('infinite-')
+  const totalEnemies = isInfinite ? 0 : Math.max(1, quest.enemies)
 
   // ── state ──────────────────────────────────────────────────────────────────
   const [phase, setPhase]           = useState<Phase>('loading')
@@ -152,7 +153,7 @@ export default function FightPage({
         setEnemiesLeft(newEnemies)
         setPhase('correct')
 
-        if (newEnemies <= 0) {
+        if (!isInfinite && newEnemies <= 0) {
           onVictory?.()
           setTimeout(() => { if (mountedRef.current) setPhase('victory') }, 1400)
         } else {
@@ -212,7 +213,7 @@ export default function FightPage({
 
   // ── derived ────────────────────────────────────────────────────────────────
   const spriteUrl  = getMonsterUrl(monsterIdx)
-  const progressPct  = ((totalEnemies - enemiesLeft) / totalEnemies) * 100
+  const progressPct  = isInfinite ? 100 : ((totalEnemies - enemiesLeft) / totalEnemies) * 100
 
   // ── overlay screens ────────────────────────────────────────────────────────
   if (phase === 'victory') {
@@ -303,15 +304,21 @@ export default function FightPage({
             )}
           </div>
           <div className="fight-enemy-count-label">
-            Enemies: <span className="gold-text">{enemiesLeft} / {totalEnemies}</span>
+            {isInfinite ? (
+              <>Enemies Slain: <span className="gold-text">{totalRounds - (phase === 'wrong' ? 1 : 0)}</span></>
+            ) : (
+              <>Enemies: <span className="gold-text">{enemiesLeft} / {totalEnemies}</span></>
+            )}
           </div>
-          <div className="fight-enemy-count">
-            {Array.from({ length: totalEnemies }, (_, i) => (
-              <span key={i} className={`fight-skull${i < (totalEnemies - enemiesLeft) ? ' dead' : ''}`}>
-                {i < (totalEnemies - enemiesLeft) ? '💀' : '👾'}
-              </span>
-            ))}
-          </div>
+          {!isInfinite && (
+            <div className="fight-enemy-count">
+              {Array.from({ length: totalEnemies }, (_, i) => (
+                <span key={i} className={`fight-skull${i < (totalEnemies - enemiesLeft) ? ' dead' : ''}`}>
+                  {i < (totalEnemies - enemiesLeft) ? '💀' : '👾'}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* VS divider */}
@@ -373,7 +380,11 @@ export default function FightPage({
           <>
             <div className="fight-question">
               <span className="fight-question__num">
-                Enemy {totalEnemies - enemiesLeft + 1} of {totalEnemies}
+                {isInfinite ? (
+                  <>Endless Challenge — Wave {totalRounds + 1}</>
+                ) : (
+                  <>Enemy {totalEnemies - enemiesLeft + 1} of {totalEnemies}</>
+                )}
               </span>
               <div className="fight-question__text">
                 <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
