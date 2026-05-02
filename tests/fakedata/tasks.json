@@ -409,5 +409,565 @@
     "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
     "question": "Find the first three non-zero terms of the Maclaurin series for $\\sin x$.", "answer": "$x - \\dfrac{x^3}{3!} + \\dfrac{x^5}{5!}$",
     "options": ["$1 - \\dfrac{x^2}{2!} + \\dfrac{x^4}{4!}$", "$x - \\dfrac{x^3}{3!} + \\dfrac{x^5}{5!}$", "$x + \\dfrac{x^3}{3!} + \\dfrac{x^5}{5!}$", "$1 + \\dfrac{x^2}{2!} + \\dfrac{x^4}{4!}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "The Limit Gateway",
+    "question": "Evaluate $\\lim_{x \\to 1} \\dfrac{x^2 + 2x - 3}{x - 1}$.", "answer": "4"
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "The Limit Gateway",
+    "question": "If $\\lim_{x \\to c} f(x) = 5$ and $\\lim_{x \\to c} g(x) = -2$, what is $\\lim_{x \\to c} [3f(x) - g(x)]$?", "answer": "17", "options": ["13", "17", "3", "-17"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "The Limit Gateway",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{x^3 + 4x^2 - 5x}{x}$.", "answer": "-5", "options": ["0", "-5", "5", "$\\infty$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "The Limit Gateway",
+    "question": "Evaluate $\\lim_{x \\to -2} (x^3 - 3x + 1)$.", "answer": "-1", "options": ["-1", "-13", "3", "7"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "The Limit Gateway",
+    "question": "If $f(x) = \\dfrac{|x|}{x}$, what is $\\lim_{x \\to 0} f(x)$?", "answer": "The limit does not exist", "options": ["1", "-1", "0", "The limit does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "The Limit Gateway",
+    "question": "Evaluate $\\lim_{x \\to 3} \\dfrac{1}{x-3}$.", "answer": "The limit does not exist", "options": ["$\\infty$", "$-\\infty$", "0", "The limit does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "The Limit Gateway",
+    "question": "Evaluate $\\lim_{h \\to 0} \\dfrac{(3+h)^2 - 9}{h}$.", "answer": "6"
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
+    "question": "Evaluate $\\lim_{x \\to 1} \\dfrac{x^3 - 1}{x - 1}$.", "answer": "3", "options": ["0", "1", "3", "Does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
+    "question": "Evaluate $\\lim_{t \\to 0} \\dfrac{\\sqrt{t^2 + 9} - 3}{t^2}$.", "answer": "$\\dfrac{1}{6}$", "options": ["$\\dfrac{1}{3}$", "$\\dfrac{1}{6}$", "0", "$\\infty$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
+    "question": "Evaluate $\\lim_{x \\to 2} \\dfrac{x^2 + x - 6}{x^2 - 4}$.", "answer": "$\\dfrac{5}{4}$", "options": ["1", "$\\dfrac{5}{4}$", "$\\dfrac{3}{4}$", "Does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
+    "question": "Evaluate $\\lim_{x \\to -3} \\dfrac{x^2 - 9}{2x^2 + 7x + 3}$.", "answer": "$\\dfrac{6}{5}$"
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{\\dfrac{1}{x+4} - \\dfrac{1}{4}}{x}$.", "answer": "$-\\dfrac{1}{16}$", "options": ["$\\dfrac{1}{16}$", "$-\\dfrac{1}{16}$", "0", "$\\dfrac{1}{4}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
+    "question": "Evaluate $\\lim_{x \\to 16} \\dfrac{4 - \\sqrt{x}}{16x - x^2}$.", "answer": "$\\dfrac{1}{128}$", "options": ["$\\dfrac{1}{64}$", "$\\dfrac{1}{128}$", "$-\\dfrac{1}{128}$", "$\\dfrac{1}{32}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Introduction & Basic Properties", "quest": "Algebraic Manipulation",
+    "question": "Evaluate $\\lim_{x \\to 8} \\dfrac{\\sqrt[3]{x} - 2}{x - 8}$.", "answer": "$\\dfrac{1}{12}$", "options": ["$\\dfrac{1}{4}$", "$\\dfrac{1}{8}$", "$\\dfrac{1}{12}$", "Does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{\\sin(3x)}{\\sin(2x)}$.", "answer": "$\\dfrac{3}{2}$", "options": ["$\\dfrac{2}{3}$", "$\\dfrac{3}{2}$", "1", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{\\tan x}{x}$.", "answer": "1", "options": ["0", "1", "$\\infty$", "-1"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{x}{\\sin x}$.", "answer": "1", "options": ["0", "1", "$\\infty$", "-1"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{\\sin(4x)}{5x}$.", "answer": "$\\dfrac{4}{5}$", "options": ["$\\dfrac{4}{5}$", "$\\dfrac{5}{4}$", "1", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{\\sin^2(3x)}{x^2}$.", "answer": "9", "options": ["3", "6", "9", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{1 - \\cos(2x)}{x^2}$.", "answer": "2", "options": ["1", "2", "4", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The First Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{\\tan(7x)}{\\sin(3x)}$.", "answer": "$\\dfrac{7}{3}$", "options": ["$\\dfrac{3}{7}$", "$\\dfrac{7}{3}$", "1", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Second Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to \\infty} \\left(1 - \\dfrac{1}{x}\\right)^x$.", "answer": "$e^{-1}$", "options": ["$e$", "$e^{-1}$", "1", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Second Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} (1 - 3x)^{1/x}$.", "answer": "$e^{-3}$", "options": ["$e^3$", "$e^{-3}$", "1", "$e$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Second Remarkable Limit",
+    "question": "Evaluate $\\lim_{n \\to \\infty} \\left(1 + \\dfrac{5}{n}\\right)^{2n}$.", "answer": "$e^{10}$", "options": ["$e^{10}$", "$e^5$", "$e^7$", "$e^{2.5}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Second Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to \\infty} \\left(\\dfrac{x+2}{x}\\right)^x$.", "answer": "$e^2$", "options": ["1", "$e^2$", "$e^{1/2}$", "$e$"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Second Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to \\infty} \\left(\\dfrac{x}{x+1}\\right)^x$.", "answer": "$e^{-1}$", "options": ["$e$", "$e^{-1}$", "1", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Second Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{\\ln(1+x)}{x}$.", "answer": "1", "options": ["0", "1", "$e$", "Does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Limits", "dungeon": "Remarkable Limits", "quest": "The Second Remarkable Limit",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{e^x - 1}{x}$.", "answer": "1", "options": ["0", "1", "$e$", "Does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "Use the limit definition to find $f'(x)$ for $f(x) = 3x - 5$.", "answer": "3", "options": ["3", "-5", "3x", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "Use the limit definition to find $f'(x)$ for $f(x) = x^2 + 2x$.", "answer": "$2x + 2$", "options": ["2x", "2", "$2x + 2$", "$x^2$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "Find $f'(a)$ using limits for $f(x) = \\sqrt{x}$ at $x = 4$.", "answer": "$\\dfrac{1}{4}$", "options": ["$\\dfrac{1}{2}$", "$\\dfrac{1}{4}$", "2", "4"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "Use the limit definition to find $f'(x)$ for $f(x) = \\dfrac{1}{x+1}$.", "answer": "$-\\dfrac{1}{(x+1)^2}$", "options": ["$\\dfrac{1}{(x+1)^2}$", "$-\\dfrac{1}{(x+1)^2}$", "$\\dfrac{1}{x^2}$", "$-\\dfrac{1}{x+1}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "What is $\\lim_{h \\to 0} \\dfrac{\\cos(x+h) - \\cos x}{h}$?", "answer": "$-\\sin x$", "options": ["$\\sin x$", "$-\\sin x$", "$\\cos x$", "$-\\cos x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "Evaluate $\\lim_{x \\to a} \\dfrac{x^4 - a^4}{x - a}$ recognizing it as a derivative.", "answer": "$4a^3$", "options": ["$a^4$", "$4a^3$", "$3a^4$", "$a^3$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "The Derivative Definition",
+    "question": "Find the equation of the tangent line to $f(x) = x^2$ at $x = 2$.", "answer": "$y = 4x - 4$", "options": ["$y = 2x$", "$y = 4x - 4$", "$y = 4x + 4$", "$y = x^2$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "Power and Trig Rules",
+    "question": "Find the derivative of $f(x) = 5x^6 - 2x^3 + x$.", "answer": "$30x^5 - 6x^2 + 1$", "options": ["$30x^5 - 6x^2 + 1$", "$5x^5 - 2x^2 + 1$", "$30x^5 - 6x^2$", "$11x^5 - 5x^2 + 1$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "Power and Trig Rules",
+    "question": "Find $f'(x)$ for $f(x) = \\dfrac{3}{x^2} + 2\\sqrt{x}$.", "answer": "$-\\dfrac{6}{x^3} + \\dfrac{1}{\\sqrt{x}}$", "options": ["$-\\dfrac{6}{x^3} + \\dfrac{1}{\\sqrt{x}}$", "$\\dfrac{3}{x^3} + \\dfrac{1}{2\\sqrt{x}}$", "$-\\dfrac{6}{x} + \\dfrac{2}{\\sqrt{x}}$", "$-\\dfrac{3}{x^3} + x^{-1/2}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "Power and Trig Rules",
+    "question": "What is the derivative of $\\tan x$?", "answer": "$\\sec^2 x$", "options": ["$\\sec^2 x$", "$-\\sec^2 x$", "$\\sec x \\tan x$", "$\\cot x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "Power and Trig Rules",
+    "question": "Find $f'(x)$ for $f(x) = x^3 \\cos x$.", "answer": "$3x^2 \\cos x - x^3 \\sin x$", "options": ["$-3x^2 \\sin x$", "$3x^2 \\cos x - x^3 \\sin x$", "$3x^2 \\cos x + x^3 \\sin x$", "$x^3 \\sin x - 3x^2 \\cos x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "Power and Trig Rules",
+    "question": "Find $f'(x)$ for $f(x) = \\dfrac{e^x}{x^2}$.", "answer": "$\\dfrac{e^x(x - 2)}{x^3}$", "options": ["$\\dfrac{e^x}{2x}$", "$\\dfrac{e^x(x - 2)}{x^3}$", "$\\dfrac{e^x(x + 2)}{x^4}$", "$\\dfrac{e^x x^2 - e^x 2x}{x^2}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "Power and Trig Rules",
+    "question": "What is the derivative of $\\sec x$?", "answer": "$\\sec x \\tan x$", "options": ["$-\\csc x \\cot x$", "$\\tan^2 x$", "$\\sec x \\tan x$", "$\\sec^2 x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Definition & Basic Rules", "quest": "Power and Trig Rules",
+    "question": "Find $f'(x)$ for $f(x) = e^x \\sin x$.", "answer": "$e^x(\\sin x + \\cos x)$", "options": ["$e^x \\cos x$", "$e^x(\\sin x + \\cos x)$", "$e^x(\\sin x - \\cos x)$", "$e^x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
+    "question": "Find $f'(x)$ for $f(x) = (2x^3 - x + 4)^5$.", "answer": "$5(2x^3 - x + 4)^4 (6x^2 - 1)$"
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
+    "question": "Find the derivative of $y = \\sqrt{x^2 + 1}$.", "answer": "$\\dfrac{x}{\\sqrt{x^2 + 1}}$", "options": ["$\\dfrac{1}{2\\sqrt{x^2 + 1}}$", "$\\dfrac{x}{\\sqrt{x^2 + 1}}$", "$\\dfrac{2x}{\\sqrt{x^2 + 1}}$", "$x\\sqrt{x^2 + 1}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
+    "question": "Find $y'$ for $y = \\cos^3 x$.", "answer": "$-3\\cos^2 x \\sin x$", "options": ["$-3\\sin^2 x$", "$3\\cos^2 x \\sin x$", "$-3\\cos^2 x \\sin x$", "$3\\cos^2 x$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
+    "question": "Find $y'$ for $y = e^{-3x}$.", "answer": "$-3e^{-3x}$", "options": ["$e^{-3x}$", "$-3e^{-3x}$", "$3e^{-3x}$", "$-3xe^{-3x}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
+    "question": "Find $y'$ for $y = \\ln(x^4 + 2)$.", "answer": "$\\dfrac{4x^3}{x^4 + 2}$", "options": ["$\\dfrac{1}{x^4 + 2}$", "$\\dfrac{4x^3}{x^4 + 2}$", "$4x^3 \\ln(x^4 + 2)$", "$\\dfrac{4x^3}{x^4}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
+    "question": "Find $y'$ for $y = \\sin(e^x)$.", "answer": "$e^x \\cos(e^x)$", "options": ["$\\cos(e^x)$", "$e^x \\cos(x)$", "$e^x \\cos(e^x)$", "$e^x \\sin(e^x)$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Composite Conqueror",
+    "question": "Find $y'$ for $y = 2^{x^2}$.", "answer": "$2x \\cdot 2^{x^2} \\ln 2$", "options": ["$2x \\cdot 2^{x^2}$", "$x^2 \\cdot 2^{x^2-1}$", "$2x \\cdot 2^{x^2} \\ln 2$", "$2^{x^2} \\ln 2$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "Find $y'$ implicitly for $x^2 y + y^2 = 8$.", "answer": "$\\dfrac{-2xy}{x^2 + 2y}$"
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "Find $y'$ implicitly for $\\sin(xy) = x$.", "answer": "$\\dfrac{1 - y\\cos(xy)}{x\\cos(xy)}$"
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "Find $y'$ implicitly for $e^y \u2212 x = y$.", "answer": "$\\dfrac{1}{e^y - 1}$", "options": ["$\\dfrac{1}{e^y - 1}$", "$\\dfrac{1}{e^y}$", "$\\dfrac{x}{e^y - 1}$", "$\\dfrac{-1}{e^y - 1}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "Find $y'$ implicitly for $y = \\ln(xy)$.", "answer": "$\\dfrac{y}{x(y - 1)}$", "options": ["$\\dfrac{1}{xy}$", "$\\dfrac{y}{x}$", "$\\dfrac{y}{x(y - 1)}$", "$\\dfrac{y}{x(1 - y)}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "Find the slope of the tangent line to the curve $x^2 + xy + y^2 = 3$ at $(1, 1)$.", "answer": "-1", "options": ["1", "-1", "0", "2"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "Find $y'$ implicitly for $x = \\tan y$.", "answer": "$\\cos^2 y$", "options": ["$\\sec^2 y$", "$\\cos^2 y$", "$-\\sin^2 y$", "$\\dfrac{1}{\\tan y}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Chain Rule & Implicit Differentiation", "quest": "Implicit Secrets",
+    "question": "If $\\sqrt{x} + \\sqrt{y} = 4$, find $y'$ at $(4, 4)$.", "answer": "-1", "options": ["1", "-1", "0", "-2"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "Antiderivative Awakening",
+    "question": "Evaluate $\\int \\left(4x^3 - 3x^2 + 2x - 1\\right) \\, dx$.", "answer": "$x^4 - x^3 + x^2 - x + C$", "options": ["$x^4 - x^3 + x^2 - x + C$", "$12x^2 - 6x + 2$", "$x^4 - x^3 + C$", "$4x^4 - 3x^3 + 2x^2 - x + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "Antiderivative Awakening",
+    "question": "Evaluate $\\int \\sqrt[3]{x^2} \\, dx$.", "answer": "$\\dfrac{3}{5}x^{5/3} + C$", "options": ["$\\dfrac{2}{3}x^{-1/3} + C$", "$\\dfrac{3}{5}x^{5/3} + C$", "$\\dfrac{5}{3}x^{3/5} + C$", "$x^{2/3} + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "Antiderivative Awakening",
+    "question": "Evaluate $\\int \\left(\\dfrac{2}{x} - 3e^x\\right) \\, dx$.", "answer": "$2\\ln|x| - 3e^x + C$", "options": ["$2\\ln|x| - 3e^x + C$", "$-\\dfrac{2}{x^2} - 3e^x + C$", "$\\ln(2x) - 3e^x + C$", "$\\dfrac{2}{x^2} - 3xe^{x-1} + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "Antiderivative Awakening",
+    "question": "Evaluate $\\int (\\sec x \\tan x) \\, dx$.", "answer": "$\\sec x + C$", "options": ["$\\tan x + C$", "$\\sec x + C$", "$\\sec^2 x + C$", "$-\\csc x + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "Antiderivative Awakening",
+    "question": "Evaluate $\\int \\dfrac{1}{1+x^2} \\, dx$.", "answer": "$\\arctan x + C$", "options": ["$\\arcsin x + C$", "$\\ln(1+x^2) + C$", "$\\arctan x + C$", "$-\\dfrac{2x}{(1+x^2)^2}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "Antiderivative Awakening",
+    "question": "Evaluate $\\int \\csc^2 x \\, dx$.", "answer": "$-\\cot x + C$", "options": ["$\\cot x + C$", "$-\\cot x + C$", "$-\\csc x \\cot x + C$", "$\\tan x + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "Antiderivative Awakening",
+    "question": "Evaluate $\\int (x-2)(x+3) \\, dx$.", "answer": "$\\dfrac{x^3}{3} + \\dfrac{x^2}{2} - 6x + C$", "options": ["$\\dfrac{x^3}{3} - 6x + C$", "$\\dfrac{x^3}{3} + \\dfrac{x^2}{2} - 6x + C$", "$x^2 + x - 6 + C$", "$(x-2)^2(x+3)^2 + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
+    "question": "Evaluate $\\int 3x^2 (x^3+1)^4 \\, dx$.", "answer": "$\\dfrac{(x^3+1)^5}{5} + C$"
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
+    "question": "Evaluate $\\int \\dfrac{x}{\\sqrt{x^2+4}} \\, dx$.", "answer": "$\\sqrt{x^2+4} + C$", "options": ["$\\dfrac{1}{2}\\sqrt{x^2+4} + C$", "$\\sqrt{x^2+4} + C$", "$\\ln(\\sqrt{x^2+4}) + C$", "$2\\sqrt{x^2+4} + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
+    "question": "Evaluate $\\int e^{5x} \\, dx$.", "answer": "$\\dfrac{1}{5}e^{5x} + C$", "options": ["$e^{5x} + C$", "$5e^{5x} + C$", "$\\dfrac{1}{5}e^{5x} + C$", "$\\dfrac{1}{6}e^{6x} + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
+    "question": "Evaluate $\\int x \\cos(x^2) \\, dx$.", "answer": "$\\dfrac{1}{2}\\sin(x^2) + C$", "options": ["$\\sin(x^2) + C$", "$-\\dfrac{1}{2}\\sin(x^2) + C$", "$\\dfrac{1}{2}\\sin(x^2) + C$", "$\\cos(x^2) + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
+    "question": "Evaluate $\\int \\dfrac{\\sin x}{\\cos^3 x} \\, dx$.", "answer": "$\\dfrac{1}{2\\cos^2 x} + C$", "options": ["$\\dfrac{1}{2\\cos^2 x} + C$", "$-\\dfrac{1}{2\\cos^2 x} + C$", "$\\tan x + C$", "$\\ln|\\cos x| + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
+    "question": "Evaluate $\\int \\dfrac{e^x}{e^x+1} \\, dx$.", "answer": "$\\ln(e^x+1) + C$", "options": ["$\\ln(e^x+1) + C$", "$e^x \\ln(e^x+1) + C$", "$\\dfrac{1}{(e^x+1)^2} + C$", "$x - \\ln(e^x+1) + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution", "quest": "The Substitution Method",
+    "question": "Evaluate $\\int \\tan x \\sec^2 x \\, dx$.", "answer": "$\\dfrac{1}{2}\\tan^2 x + C$", "options": ["$\\dfrac{1}{3}\\tan^3 x + C$", "$\\dfrac{1}{2}\\sec^2 x + C$", "$\\dfrac{1}{2}\\tan^2 x + C$", "$\\ln|\\sec x| + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Area Under the Curve",
+    "question": "Evaluate $\\int_1^3 (2x-1) \\, dx$.", "answer": "6"
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Area Under the Curve",
+    "question": "Evaluate $\\int_0^{\\pi/2} \\cos x \\, dx$.", "answer": "1"
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Area Under the Curve",
+    "question": "Find the area under $y = e^x$ from $x=0$ to $x=\\ln 2$.", "answer": "1", "options": ["$e$", "1", "2", "$\\ln 2$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Area Under the Curve",
+    "question": "Evaluate $\\int_{-1}^1 (x^3 - x) \\, dx$.", "answer": "0", "options": ["0", "1", "-1", "2"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Area Under the Curve",
+    "question": "Find the area between $y = x$ and $y = x^2$ from $x=0$ to $x=1$.", "answer": "$\\dfrac{1}{6}$", "options": ["$\\dfrac{1}{2}$", "$\\dfrac{1}{3}$", "$\\dfrac{1}{6}$", "$\\dfrac{1}{4}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Area Under the Curve",
+    "question": "Evaluate $\\int_1^4 \\dfrac{1}{\\sqrt{x}} \\, dx$.", "answer": "2", "options": ["1", "2", "3", "4"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Area Under the Curve",
+    "question": "Find the area between $y = \\sin x$ and the x-axis from $0$ to $\\pi$.", "answer": "2", "options": ["0", "1", "2", "$\\pi$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
+    "question": "Evaluate $\\int x \\sin x \\, dx$.", "answer": "$-x\\cos x + \\sin x + C$", "options": ["$-x\\cos x + \\sin x + C$", "$x\\cos x - \\sin x + C$", "$-x\\cos x - \\sin x + C$", "$\\dfrac{x^2}{2}\\sin x + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
+    "question": "Evaluate $\\int \\ln x \\, dx$.", "answer": "$x\\ln x - x + C$", "options": ["$\\dfrac{1}{x} + C$", "$x\\ln x - x + C$", "$x\\ln x + C$", "$\\dfrac{x^2}{2}\\ln x + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
+    "question": "Evaluate $\\int x^2 e^x \\, dx$.", "answer": "$e^x(x^2 - 2x + 2) + C$"
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
+    "question": "Evaluate $\\int \\arctan x \\, dx$.", "answer": "$x\\arctan x - \\dfrac{1}{2}\\ln(1+x^2) + C$", "options": ["$x\\arctan x + C$", "$\\dfrac{1}{1+x^2} + C$", "$x\\arctan x - \\dfrac{1}{2}\\ln(1+x^2) + C$", "$x\\arctan x - \\ln(1+x^2) + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
+    "question": "Evaluate $\\int e^x \\sin x \\, dx$.", "answer": "$\\dfrac{e^x(\\sin x - \\cos x)}{2} + C$"
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
+    "question": "Evaluate $\\int x \\cos(2x) \\, dx$.", "answer": "$\\dfrac{x}{2}\\sin(2x) + \\dfrac{1}{4}\\cos(2x) + C$", "options": ["$\\dfrac{x}{2}\\sin(2x) - \\dfrac{1}{4}\\cos(2x) + C$", "$\\dfrac{x}{2}\\sin(2x) + \\dfrac{1}{4}\\cos(2x) + C$", "$x\\sin(2x) + \\cos(2x) + C$", "$\\dfrac{x^2}{2}\\cos(2x) + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Definite Integrals & Integration by Parts", "quest": "Integration by Parts",
+    "question": "Evaluate $\\int \\arcsin x \\, dx$.", "answer": "$x\\arcsin x + \\sqrt{1-x^2} + C$", "options": ["$x\\arcsin x - \\sqrt{1-x^2} + C$", "$x\\arcsin x + \\sqrt{1-x^2} + C$", "$\\dfrac{1}{\\sqrt{1-x^2}} + C$", "$x\\arcsin x + C$"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
+    "question": "Evaluate $\\int_0^\\infty e^{-x} \\, dx$.", "answer": "1"
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
+    "question": "Evaluate $\\int_1^\\infty \\dfrac{1}{x^3} \\, dx$.", "answer": "$\\dfrac{1}{2}$", "options": ["1", "$\\dfrac{1}{2}$", "$\\dfrac{1}{3}$", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
+    "question": "Determine if $\\int_2^\\infty \\dfrac{1}{\\sqrt{x}} \\, dx$ converges.", "answer": "Diverges", "options": ["Converges to 0", "Converges to $\\sqrt{2}$", "Diverges", "Converges to 1"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
+    "question": "Evaluate $\\int_{-\\infty}^0 e^{2x} \\, dx$.", "answer": "$\\dfrac{1}{2}$", "options": ["1", "$\\dfrac{1}{2}$", "2", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
+    "question": "Evaluate $\\int_0^\\infty \\dfrac{1}{1+x^2} \\, dx$.", "answer": "$\\dfrac{\\pi}{2}$"
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
+    "question": "Determine if $\\int_1^\\infty \\dfrac{x}{x^2+1} \\, dx$ converges.", "answer": "Diverges", "options": ["Converges to $\\ln 2$", "Converges to $\\dfrac{\\pi}{4}$", "Diverges", "Converges to 0"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Horizons",
+    "question": "Evaluate $\\int_1^\\infty x e^{-x^2} \\, dx$.", "answer": "$\\dfrac{1}{2e}$", "options": ["$\\dfrac{1}{2e}$", "$\\dfrac{1}{e}$", "0", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Asymptotes",
+    "question": "Evaluate $\\int_0^1 \\dfrac{1}{\\sqrt[3]{x}} \\, dx$.", "answer": "$\\dfrac{3}{2}$", "options": ["1", "$\\dfrac{3}{2}$", "$\\dfrac{2}{3}$", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Asymptotes",
+    "question": "Evaluate $\\int_0^2 \\dfrac{1}{(x-2)^2} \\, dx$.", "answer": "Diverges", "options": ["1", "-1", "$\\infty$", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Asymptotes",
+    "question": "Evaluate $\\int_0^{\\pi/2} \\tan x \\, dx$.", "answer": "Diverges", "options": ["1", "$\\ln 2$", "0", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Asymptotes",
+    "question": "Evaluate $\\int_{-1}^0 \\dfrac{1}{x} \\, dx$.", "answer": "Diverges", "options": ["0", "-1", "$\\ln 1$", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Asymptotes",
+    "question": "Evaluate $\\int_0^1 \\ln x \\, dx$.", "answer": "-1", "options": ["0", "1", "-1", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Asymptotes",
+    "question": "Determine if $\\int_1^3 \\dfrac{1}{\\sqrt{x-1}} \\, dx$ converges.", "answer": "Converges to $2\\sqrt{2}$", "options": ["Converges to $\\sqrt{2}$", "Converges to $2\\sqrt{2}$", "Converges to 2", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Integrals", "dungeon": "Improper Integrals (Type 1 & 2)", "quest": "Infinite Asymptotes",
+    "question": "Evaluate $\\int_0^4 \\dfrac{1}{\\sqrt{4-x}} \\, dx$.", "answer": "4", "options": ["2", "4", "8", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Summing the Infinite",
+    "question": "If $a_n = \\dfrac{2n}{n+1}$, does $\\sum a_n$ converge?", "answer": "No, by the nth term test.", "options": ["Yes, it converges to 2.", "No, by the nth term test.", "Yes, by the ratio test.", "No, by the p-series test."]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Summing the Infinite",
+    "question": "Find the limit of the sequence $a_n = \\dfrac{n^2-1}{3n^2+n}$.", "answer": "$\\dfrac{1}{3}$", "options": ["0", "1", "$\\dfrac{1}{3}$", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Summing the Infinite",
+    "question": "Does the sequence $a_n = (-1)^n$ converge?", "answer": "Diverges", "options": ["Converges to 0", "Converges to 1", "Converges to -1", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Summing the Infinite",
+    "question": "Find $\\lim_{n \\to \\infty} \\left(1 + \\dfrac{2}{n}\\right)^n$.", "answer": "$e^2$", "options": ["$e$", "$e^2$", "1", "$\\infty$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Summing the Infinite",
+    "question": "If $\\lim a_n = 0$, does $\\sum a_n$ necessarily converge?", "answer": "No (e.g., harmonic series)", "options": ["Yes, always", "No (e.g., harmonic series)", "Yes, if it's positive", "No, it always diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Summing the Infinite",
+    "question": "Find the limit of $a_n = \\dfrac{\\sin n}{n}$.", "answer": "0"
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Summing the Infinite",
+    "question": "Find the limit of $a_n = \\dfrac{e^n}{n!}$.", "answer": "0", "options": ["0", "1", "$e$", "$\\infty$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
+    "question": "Find the sum of $\\sum_{n=1}^\\infty \\left(\\dfrac{1}{2}\\right)^n$.", "answer": "1"
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
+    "question": "Find the sum of $\\sum_{n=0}^\\infty 3\\left(\\dfrac{2}{5}\\right)^n$.", "answer": "5", "options": ["3", "$\\dfrac{6}{5}$", "5", "15"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
+    "question": "Find the sum of $\\sum_{n=1}^\\infty \\left(\\dfrac{1}{n+1} - \\dfrac{1}{n+2}\\right)$.", "answer": "$\\dfrac{1}{2}$"
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
+    "question": "Does $\\sum_{n=0}^\\infty \\left(\\dfrac{4}{3}\\right)^n$ converge?", "answer": "Diverges", "options": ["Converges to 4", "Converges to -3", "Converges to $\\dfrac{4}{3}$", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
+    "question": "Express $0.999\\dots$ as a geometric series sum.", "answer": "1", "options": ["0.9", "1", "$\\infty$", "Does not exist"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
+    "question": "Find the sum of $\\sum_{n=2}^\\infty \\left(\\dfrac{1}{3}\\right)^n$.", "answer": "$\\dfrac{1}{6}$", "options": ["$\\dfrac{1}{2}$", "$\\dfrac{1}{3}$", "$\\dfrac{1}{6}$", "$\\dfrac{1}{9}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Number Series & Basic Convergence", "quest": "Geometric and Telescoping",
+    "question": "Find the sum of $\\sum_{n=1}^\\infty \\dfrac{2}{n(n+1)}$ using partial fractions.", "answer": "2", "options": ["1", "2", "0", "Diverges"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
+    "question": "Determine convergence of $\\sum_{n=1}^\\infty \\dfrac{3^n}{n!}$.", "answer": "Converges absolutely"
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
+    "question": "Determine convergence of $\\sum_{n=1}^\\infty \\dfrac{n^3}{2^n}$.", "answer": "Converges absolutely", "options": ["Converges absolutely", "Converges conditionally", "Diverges", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
+    "question": "If the ratio limit is $L = 1$, what does the Ratio Test say?", "answer": "Inconclusive", "options": ["Converges absolutely", "Converges conditionally", "Diverges", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
+    "question": "Determine convergence of $\\sum_{n=1}^\\infty \\dfrac{(2n)!}{(n!)^2}$.", "answer": "Diverges", "options": ["Converges absolutely", "Converges conditionally", "Diverges", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
+    "question": "Determine convergence of $\\sum_{n=1}^\\infty \\dfrac{n!}{n^n}$.", "answer": "Converges absolutely", "options": ["Converges absolutely", "Converges conditionally", "Diverges", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
+    "question": "Apply the Ratio Test to the harmonic series $\\sum \\dfrac{1}{n}$.", "answer": "Limit is 1 (Inconclusive)", "options": ["Limit is 0", "Limit is $\\infty$", "Limit is 1 (Inconclusive)", "Limit is -1"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Ratio Test",
+    "question": "Determine convergence of $\\sum_{n=1}^\\infty \\dfrac{n^n}{e^n}$.", "answer": "Diverges", "options": ["Converges absolutely", "Converges conditionally", "Diverges", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Does the p-series $\\sum_{n=1}^\\infty \\dfrac{1}{n^2}$ converge?", "answer": "Converges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Does the series $\\sum_{n=2}^\\infty \\dfrac{1}{n\\ln n}$ converge?", "answer": "Diverges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Does the series $\\sum_{n=1}^\\infty \\dfrac{1}{\\sqrt{n}}$ converge?", "answer": "Diverges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Evaluate the improper integral associated with $\\sum_{n=1}^\\infty \\dfrac{n}{n^2+1}$.", "answer": "Diverges", "options": ["Converges to $\\ln 2$", "Converges to $\\pi/4$", "Diverges", "Converges to 1"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Does $\\sum_{n=1}^\\infty n e^{-n^2}$ converge?", "answer": "Converges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "According to the Integral Test, if $\\int_1^\\infty f(x) dx$ converges, then $\\sum a_n$:", "answer": "Converges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Convergence Tests", "quest": "The Integral Test",
+    "question": "Does $\\sum_{n=1}^\\infty \\dfrac{1}{n^3+1}$ converge?", "answer": "Converges", "options": ["Converges", "Diverges", "Oscillates", "Inconclusive"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the radius of convergence for $\\sum_{n=0}^\\infty \\dfrac{x^n}{2^n}$.", "answer": "2", "options": ["1", "2", "$\\infty$", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the radius of convergence for $\\sum_{n=1}^\\infty \\dfrac{(x-1)^n}{n}$.", "answer": "1", "options": ["1", "2", "$\\infty$", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the radius of convergence for $\\sum_{n=0}^\\infty n! x^n$.", "answer": "0", "options": ["1", "$\\infty$", "0", "-1"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the interval of convergence for $\\sum_{n=0}^\\infty \\dfrac{x^n}{n!}$.", "answer": "$(-\\infty, \\infty)$", "options": ["$(-1, 1)$", "$[-1, 1]$", "$(-\\infty, \\infty)$", "$x=0$ only"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the radius of convergence for $\\sum_{n=1}^\\infty \\dfrac{(-1)^n x^n}{\\sqrt{n}}$.", "answer": "1", "options": ["1", "0", "$\\infty$", "2"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "If a power series converges at $x=5$ and is centered at $x=0$, it must converge at:", "answer": "$x=-3$", "options": ["$x=6$", "$x=-6$", "$x=-3$", "$x=5.5$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Radius of Convergence",
+    "question": "Find the interval of convergence for $\\sum_{n=1}^\\infty \\dfrac{x^n}{n 3^n}$.", "answer": "$[-3, 3)$", "options": ["$(-3, 3)$", "$[-3, 3]$", "$[-3, 3)$", "$(-3, 3]$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Find the 3rd degree Maclaurin polynomial for $e^{2x}$.", "answer": "$1 + 2x + 2x^2 + \\dfrac{4}{3}x^3$"
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Find the Maclaurin series for $\\cos x$.", "answer": "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!}$"
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Find the Taylor series for $\\dfrac{1}{1-x}$ centered at $x=0$.", "answer": "$\\sum_{n=0}^\\infty x^n$", "options": ["$\\sum_{n=0}^\\infty \\dfrac{x^n}{n!}$", "$\\sum_{n=0}^\\infty x^n$", "$\\sum_{n=0}^\\infty (-1)^n x^n$", "$\\sum_{n=0}^\\infty nx^{n-1}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Find the first non-zero term of the Maclaurin series for $\\ln(1+x)$.", "answer": "$x$", "options": ["1", "$x$", "$x^2/2$", "0"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Use the Maclaurin series of $\\sin x$ to find $\\lim_{x \\to 0} \\dfrac{\\sin x - x}{x^3}$.", "answer": "$-\\dfrac{1}{6}$", "options": ["1", "0", "$-\\dfrac{1}{6}$", "$\\dfrac{1}{6}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "Find the Maclaurin series for $e^{-x^2}$.", "answer": "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{n!}$", "options": ["$\\sum_{n=0}^\\infty \\dfrac{x^{2n}}{n!}$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{n!}$", "$\\sum_{n=0}^\\infty \\dfrac{(-1)^n x^n}{n!}$", "$\\sum_{n=0}^\\infty \\dfrac{-x^{2n}}{n!}$"]
+  },
+  {
+    "world": "Calculus", "biome": "Series", "dungeon": "Power Series, Taylor & Maclaurin Series", "quest": "Taylor Polynomials",
+    "question": "What is the coefficient of $x^4$ in the Maclaurin series for $e^x$?", "answer": "$\\dfrac{1}{24}$", "options": ["1", "4", "24", "$\\dfrac{1}{24}$"]
   }
 ]
