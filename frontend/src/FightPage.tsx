@@ -12,20 +12,6 @@ function getMonsterUrl(idx: number): string {
   return `/monsters/Icon${idx}.png`
 }
 
-function enemyTitle(questName: string): string {
-  const n = questName.toLowerCase()
-  if (n.includes('goblin'))   return 'Goblin Warlord'
-  if (n.includes('dragon'))   return 'Ancient Dragon'
-  if (n.includes('skeleton')) return 'Bone Revenant'
-  if (n.includes('witch') || n.includes('mage')) return 'Dark Mage'
-  if (n.includes('troll'))    return 'Stone Troll'
-  if (n.includes('wolf'))     return 'Dire Wolf'
-  if (n.includes('demon'))    return 'Infernal Demon'
-  if (n.includes('orc'))      return 'Orc Berserker'
-  if (n.includes('king'))     return 'Ancient King'
-  if (n.includes('server'))   return 'Corrupted AI'
-  return 'Shadow Wraith'
-}
 
 // ─── Stars component ──────────────────────────────────────────────────────────
 function Stars({ n }: { n: number }) {
@@ -88,11 +74,16 @@ export default function FightPage({
   const [playerHp, setPlayerHp]     = useState(100)
   const [playerMaxHp]               = useState(100)
   const [playerXp, setPlayerXp]     = useState(0) // Internal XP tracking for the session
-  const [enemyShake, setEnemyShake] = useState(false)
   const [playerShake, setPlayerShake] = useState(false)
+  const [enemyShake, setEnemyShake] = useState(false)
+  const [arenaShake, setArenaShake] = useState(false)
+  const [enemyExplosion, setEnemyExplosion] = useState(false)
+  const [playerExplosion, setPlayerExplosion] = useState(false)
   const [totalRounds, setTotalRounds] = useState(0)
   const [correctRounds, setCorrectRounds] = useState(0)
   const [monsterIdx, setMonsterIdx] = useState(1)
+  const [playerAttacking, setPlayerAttacking] = useState(false)
+  const [monsterAttacking, setMonsterAttacking] = useState(false)
   const [correctAnswer, setCorrectAnswer] = useState<string | null>(null)
 
   const mountedRef = useRef(true)
@@ -145,7 +136,17 @@ export default function FightPage({
         setCorrectRounds(r => r + 1)
         onRoundResult?.(true)
         setEnemyShake(true)
-        setTimeout(() => setEnemyShake(false), 600)
+        setArenaShake(true)
+        setEnemyExplosion(true)
+        setPlayerAttacking(true)
+        setTimeout(() => {
+          if (mountedRef.current) {
+            setEnemyShake(false)
+            setArenaShake(false)
+            setEnemyExplosion(false)
+            setPlayerAttacking(false)
+          }
+        }, 600)
 
         const newEnemies = enemiesLeft - 1
         setEnemiesLeft(newEnemies)
@@ -169,7 +170,17 @@ export default function FightPage({
         setCorrectAnswer(res.correct_answer || null)
         onRoundResult?.(false)
         setPlayerShake(true)
-        setTimeout(() => setPlayerShake(false), 600)
+        setArenaShake(true)
+        setPlayerExplosion(true)
+        setMonsterAttacking(true)
+        setTimeout(() => {
+          if (mountedRef.current) {
+            setPlayerShake(false)
+            setArenaShake(false)
+            setPlayerExplosion(false)
+            setMonsterAttacking(false)
+          }
+        }, 600)
         setPhase('wrong')
 
         if (newHp <= 0) {
@@ -201,7 +212,6 @@ export default function FightPage({
 
   // ── derived ────────────────────────────────────────────────────────────────
   const spriteUrl  = getMonsterUrl(monsterIdx)
-  const enemyName    = enemyTitle(quest.name)
   const progressPct  = ((totalEnemies - enemiesLeft) / totalEnemies) * 100
 
   // ── overlay screens ────────────────────────────────────────────────────────
@@ -278,20 +288,20 @@ export default function FightPage({
       </div>
 
       {/* ── Arena ── */}
-      <div className="fight-arena">
+      <div className={`fight-arena${arenaShake ? ' fight-arena--shake' : ''}`}>
 
         {/* Enemy side */}
-        <div className="fight-combatant fight-combatant--enemy">
-          <div className={`fight-sprite fight-sprite--enemy${enemyShake ? ' shake' : ''}`}>
+        <div className={`fight-combatant fight-combatant--enemy${monsterAttacking ? ' fight-sprite--monster-attack' : ''}`}>
+          <div className={`fight-sprite fight-sprite--enemy${enemyShake ? ' shake' : ''}${enemyExplosion ? ' fight-sprite--flash' : ''}`}>
             <div className="fight-sprite__bg" />
             <div className="fight-sprite__image-wrap">
               <img src={spriteUrl} alt="Monster" className="fight-monster-img" />
             </div>
+            {enemyExplosion && <div className="fight-explosion" />}
             {phase === 'correct' && (
               <div className="fight-hit-fx fight-hit-fx--enemy">⚡</div>
             )}
           </div>
-          <div className="fight-combatant__name">{enemyName}</div>
           <div className="fight-enemy-count-label">
             Enemies: <span className="gold-text">{enemiesLeft} / {totalEnemies}</span>
           </div>
@@ -313,10 +323,11 @@ export default function FightPage({
         </div>
 
         {/* Player side */}
-        <div className="fight-combatant fight-combatant--player">
-          <div className={`fight-sprite fight-sprite--player${playerShake ? ' shake' : ''}`}>
+        <div className={`fight-combatant fight-combatant--player${playerAttacking ? ' fight-sprite--player-attack' : ''}`}>
+          <div className={`fight-sprite fight-sprite--player${playerShake ? ' shake' : ''}${playerExplosion ? ' fight-sprite--flash' : ''}`}>
             <div className="fight-sprite__bg fight-sprite__bg--player" />
             <div className="fight-sprite__emoji">🧙‍♂️</div>
+            {playerExplosion && <div className="fight-explosion" />}
             {phase === 'wrong' && (
               <div className="fight-hit-fx fight-hit-fx--player">💢</div>
             )}
