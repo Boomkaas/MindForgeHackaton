@@ -1665,3 +1665,43 @@ body::after {
   white-space: nowrap;
   flex-shrink: 0;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Cinematic Camera Pan — .map-world
+   Both the map terrain AND the dungeon icons live inside this single div.
+   They travel together as one unified camera layer (no parallax split).
+   The element is always scaled ≥ 1.08 so the frame border is never exposed.
+   Timing: 40-second seamless loop, GPU-composited (will-change: transform).
+═══════════════════════════════════════════════════════════════════════════════ */
+.map-world {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+  will-change: transform;
+  animation: cinematic-pan 40s ease-in-out infinite;
+}
+
+/*
+ * Waypoint design rationale
+ * ─────────────────────────
+ * • translate() percentages are relative to the element's own size, which
+ *   equals the map-canvas size (position:absolute, inset:0).  So 1.8% on a
+ *   1000px canvas = 18px drift — well within the oversized slack.
+ * • Scale never drops below 1.08, guaranteeing ≥4% overflow on every side
+ *   even at the widest translate extreme.
+ * • X and Y waypoints are intentionally staggered so the path traces a lazy
+ *   S-curve / oval rather than a mechanical back-and-forth.
+ * • Zoom peaks and troughs are offset from pan extremes for organic breathing.
+ */
+@keyframes cinematic-pan {
+  /*  time    scale      translateX   translateY   */
+  0%   { transform: scale(1.10) translate( 0.0%,   0.0%); }
+  10%  { transform: scale(1.13) translate(-1.6%,  -0.8%); }
+  22%  { transform: scale(1.11) translate(-1.2%,   1.0%); }
+  35%  { transform: scale(1.09) translate( 0.6%,   1.4%); }
+  48%  { transform: scale(1.12) translate( 1.8%,   0.4%); }
+  60%  { transform: scale(1.10) translate( 1.4%,  -1.2%); }
+  72%  { transform: scale(1.08) translate( 0.2%,  -1.6%); }
+  84%  { transform: scale(1.11) translate(-1.0%,  -0.6%); }
+  100% { transform: scale(1.10) translate( 0.0%,   0.0%); }
+}
