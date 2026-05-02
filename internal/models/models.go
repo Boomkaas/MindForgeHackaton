@@ -136,6 +136,7 @@ type AnswerResponse struct {
 	Message               string `json:"message"`
 	XPGained              int    `json:"xp_gained"`
 	HealthLost            int    `json:"health_lost"`
+	CorrectAnswer         string `json:"correct_answer,omitempty"`
 	CharacterXP           int    `json:"character_xp"`
 	CharacterCurrentHealth int   `json:"character_current_health"`
 }

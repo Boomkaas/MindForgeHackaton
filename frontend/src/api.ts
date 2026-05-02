@@ -134,6 +134,7 @@ export interface AnswerResult {
   message: string
   xp_gained: number
   health_lost: number
+  correct_answer?: string
   character_xp: number
   character_current_health: number
 }

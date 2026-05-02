@@ -105,6 +105,7 @@ export default function FightPage({
   const [playerShake, setPlayerShake] = useState(false)
   const [totalRounds, setTotalRounds] = useState(0)
   const [correctRounds, setCorrectRounds] = useState(0)
+  const [correctAnswer, setCorrectAnswer] = useState<string | null>(null)
 
   const mountedRef = useRef(true)
   useEffect(() => () => { mountedRef.current = false }, [])
@@ -115,6 +116,7 @@ export default function FightPage({
     setPhase('loading')
     setSelected(null)
     setFeedback('')
+    setCorrectAnswer(null)
     try {
       const t = await fetchRandomTask(worldId, dungeon.biome.id, dungeon.id, quest.id)
       if (!mountedRef.current) return
@@ -165,6 +167,7 @@ export default function FightPage({
         setXpGained(0)
         setHpLost(res.health_lost)
         setFeedback(res.message)
+        setCorrectAnswer(res.correct_answer || null)
         setPlayerShake(true)
         setTimeout(() => setPlayerShake(false), 600)
         setPhase('wrong')
@@ -363,6 +366,7 @@ export default function FightPage({
                 if (selected) {
                   if (opt === selected && phase === 'correct') cls += ' fight-option--correct'
                   else if (opt === selected && phase === 'wrong') cls += ' fight-option--wrong'
+                  else if (phase === 'wrong' && correctAnswer && opt === correctAnswer) cls += ' fight-option--highlight-correct'
                   else cls += ' fight-option--disabled'
                 }
                 return (

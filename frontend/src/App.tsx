@@ -279,7 +279,7 @@ export default function App() {
         {/* Topbar */}
         <header className="topbar">
           <div className="topbar__left">
-            <span className="topbar__logo">⚔ VIBEKODERY</span>
+            <span className="topbar__logo">⚔ MINDFORGE</span>
             <div className="topbar__sep" />
             {world && (
               <div className="topbar__world-info">
