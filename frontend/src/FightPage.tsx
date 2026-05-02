@@ -87,6 +87,24 @@ export default function FightPage({
   const [monsterAttacking, setMonsterAttacking] = useState(false)
   const [correctAnswer, setCorrectAnswer] = useState<string | null>(null)
 
+  // Timer state
+  const [timeLeft, setTimeLeft] = useState(0)
+  const [maxTime, setMaxTime] = useState(0)
+  const [isDecaying, setIsDecaying] = useState(false)
+
+  // Timer generation helper
+  const getRandomTime = useCallback((difficulty: number) => {
+    const ranges = [
+      [10, 20], // Diff 1
+      [15, 30], // Diff 2
+      [25, 40], // Diff 3
+      [30, 50], // Diff 4
+      [40, 60], // Diff 5
+    ]
+    const [min, max] = ranges[Math.min(Math.max(0, difficulty - 1), 4)]
+    return Math.floor(Math.random() * (max - min + 1)) + min
+  }, [])
+
   const mountedRef = useRef(true)
   useEffect(() => () => { mountedRef.current = false }, [])
 
@@ -108,13 +126,49 @@ export default function FightPage({
       if (!mountedRef.current) return
       setTask(t)
       setPhase('question')
+
+      // Reset timer
+      const time = getRandomTime(quest.difficulty)
+      setTimeLeft(time)
+      setMaxTime(time)
+      setIsDecaying(false)
     } catch {
       if (!mountedRef.current) return
       setPhase('question')
     }
-  }, [worldId, dungeon, quest])
+  }, [worldId, dungeon, quest, getRandomTime])
 
   useEffect(() => { loadTask() }, [loadTask])
+
+  // ── Countdown effect ────────────────────────────────────────────────────────
+  useEffect(() => {
+    if (phase !== 'question' || timeLeft <= 0) return
+    const timer = setInterval(() => {
+      setTimeLeft(prev => Math.max(0, prev - 1))
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [phase, timeLeft])
+
+  // ── Health Decay effect ─────────────────────────────────────────────────────
+  useEffect(() => {
+    if (phase !== 'question' || timeLeft > 0) {
+      if (isDecaying) setIsDecaying(false)
+      return
+    }
+
+    setIsDecaying(true)
+    const decayTimer = setInterval(() => {
+      setPlayerHp(prev => Math.max(0, prev - 0.3)) // 3 HP/sec
+    }, 100)
+    return () => clearInterval(decayTimer)
+  }, [phase, timeLeft, isDecaying])
+
+  // Handle death from decay
+  useEffect(() => {
+    if (playerHp <= 0 && phase === 'question') {
+      setPhase('defeat')
+    }
+  }, [playerHp, phase])
 
   // ── submit answer ──────────────────────────────────────────────────────────
   async function handleAnswer(option: string) {
@@ -323,6 +377,27 @@ export default function FightPage({
 
         {/* VS divider */}
         <div className="fight-vs">
+          {timeLeft > 0 ? (
+            <div className={`fight-timer ${timeLeft <= 5 ? 'fight-timer--critical' : timeLeft <= 15 ? 'fight-timer--warning' : ''}`}>
+              <div className="fight-timer__label">TIME</div>
+              <div className="fight-timer__val">{timeLeft}s</div>
+              <div className="fight-timer__ring">
+                <svg viewBox="0 0 40 40">
+                  <circle cx="20" cy="20" r="18" className="fight-timer__ring-bg" />
+                  <circle
+                    cx="20" cy="20" r="18"
+                    className="fight-timer__ring-fill"
+                    style={{ strokeDashoffset: 113 - (113 * timeLeft / maxTime) }}
+                  />
+                </svg>
+              </div>
+            </div>
+          ) : (
+            <div className="fight-decay-warning">
+              <div className="fight-decay-warning__icon">⚠️</div>
+              <div className="fight-decay-warning__text">OVERTIME!</div>
+            </div>
+          )}
           <div className="fight-vs__circle">VS</div>
           <div className="fight-progress-bar">
             <div className="fight-progress-bar__fill" style={{ height: `${progressPct}%` }} />
@@ -331,7 +406,7 @@ export default function FightPage({
 
         {/* Player side */}
         <div className={`fight-combatant fight-combatant--player${playerAttacking ? ' fight-sprite--player-attack' : ''}`}>
-          <div className={`fight-sprite fight-sprite--player${playerShake ? ' shake' : ''}${playerExplosion ? ' fight-sprite--flash' : ''}`}>
+          <div className={`fight-sprite fight-sprite--player${playerShake || isDecaying ? ' shake' : ''}${playerExplosion ? ' fight-sprite--flash' : ''}${isDecaying ? ' fight-sprite--decay' : ''}`}>
             <div className="fight-sprite__bg fight-sprite__bg--player" />
             <div className="fight-sprite__emoji">🧙‍♂️</div>
             {playerExplosion && <div className="fight-explosion" />}

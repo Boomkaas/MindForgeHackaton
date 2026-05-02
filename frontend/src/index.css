@@ -1863,3 +1863,135 @@ body::after {
   84%  { transform: scale(1.11) translate(-1.0%,  -0.6%); }
   100% { transform: scale(1.10) translate( 0.0%,   0.0%); }
 }
+
+/* ─── Fight Timer Styles ─── */
+.fight-timer {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.fight-timer__label {
+  font-family: var(--font-retro);
+  font-size: 8px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.fight-timer__val {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--gold-bright);
+  text-shadow: 0 0 10px rgba(201, 168, 76, 0.5);
+  z-index: 2;
+}
+
+.fight-timer__ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.fight-timer__ring svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fight-timer__ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 3;
+}
+
+.fight-timer__ring-fill {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 113; /* 2 * PI * 18 */
+  transition: stroke-dashoffset 0.3s linear, stroke 0.3s;
+}
+
+.fight-timer--warning .fight-timer__ring-fill {
+  stroke: var(--amber);
+}
+
+.fight-timer--warning .fight-timer__val {
+  color: var(--amber);
+  animation: timer-pulse 1s infinite;
+}
+
+.fight-timer--critical .fight-timer__ring-fill {
+  stroke: var(--neon-red);
+  filter: drop-shadow(0 0 5px var(--neon-red));
+}
+
+.fight-timer--critical .fight-timer__val {
+  color: var(--neon-red);
+  animation: timer-pulse 0.5s infinite;
+}
+
+@keyframes timer-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+/* ─── Decay Warning ─── */
+.fight-decay-warning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  animation: decay-blink 0.5s infinite;
+}
+
+.fight-decay-warning__icon {
+  font-size: 24px;
+}
+
+.fight-decay-warning__text {
+  font-family: var(--font-retro);
+  font-size: 8px;
+  color: var(--neon-red);
+  text-shadow: 0 0 8px var(--neon-red);
+}
+
+@keyframes decay-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.95); }
+}
+
+/* ─── Sprite Decay Effect ─── */
+.fight-sprite--decay {
+  border-color: var(--neon-red) !important;
+  box-shadow: 0 0 20px rgba(255, 90, 31, 0.4);
+}
+
+.fight-sprite--decay .fight-sprite__bg--player {
+  background: rgba(255, 90, 31, 0.15) !important;
+}
+
+.fight-sprite--player.fight-sprite--decay {
+  animation: decay-shake 0.2s infinite;
+}
+
+@keyframes decay-shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
