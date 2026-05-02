@@ -8,21 +8,8 @@ import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
 
 // ─── Enemy sprites by name keyword ───────────────────────────────────────────
-function enemyEmoji(questName: string): string {
-  const n = questName.toLowerCase()
-  if (n.includes('goblin'))   return '👺'
-  if (n.includes('dragon'))   return '🐲'
-  if (n.includes('skeleton') || n.includes('bone')) return '💀'
-  if (n.includes('witch') || n.includes('mage'))    return '🧙'
-  if (n.includes('troll'))    return '👹'
-  if (n.includes('wolf'))     return '🐺'
-  if (n.includes('demon'))    return '😈'
-  if (n.includes('spider'))   return '🕷️'
-  if (n.includes('orc'))      return '👿'
-  if (n.includes('undead') || n.includes('zombie')) return '🧟'
-  if (n.includes('king'))     return '👑'
-  if (n.includes('server') || n.includes('data'))   return '🤖'
-  return '⚔️'
+function getMonsterUrl(idx: number): string {
+  return `/monsters/Icon${idx}.png`
 }
 
 function enemyTitle(questName: string): string {
@@ -105,10 +92,16 @@ export default function FightPage({
   const [playerShake, setPlayerShake] = useState(false)
   const [totalRounds, setTotalRounds] = useState(0)
   const [correctRounds, setCorrectRounds] = useState(0)
+  const [monsterIdx, setMonsterIdx] = useState(1)
   const [correctAnswer, setCorrectAnswer] = useState<string | null>(null)
 
   const mountedRef = useRef(true)
   useEffect(() => () => { mountedRef.current = false }, [])
+
+  // Initial monster
+  useEffect(() => {
+    setMonsterIdx(Math.floor(Math.random() * 50) + 1)
+  }, [])
 
   // ── load a task ────────────────────────────────────────────────────────────
   const loadTask = useCallback(async () => {
@@ -162,11 +155,13 @@ export default function FightPage({
           onVictory?.()
           setTimeout(() => { if (mountedRef.current) setPhase('victory') }, 1400)
         } else {
+          // Pick next monster for the next enemy
+          setMonsterIdx(Math.floor(Math.random() * 50) + 1)
           setTimeout(() => { if (mountedRef.current) loadTask() }, 1600)
         }
       } else {
         setXpGained(0)
-        const damage = 10
+        const damage = Math.floor(Math.random() * (35 - 25 + 1)) + 25
         const newHp = Math.max(0, playerHp - damage)
         setPlayerHp(newHp)
         setHpLost(damage)
@@ -205,9 +200,7 @@ export default function FightPage({
   }
 
   // ── derived ────────────────────────────────────────────────────────────────
-  const enemyMaxHp   = totalEnemies * 10
-  const enemyHp      = enemiesLeft * 10
-  const sprite       = enemyEmoji(quest.name)
+  const spriteUrl  = getMonsterUrl(monsterIdx)
   const enemyName    = enemyTitle(quest.name)
   const progressPct  = ((totalEnemies - enemiesLeft) / totalEnemies) * 100
 
@@ -291,18 +284,17 @@ export default function FightPage({
         <div className="fight-combatant fight-combatant--enemy">
           <div className={`fight-sprite fight-sprite--enemy${enemyShake ? ' shake' : ''}`}>
             <div className="fight-sprite__bg" />
-            <div className="fight-sprite__emoji">{sprite}</div>
+            <div className="fight-sprite__image-wrap">
+              <img src={spriteUrl} alt="Monster" className="fight-monster-img" />
+            </div>
             {phase === 'correct' && (
               <div className="fight-hit-fx fight-hit-fx--enemy">⚡</div>
             )}
           </div>
           <div className="fight-combatant__name">{enemyName}</div>
-          <HealthBar
-            current={enemyHp}
-            max={enemyMaxHp}
-            label="Enemy HP"
-            colorVar="--ember"
-          />
+          <div className="fight-enemy-count-label">
+            Enemies: <span className="gold-text">{enemiesLeft} / {totalEnemies}</span>
+          </div>
           <div className="fight-enemy-count">
             {Array.from({ length: totalEnemies }, (_, i) => (
               <span key={i} className={`fight-skull${i < (totalEnemies - enemiesLeft) ? ' dead' : ''}`}>

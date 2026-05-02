@@ -597,8 +597,8 @@ body::after {
 
 .fight-sprite {
   position: relative;
-  width: 160px;
-  height: 160px;
+  width: 200px;
+  height: 200px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -612,9 +612,33 @@ body::after {
 }
 .fight-sprite__emoji {
   position: relative;
-  font-size: 80px;
+  font-size: 110px;
   filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
   z-index: 2;
+}
+.fight-sprite__image-wrap {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.fight-monster-img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 15px rgba(255,255,255,0.5));
+}
+
+.fight-sprite--enemy:not(.shake) .fight-sprite__image-wrap {
+  animation: monster-bob 3s ease-in-out infinite;
+}
+
+@keyframes monster-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 .fight-hit-fx {
@@ -652,6 +676,13 @@ body::after {
 }
 .hpbar__fill--player { background: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); }
 .hpbar__fill--enemy  { background: var(--neon-red); box-shadow: 0 0 10px var(--neon-red); }
+
+.fight-enemy-count-label {
+  font-family: var(--font-retro);
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
 
 /* Enemy count skulls */
 .fight-enemy-count {
