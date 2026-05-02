@@ -11,6 +11,7 @@ CREATE TABLE users(
     username VARCHAR(255) NOT NULL UNIQUE,
     password TEXT NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
+    subscribed_worlds UUID[] DEFAULT '{}',
 
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -98,6 +99,3 @@ CREATE TABLE tasks(
 );
 CREATE INDEX idx_tasks_quest_id ON tasks(quest_id);
 CREATE TRIGGER set_timestamp_tasks BEFORE UPDATE ON tasks FOR EACH ROW EXECUTE FUNCTION trigger_set_timestamp();
-
-CREATE INDEX idx_characters_world_id ON characters(world_id);
-CREATE TRIGGER set_timestamp_characters BEFORE UPDATE ON characters FOR EACH ROW EXECUTE FUNCTION trigger_set_timestamp();

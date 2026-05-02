@@ -8,6 +8,9 @@ export interface World {
   name: string
   description: string
   tags: string[]
+  character_xp: number
+  character_max_health: number
+  character_current_health: number
   created_at: string
   updated_at: string
 }
@@ -77,13 +80,26 @@ async function getToken(): Promise<string> {
   return token
 }
 
-async function apiFetch<T>(path: string): Promise<T> {
+async function apiFetch<T>(path: string, retry = true): Promise<T> {
   const token = await getToken()
   const res = await fetch(`${BASE}${path}`, {
     headers: { Authorization: `Bearer ${token}` },
   })
+  // Stale token (e.g. after make fakedata wipes the DB) → evict & retry once
+  if (res.status === 401 && retry) {
+    sessionStorage.removeItem('vk_token')
+    return apiFetch<T>(path, false)
+  }
   if (!res.ok) throw new Error(`GET ${path} → ${res.status}`)
-  return res.json()
+  const data = await res.json()
+  
+  // Ghost token check: if DB was wiped by fakedata, our token is valid but we have 0 worlds.
+  if (path === '/worlds' && Array.isArray(data) && data.length === 0 && retry) {
+    sessionStorage.removeItem('vk_token')
+    return apiFetch<T>(path, false)
+  }
+  
+  return data
 }
 
 // GET /api/worlds — lists all worlds for the authed user

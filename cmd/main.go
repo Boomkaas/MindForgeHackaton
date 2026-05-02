@@ -47,7 +47,7 @@ func main() {
 	// ── Handlers ──────────────────────────────────────────────────────────────
 	authH    := handler.NewAuthHandler(userRepo, cfg.JWTSecret, cfg.JWTExpirationHours)
 	userH    := handler.NewUserHandler(userRepo)
-	worldH   := handler.NewWorldHandler(worldRepo)
+	worldH   := handler.NewWorldHandler(worldRepo, userRepo)
 	theoryH  := handler.NewTheoryHandler(theoryRepo)
 	biomeH   := handler.NewBiomeHandler(biomeRepo)
 	dungeonH := handler.NewDungeonHandler(dungeonRepo)

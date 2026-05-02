@@ -31,7 +31,13 @@ const worldColumns = `id, user_id, name, description, tags,
 	created_at, updated_at`
 
 func (r *WorldRepository) ListByUser(ctx context.Context, userID string) ([]models.World, error) {
-	q := `SELECT ` + worldColumns + ` FROM worlds WHERE user_id = $1 ORDER BY created_at ASC`
+	q := `
+		SELECT ` + worldColumns + `
+		FROM worlds
+		WHERE id IN (
+			SELECT unnest(subscribed_worlds) FROM users WHERE id = $1
+		)
+		ORDER BY created_at ASC`
 
 	rows, err := r.pool.Query(ctx, q, userID)
 	if err != nil {

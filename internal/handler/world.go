@@ -12,10 +12,23 @@ import (
 
 type WorldHandler struct {
 	worlds *repository.WorldRepository
+	users  *repository.UserRepository
 }
 
-func NewWorldHandler(worlds *repository.WorldRepository) *WorldHandler {
-	return &WorldHandler{worlds: worlds}
+func NewWorldHandler(worlds *repository.WorldRepository, users *repository.UserRepository) *WorldHandler {
+	return &WorldHandler{worlds: worlds, users: users}
+}
+
+// Subscribe handles POST /api/{worldID}/subscribe
+func (h *WorldHandler) Subscribe(w http.ResponseWriter, r *http.Request) {
+	userID := middleware.GetUserID(r)
+	worldID := chi.URLParam(r, "worldID")
+
+	if err := h.users.Subscribe(r.Context(), userID, worldID); err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to subscribe to world")
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
 }
 
 // List handles GET /api/worlds — returns all worlds for the authenticated user
@@ -48,6 +61,10 @@ func (h *WorldHandler) Create(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "failed to create world")
 		return
 	}
+
+	// Auto-subscribe the creator
+	_ = h.users.Subscribe(r.Context(), userID, world.ID)
+
 	writeJSON(w, http.StatusCreated, world)
 }
 

@@ -48,6 +48,7 @@ func New(
 		r.Route("/api/{worldID}", func(r chi.Router) {
 			r.Get("/", worldH.Get)
 			r.Post("/", worldH.Update)
+			r.Post("/subscribe", worldH.Subscribe)
 
 			// Theory
 			r.Get("/theory", theoryH.List)

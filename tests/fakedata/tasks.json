@@ -218,15 +218,15 @@
     "options": ["Absolute maximum: $f(4) = -15$; absolute minimum: $f(-2) = 3$.", "Absolute maximum: $f(0) = 5$; absolute minimum: $f(3) = -22$.", "Absolute maximum: $f(-1) = 10$; absolute minimum: $f(3) = -22$.", "Absolute maximum: $f(-2) = 3$; absolute minimum: $f(3) = -22$."]
   },
   {
-    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Curve Analyst",
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Curve Sketcher",
     "question": "A function $f$ is concave up on an interval where:", "answer": "$f''(x) > 0$ on that interval.", "options": ["$f'(x) > 0$ on that interval.", "$f''(x) > 0$ on that interval.", "$f'(x) = 0$ at some point.", "$f(x) > 0$ on that interval."]
   },
   {
-    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Curve Analyst",
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Curve Sketcher",
     "question": "Find the inflection points of $f(x) = x^4 - 4x^3$.", "answer": "Inflection points at $x = 0$ and $x = 2$.", "options": ["Inflection point at $x = 3$ only.", "Inflection points at $x = 0$ and $x = 2$.", "Inflection point at $x = 1$ only.", "No inflection points."]
   },
   {
-    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Curve Analyst",
+    "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives", "quest": "Curve Sketcher",
     "question": "For $f(x) = \\dfrac{x^2}{x-1}$, find the intervals of increase/decrease and all local extrema.", "answer": "$f$ is increasing on $(-\\infty, 0) \\cup (2, +\\infty)$, decreasing on $(0,1) \\cup (1,2)$. Local max: $f(0)=0$; local min: $f(2)=4$.",
     "options": ["$f$ is always increasing; no local extrema.", "$f$ is increasing on $(1, +\\infty)$; local min at $x=1$.", "$f$ is increasing on $(-\\infty, 0) \\cup (2, +\\infty)$, decreasing on $(0,1) \\cup (1,2)$. Local max: $f(0)=0$; local min: $f(2)=4$.", "$f$ is decreasing on $(-\\infty, 0)$; local min at $x=0$."]
   },

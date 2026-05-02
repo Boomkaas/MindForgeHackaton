@@ -47,6 +47,8 @@ def post(path: str, body: dict, token: str = None) -> dict:
     if not resp.ok:
         print(f"  ✗ POST {path} → {resp.status_code}: {resp.text.strip()}")
         sys.exit(1)
+    if resp.status_code == 204:
+        return {}
     return resp.json()
 
 
@@ -251,6 +253,12 @@ def seed_tasks(tasks_data: list, quest_ids: dict[str, str]):
     finally:
         cur.close()
         conn.close()
+def subscribe_everyone(tokens: dict[str, str], world_ids: dict[str, str]):
+    section("Subscriptions")
+    for username, token in tokens.items():
+        for world_name, world_id in world_ids.items():
+            post(f"/api/{world_id}/subscribe", {}, token=token)
+            print(f"  ✓ User {username} subscribed to {world_name}")
 
 
 # ─── Main ─────────────────────────────────────────────────────────────────────
@@ -279,6 +287,7 @@ def main():
     biome_ids  = seed_biomes(biomes_data, tokens, world_ids, worlds_data)
     dungeon_ids = seed_dungeons(dungeons_data, tokens, world_ids, biome_ids, worlds_data)
     quest_ids  = seed_quests(quests_data, tokens, world_ids, biome_ids, dungeon_ids, worlds_data)
+    subscribe_everyone(tokens, world_ids)
     seed_tasks(tasks_data, quest_ids)
 
     print("\n✅ All fake data seeded successfully!\n")

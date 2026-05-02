@@ -69,6 +69,7 @@
   },
   {
     "world": "Calculus", "biome": "Derivatives", "dungeon": "Applications of Derivatives",
+    "name": "Curve Sketcher", "description": "Use first and second derivatives to fully analyze and sketch the graph of a function, identifying all key features.", "difficulty": 4, "enemies": 10
   },
   {
     "world": "Calculus", "biome": "Integrals", "dungeon": "Indefinite Integrals & Substitution",
