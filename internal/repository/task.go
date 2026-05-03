@@ -69,17 +69,21 @@ func (r *TaskRepository) GetByID(ctx context.Context, taskID string) (*models.Ta
 	return t, nil
 }
 
-// GetRandomGlobal picks a list of random tasks from the entire database.
-func (r *TaskRepository) GetRandomGlobal(ctx context.Context, limit int) ([]models.Task, error) {
+// GetRandomFromWorld picks a list of random tasks from a specific world.
+func (r *TaskRepository) GetRandomFromWorld(ctx context.Context, worldID string, limit int) ([]models.Task, error) {
 	const q = `
-		SELECT id, quest_id, question, answer, options, created_at, updated_at
-		FROM tasks
+		SELECT t.id, t.quest_id, t.question, t.answer, t.options, t.created_at, t.updated_at
+		FROM tasks t
+		JOIN quests q ON t.quest_id = q.id
+		JOIN dungeons d ON q.dungeon_id = d.id
+		JOIN biomes b ON d.biome_id = b.id
+		WHERE b.world_id = $1
 		ORDER BY random()
-		LIMIT $1`
+		LIMIT $2`
 
-	rows, err := r.pool.Query(ctx, q, limit)
+	rows, err := r.pool.Query(ctx, q, worldID, limit)
 	if err != nil {
-		return nil, fmt.Errorf("TaskRepository.GetRandomGlobal: %w", err)
+		return nil, fmt.Errorf("TaskRepository.GetRandomFromWorld: %w", err)
 	}
 	defer rows.Close()
 
@@ -88,7 +92,7 @@ func (r *TaskRepository) GetRandomGlobal(ctx context.Context, limit int) ([]mode
 		var t models.Task
 		err := rows.Scan(&t.ID, &t.QuestID, &t.Question, &t.Answer, &t.Options, &t.CreatedAt, &t.UpdatedAt)
 		if err != nil {
-			return nil, fmt.Errorf("TaskRepository.GetRandomGlobal.Scan: %w", err)
+			return nil, fmt.Errorf("TaskRepository.GetRandomFromWorld.Scan: %w", err)
 		}
 		tasks = append(tasks, t)
 	}

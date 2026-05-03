@@ -249,6 +249,42 @@ export default function App() {
   const [showWorldBrowser, setShowWorldBrowser] = useState(false)
   const [isWorldBoss, setIsWorldBoss] = useState(false)
 
+  // ─── Background Music ───────────────────────────────────────────────────────
+  const bgMusicRef = useRef<HTMLAudioElement | null>(null)
+
+  useEffect(() => {
+    const audio = new Audio('/bg_music.mp3')
+    audio.loop = true
+    audio.volume = 0.008 // Barely audible background atmosphere
+    bgMusicRef.current = audio
+
+    const startMusic = () => {
+      audio.play().catch(() => {})
+      window.removeEventListener('click', startMusic)
+      window.removeEventListener('keydown', startMusic)
+    }
+
+    window.addEventListener('click', startMusic)
+    window.addEventListener('keydown', startMusic)
+
+    return () => {
+      audio.pause()
+      window.removeEventListener('click', startMusic)
+      window.removeEventListener('keydown', startMusic)
+    }
+  }, [])
+
+  // Pause music during combat
+  useEffect(() => {
+    if (bgMusicRef.current) {
+      if (fightQuest) {
+        bgMusicRef.current.pause()
+      } else {
+        bgMusicRef.current.play().catch(() => {})
+      }
+    }
+  }, [fightQuest])
+
   const [discoveredWorlds] = useState<World[]>([
     { id: 'fake-math', name: 'Mathematics', character_xp: 0, user_id: 'sys', description: 'Calculus, Algebra and more', tags: ['science'], created_at: '', updated_at: '' },
     { id: 'fake-cyber', name: 'Cybersecurity', character_xp: 0, user_id: 'sys', description: 'Hacking and defense', tags: ['tech'], created_at: '', updated_at: '' },
