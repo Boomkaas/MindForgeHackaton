@@ -36,9 +36,10 @@ interface Props {
   gridMap: GridMap | null
   selectedDungeon: DungeonWithContext | null
   onSelectDungeon: (d: DungeonWithContext | null) => void
+  onOpenTheory: () => void
 }
 
-export default function MapView({ dungeons, gridMap, selectedDungeon, onSelectDungeon }: Props) {
+export default function MapView({ dungeons, gridMap, selectedDungeon, onSelectDungeon, onOpenTheory }: Props) {
   if (!gridMap) return null
 
   return (
@@ -57,6 +58,36 @@ export default function MapView({ dungeons, gridMap, selectedDungeon, onSelectDu
          * frame border is never exposed at any point in the cycle.
          */}
         <div className="map-world">
+
+          {/* Theory Citadel */}
+          <div 
+            className="theory-citadel"
+            style={{
+              position: 'absolute',
+              left: '12%',
+              top: '88%',
+              width: '100px',
+              height: '100px',
+              transform: 'translate(-50%, -50%)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              cursor: 'pointer',
+              zIndex: 30,
+              pointerEvents: 'auto'
+            }}
+            onClick={(e) => {
+              e.stopPropagation()
+              onOpenTheory()
+            }}
+          >
+            <div className="citadel-glow" />
+            <div className="citadel-icon">🏛️</div>
+            <div className="citadel-label">
+              <span className="citadel-label__main">CITADEL</span>
+              <span className="citadel-label__sub">OF KNOWLEDGE</span>
+            </div>
+          </div>
 
           {/* ── Map terrain image ─────────────────────────────────────────── */}
           <div style={{

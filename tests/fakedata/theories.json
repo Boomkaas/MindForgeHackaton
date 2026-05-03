@@ -27,42 +27,30 @@
     "world": "Calculus",
     "name": "The Essence of Limits",
     "description": "Understanding functions near a point and resolving indeterminates.",
-    "theory": "A limit describes the value a function approaches as the input gets closer to a target. Formal definition uses epsilon-delta. However, practically, calculating limits often leads to a '0/0' indeterminate form. HOW TO SOLVE 0/0 LIMITS: Step 1) Try Direct Substitution. If it yields a real number, you're done. Step 2) If it yields 0/0, use Algebraic Manipulation: factor polynomials and cancel common terms (e.g., (x^2-4)/(x-2) factors to (x-2)(x+2)/(x-2) = x+2). Step 3) If roots are involved, multiply the numerator and denominator by the conjugate. Step 4) If algebraic manipulation fails, apply L'Hopital's Rule: differentiate the top and bottom separately and substitute again."
+    "theory": "A limit describes the value a function approaches as the input gets closer to a target. \n\nHOW TO SOLVE 0/0 LIMITS:\n1) Try Direct Substitution. If you get a real number, that is your limit.\n2) If you get 0/0, use Algebraic Manipulation. For example, (x^2 - 4) / (x - 2) can be simplified by factoring the top to (x - 2)(x + 2). Then cancel (x - 2) to get just (x + 2).\n3) If there are roots, multiply by the conjugate.\n4) If all else fails, use L'Hopital's Rule: take the derivative of the top and the bottom separately and try substituting again."
   },
   {
     "world": "Calculus",
     "name": "Derivatives & Rates of Change",
     "description": "Measuring instantaneous slope and mastering the Chain Rule.",
-    "theory": "The derivative f'(x) measures the slope of the tangent line. While the definition relies on limits, we use rules for efficiency. The most critical is the Chain Rule for composite functions: d/dx [f(g(x))] = f'(g(x)) * g'(x). HOW TO APPLY THE CHAIN RULE: Step 1) Identify the 'outer' function f(u) and the 'inner' function g(x). Step 2) Differentiate the outer function, leaving the inner function untouched. Step 3) Multiply by the derivative of the inner function. Example: for y = sin(x^2), the outer is sin(u) and inner is x^2. Derivative = cos(x^2) * 2x."
+    "theory": "The derivative f'(x) measures how fast a function is changing at any point (the slope). \n\nTHE CHAIN RULE:\nThis is used for 'nested' functions, like f(g(x)).\nFormula: The derivative is f'(g(x)) * g'(x).\n\nSIMPLE STEPS:\n1) Identify the outer part and the inner part.\n2) Differentiate the outer part normally, keeping the inner part exactly as it is.\n3) Multiply the whole thing by the derivative of the inner part.\nExample: For (3x + 1)^2, the outer is (...)^2 and inner is 3x + 1. \nResult: 2 * (3x + 1) * 3 = 6(3x + 1)."
   },
   {
     "world": "Calculus",
-    "name": "Integrals & Substitution",
-    "description": "The bridge between derivatives and areas, and the U-Substitution method.",
-    "theory": "The Fundamental Theorem connects integration (finding area) to differentiation by stating the integral of f(x) from a to b is F(b) - F(a), where F is the antiderivative. HOW TO USE U-SUBSTITUTION (Reverse Chain Rule): Step 1) Choose 'u' as a part of the integrand, usually the 'inner' function (e.g., the exponent or term inside a root). Step 2) Find du/dx and solve for dx. Step 3) Substitute 'u' and 'dx' into the integral so all x's disappear. Step 4) Integrate with respect to u. Step 5) Replace 'u' back with the original expression of x (for indefinite integrals) or evaluate using new bounds (for definite integrals)."
+    "name": "Integrals & Areas",
+    "description": "Finding the area under a curve using anti-derivatives.",
+    "theory": "Integration is the reverse of differentiation. It helps find the total area under a function's graph.\n\nU-SUBSTITUTION (Reverse Chain Rule):\n1) Choose a part of the function to be 'u' (usually the part inside a bracket or root).\n2) Find the derivative of u.\n3) Substitute 'u' back into the integral to make it simpler to solve.\n4) Integrate normally and then replace 'u' with the original x-expression."
   },
   {
     "world": "Calculus",
-    "name": "Infinite Series & The Ratio Test",
-    "description": "Adding an infinite number of terms and checking convergence.",
-    "theory": "An infinite series is the sum of a sequence. To find if a series converges to a finite number, we use convergence tests. The most powerful is the Ratio Test, perfect for factorials and exponentials. HOW TO APPLY THE RATIO TEST: Step 1) Take the absolute value of the ratio of the (n+1)-th term to the n-th term: |a_{n+1} / a_n|. Step 2) Take the limit of this ratio as n approaches infinity. Let this limit be L. Step 3) Interpret L: If L < 1, the series converges absolutely. If L > 1, the series diverges. If L = 1, the test is inconclusive, and you must use a different test (like Integral or Comparison test)."
+    "name": "Infinite Series",
+    "description": "Adding up infinitely many terms.",
+    "theory": "An infinite series is a sum that never ends. We want to know if it converges (adds up to a specific number) or diverges (goes to infinity).\n\nTHE RATIO TEST:\n1) Divide the (n+1) term by the (n) term.\n2) See what happens as n becomes very large (infinity).\n3) If the result is less than 1, the series converges. If it is more than 1, it diverges. If it equals 1, the test is inconclusive."
   },
   {
     "world": "Calculus",
-    "name": "Advanced Limits & Sequences",
-    "description": "Deep dive into infinite sequences and L'Hopital's rule on steroids.",
-    "theory": "Sequences are discrete lists of numbers: a1, a2, a3... To find their limit as n approaches infinity, we apply the same logic as continuous limits. HOW TO PROVE A SEQUENCE CONVERGES WITHOUT FINDING THE LIMIT: Use the Monotonic Sequence Theorem. If you can prove a sequence is strictly increasing (a_{n+1} > a_n) AND bounded above (a_n < M for all n), it MUST converge. HOW TO SOLVE HARD L'HOPITAL: For limits like 1^infinity or 0^0, let L = lim f(x)^g(x). Take the natural log of both sides: ln(L) = lim g(x)*ln(f(x)). This converts it to a 0*infinity form. Then rewrite as a fraction 0/0 or inf/inf and apply L'Hopital's Rule. Don't forget to do e^(result) at the end to find L!"
-  },
-  {
-    "world": "Calculus",
-    "name": "Functional Sequences & Uniform Convergence",
-    "description": "When your sequence is made of functions, not numbers.",
-    "theory": "A sequence of functions f_n(x) can converge pointwise or uniformly. POINTWISE: For every fixed x, the sequence of numbers f_n(x) converges to a limit f(x). UNIFORM: The entire function graph f_n(x) approaches f(x) simultaneously for all x in an interval. This is much stronger! WHY WE CARE: If f_n converges UNIFORMLY to f, and all f_n are continuous, then f is guaranteed to be continuous. We can also safely swap limits and integrals: lim integral f_n = integral lim f_n. HOW TO PROVE UNIFORM CONVERGENCE OF A SERIES (Weierstrass M-Test): Find positive numbers M_n such that |f_n(x)| <= M_n for all x. If the sum of M_n converges (like a geometric series or p-series), then the series sum f_n(x) converges uniformly and absolutely!"
-  },
-  {
-    "world": "Calculus",
-    "name": "Advanced Integration Techniques",
-    "description": "Trigonometric substitution and partial fractions.",
-    "theory": "When basic substitution fails, we use advanced algebraic tricks. HOW TO USE PARTIAL FRACTIONS: Used for rational functions P(x)/Q(x). Step 1) Factor the denominator completely. Step 2) Set up a sum of fractions with unknown constants (e.g., A/(x-1) + B/(x+2)). Step 3) Multiply by the common denominator to get a linear equation. Step 4) Pick smart values for x to solve for A and B. Step 5) Integrate the simpler fractions (usually resulting in natural logs). HOW TO USE TRIG SUBSTITUTION: When you see sqrt(a^2 - x^2), substitute x = a*sin(theta). This turns the root into a*cos(theta) using the identity 1-sin^2 = cos^2. For sqrt(a^2 + x^2), use x = a*tan(theta). For sqrt(x^2 - a^2), use x = a*sec(theta). After integrating, use a right triangle to convert theta back to x!"
+    "name": "Advanced Integration",
+    "description": "Using Partial Fractions and Substitution.",
+    "theory": "Sometimes basic rules don't work. We need better tools:\n\nPARTIAL FRACTIONS:\nUse this for fractions like P(x)/Q(x). You break a big complex fraction into smaller ones that are easier to integrate.\n\nTRIG SUBSTITUTION:\nIf you see a square root like 'square root of (a^2 - x^2)', you can substitute x = a * sin(theta) to simplify it using geometry."
   }
 ]
