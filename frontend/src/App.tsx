@@ -153,11 +153,12 @@ function getStringHash(str: string): number {
 
 // Palette for world icon backgrounds
 const WORLD_COLORS = [
-  'linear-gradient(135deg,#5865f2,#7983f5)',
-  'linear-gradient(135deg,#c9a84c,#e08b2e)',
-  'linear-gradient(135deg,#5865f2,#a855f7)',
-  'linear-gradient(135deg,#22c55e,#16a34a)',
-  'linear-gradient(135deg,#ef4444,#dc2626)',
+  'var(--biome-0)',
+  'var(--biome-1)',
+  'var(--biome-2)',
+  'var(--biome-3)',
+  'var(--biome-4)',
+  'var(--biome-5)',
 ]
 
 // ─── Discord-style World Sidebar ──────────────────────────────────────────────
@@ -174,10 +175,7 @@ interface WorldSidebarProps {
 function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange, onOpenBrowser }: WorldSidebarProps) {
   return (
     <aside className="world-sidebar" aria-label="World selector">
-      <div 
-        className={`world-sidebar__logo${activeTab === 'stats' && !current ? ' active' : ''}`}
-        onClick={() => { onTabChange('stats'); onSelect(null as any) }}
-      >
+      <div className="world-sidebar__logo">
         #
       </div>
       <div className="world-sidebar__divider" />
@@ -248,6 +246,12 @@ export default function App() {
   const [showAvatarPicker, setShowAvatarPicker] = useState(false)
   const [showWorldBrowser, setShowWorldBrowser] = useState(false)
   const [isWorldBoss, setIsWorldBoss] = useState(false)
+  const [theme, setTheme] = useState(() => localStorage.getItem('vk_theme') || 'dark')
+
+  useEffect(() => {
+    document.body.className = theme === 'dark' ? '' : `theme-${theme}`
+    localStorage.setItem('vk_theme', theme)
+  }, [theme])
 
   // ─── Background Music ───────────────────────────────────────────────────────
   const bgMusicRef = useRef<HTMLAudioElement | null>(null)
@@ -612,11 +616,33 @@ export default function App() {
             </div>
           )}
           {activeTab === 'stats' && (
-            <span className="topbar__world-name" style={{ color: 'var(--gold)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <img src="/stats_icon_fantasy_1777770586704.png" alt="" style={{ width: '20px', height: '20px' }} />
+            <span className="topbar__world-name" style={{ color: 'var(--gold)', marginRight: '16px' }}>
               Statistics
             </span>
           )}
+
+          <div className="theme-switcher">
+            <button 
+              className={`theme-btn ${theme === 'dark' ? 'active' : ''}`}
+              onClick={() => setTheme('dark')}
+              title="Dark Theme"
+            >🌑</button>
+            <button 
+              className={`theme-btn ${theme === 'light' ? 'active' : ''}`}
+              onClick={() => setTheme('light')}
+              title="Light Theme"
+            >☀️</button>
+            <button 
+              className={`theme-btn ${theme === 'terminal' ? 'active' : ''}`}
+              onClick={() => setTheme('terminal')}
+              title="Terminal Theme"
+            >📟</button>
+            <button 
+              className={`theme-btn ${theme === 'cyberpunk' ? 'active' : ''}`}
+              onClick={() => setTheme('cyberpunk')}
+              title="Cyberpunk Theme"
+            >🌌</button>
+          </div>
         </div>
 
         <div className="topbar__right">
@@ -729,7 +755,7 @@ export default function App() {
           onStatUpdate={(xp) => {
             setWorld(prev => prev ? { ...prev, character_xp: xp } : prev)
           }}
-          onRoundResult={(correct, question) => {
+          onRoundResult={(correct: boolean, question: string) => {
             if (selDungeon && fightQuest) {
               // We don't have xp/hp delta here directly — track via state update
               recordRound(correct, fightQuest, selDungeon, correct ? 100 : 0, correct ? 0 : 10, question)

@@ -200,7 +200,7 @@ interface FightPageProps {
   worldId:       string
   onClose:       () => void
   onStatUpdate:  (xp: number) => void
-  onRoundResult?: (correct: boolean) => void
+  onRoundResult?: (correct: boolean, question: string) => void
   onVictory?:    () => void
   avatar:       string
   isWorldBoss?:  boolean
@@ -580,7 +580,7 @@ export default function FightPage({
         playSfx('hit') // Enemy hit
         setHpLost(0)
         setCorrectRounds(r => r + 1)
-        onRoundResult?.(true)
+        onRoundResult?.(true, task.question)
         setEnemyShake(true)
         setArenaShake(true)
         setEnemyExplosion(true)
@@ -678,7 +678,7 @@ export default function FightPage({
         setPlayerHp(newHp)
         setHpLost(damage)
         setCorrectAnswer(res.correct_answer || null)
-        onRoundResult?.(false)
+        onRoundResult?.(false, task.question)
         setPlayerShake(true)
         setArenaShake(true)
         setPlayerExplosion(true)

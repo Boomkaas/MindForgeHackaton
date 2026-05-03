@@ -9,10 +9,15 @@
   --bg-panel:      linear-gradient(135deg, #3d2b1a 0%, #251a10 100%);
   --bg-card:       linear-gradient(145deg, rgba(80, 60, 45, 0.96) 0%, rgba(50, 35, 25, 0.98) 100%);
   --bg-card-hover: linear-gradient(145deg, #6b4d36 0%, #4a3525 100%);
+  --bg-header:     linear-gradient(180deg, #352b21 0%, #241b12 100%);
+  --bg-modal:      #1a120b;
+  --bg-tooltip:    #111111;
+  --bg-map-panel:  #2a1e14;
   
   --border:        #e5c185;
   --border-glow:   #ffdfa0;
   --border-dark:   #3d2b1a;
+  --border-thick:  #2a1e14;
 
   --magic-blue:    #e5c185; 
   --neon-red:      #ff5a36; 
@@ -30,21 +35,141 @@
   --ember:         #e25822;
   --amber:         #ffbf00;
 
-  /* Biome Colors */
-  --biome-0: #22c55e; /* Forest */
-  --biome-1: #eab308; /* Desert */
-  --biome-2: #06b6d4; /* Ice */
-  --biome-3: #ef4444; /* Volcano */
-  --biome-4: #84cc16; /* Plains */
-  --biome-5: #a855f7; /* Islands */
-
+  --sidebar-w: 80px;
+  --radius:   6px;
+  --shadow:   0 4px 12px rgba(0,0,0,0.4);
+  --shadow-panel: 0 4px 16px rgba(0,0,0,0.8);
+  --shadow-soft: 0 4px 12px rgba(0,0,0,0.4);
   --font-body:    'Inter', system-ui, sans-serif;
   --font-retro:   'Press Start 2P', cursive;
   --font-heading: 'Press Start 2P', cursive;
 
-  --radius:   6px;
-  --shadow:   0 4px 12px rgba(0,0,0,0.4);
-  --sidebar-w: 80px;
+  /* Terrain Colors */
+  --terrain-forest:  #5c8b52;
+  --terrain-desert:  #e0ac4a;
+  --terrain-ice:     #b0c4de;
+  --terrain-volcano: #8e4a3b;
+  --terrain-jungle:  #3b5f30;
+
+  /* Biome Colors */
+  --biome-0: #22c55e;
+  --biome-1: #eab308;
+  --biome-2: #06b6d4;
+  --biome-3: #ef4444;
+  --biome-4: #84cc16;
+  --biome-5: #a855f7;
+}
+
+body {
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ─── Light Theme ────────────────────────────────────────────────────────────── */
+body.theme-light {
+  --bg-deep:       #fcfaf2;
+  --bg-sidebar:    #f2ebd9;
+  --bg-panel:      #ffffff;
+  --bg-card:       #fcfaf2;
+  --bg-card-hover: #ffffff;
+  --bg-header:     #f2ebd9;
+  --bg-modal:      #ffffff;
+  --bg-tooltip:    #ffffff;
+  --bg-map-panel:  #f2ebd9;
+  
+  --border:        #d1c0a8;
+  --border-glow:   #e5d5c0;
+  --border-dark:   #b8a68a;
+  --border-thick:  #f2ebd9;
+
+  --text-primary:  #2c1a0a; 
+  --text-muted:    #5c4a38;
+  --text-dim:      #8c7a68;
+
+  --gold:          #7a5a0d;
+  --gold-dim:      #5a4209;
+  --gold-bright:   #a37e19;
+  --magic-blue:    #1e40af;
+  --parchment:     #ffffff;
+  --ember:         #c2410c;
+  --amber:         #b45309;
+
+  --shadow:   0 4px 12px rgba(0,0,0,0.1);
+  --shadow-panel: 0 4px 16px rgba(0,0,0,0.15);
+  --shadow-soft: 0 4px 12px rgba(0,0,0,0.05);
+
+  --terrain-forest:  #7d8c6b;
+  --terrain-desert:  #e6d8b3;
+  --terrain-ice:     #d1dce5;
+  --terrain-volcano: #a65d5d;
+  --terrain-jungle:  #4f5d3d;
+}
+
+/* ─── Terminal Theme ─────────────────────────────────────────────────────────── */
+body.theme-terminal {
+  --bg-deep:       #000000;
+  --bg-sidebar:    #050505;
+  --bg-panel:      #080808;
+  --bg-card:       #0a0a0a;
+  --bg-card-hover: #111111;
+  --bg-header:     #050505;
+  --bg-modal:      #000000;
+  --bg-tooltip:    #001a00;
+  --bg-map-panel:  #000000;
+  
+  --border:        #00ff41;
+  --border-glow:   #00ff41;
+  --border-dark:   #003b00;
+  --border-thick:  #003b00;
+
+  --text-primary:  #00ff41; 
+  --text-muted:    #008f11;
+  --text-dim:      #003b00;
+
+  --gold:          #00ff41;
+  --gold-bright:   #d1ff82;
+  --magic-blue:    #00ff41;
+  --ember:         #00ff41;
+  --amber:         #00ff41;
+
+  --terrain-forest:  #001a00;
+  --terrain-desert:  #001a00;
+  --terrain-ice:     #001a00;
+  --terrain-volcano: #001a00;
+  --terrain-jungle:  #001a00;
+}
+
+/* ─── Cyberpunk Theme ────────────────────────────────────────────────────────── */
+body.theme-cyberpunk {
+  --bg-deep:       #0d0221;
+  --bg-sidebar:    #190e4f;
+  --bg-panel:      #240b36;
+  --bg-card:       #26144b;
+  --bg-card-hover: #321d6d;
+  --bg-header:     #190e4f;
+  --bg-modal:      #240b36;
+  --bg-tooltip:    #0d0221;
+  --bg-map-panel:  #0d0221;
+  
+  --border:        #ff0055;
+  --border-glow:   #00f5ff;
+  --border-dark:   #5a189a;
+  --border-thick:  #190e4f;
+
+  --text-primary:  #00f5ff; 
+  --text-muted:    #ff0055;
+  --text-dim:      #9d00ff;
+
+  --gold:          #fbff00;
+  --gold-bright:   #ffffff;
+  --magic-blue:    #00f5ff;
+  --ember:         #ff0055;
+  --amber:         #9d00ff;
+
+  --terrain-forest:  #240b36;
+  --terrain-desert:  #321d6d;
+  --terrain-ice:     #190e4f;
+  --terrain-volcano: #5a189a;
+  --terrain-jungle:  #240b36;
 }
 
 /* ─── Base reset ─────────────────────────────────────────────────────────────── */
@@ -83,7 +208,7 @@ body::after {
   overflow: hidden;
   background: var(--bg-deep);
   /* Thick carved wood frame */
-  border: 18px solid #2a1e14;
+  border: 18px solid var(--border-thick);
   outline: 2px solid #e5c185;
   outline-offset: -10px;
   box-shadow: 
@@ -107,51 +232,49 @@ body::after {
 .world-sidebar {
   width: var(--sidebar-w);
   flex-shrink: 0;
-  background: linear-gradient(180deg, #2a1e14 0%, #1a120b 100%);
-  border: 14px solid #3d2b1a;
-  outline: 1px solid #e5c185;
-  outline-offset: -8px;
-  box-shadow: 
-    inset 0 0 50px rgba(0,0,0,0.9),
-    8px 0 32px rgba(0,0,0,0.8);
-
+  background: var(--bg-sidebar);
+  border-right: 2px solid var(--border-dark);
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 16px 0;
   gap: 12px;
+  z-index: 100;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.5);
   overflow-y: auto;
   overflow-x: hidden;
 }
 
 .world-sidebar__logo {
-  width: 44px;
-  height: 44px;
-  background: var(--bg-card);
-  border: 2px solid var(--border);
-  box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  color: var(--magic-blue);
-  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  transition: all 0.3s;
+  border-radius: 8px;
   flex-shrink: 0;
 }
 
 .world-sidebar__divider {
-  width: 24px;
+  width: 32px;
   height: 2px;
-  background: var(--border);
+  background: var(--border-dark);
+  border-radius: 1px;
   margin: 4px 0;
 }
 
 .world-sidebar__item {
   position: relative;
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   height: 64px;
 }
 
@@ -159,47 +282,78 @@ body::after {
   position: absolute;
   left: 0;
   width: 4px;
-  background: var(--magic-blue);
-  display: none;
+  height: 8px;
+  background: #fff;
+  border-radius: 0 4px 4px 0;
+  transition: height 0.3s, opacity 0.3s;
+  opacity: 0;
 }
 .world-sidebar__pill.active {
-  display: block;
-  height: 40px;
+  height: 24px;
+  opacity: 1;
 }
 
 .world-sidebar__icon {
   width: 48px;
   height: 48px;
-  background: var(--bg-card);
-  border: 2px solid var(--border);
-  box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--bg-panel);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #fff;
   cursor: pointer;
-  transition: all 0.2s;
-  padding: 0 8px;
-  text-align: center;
-  flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
   overflow: hidden;
-  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+
+.world-sidebar__icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255,255,255,0.05), transparent);
+  pointer-events: none;
 }
 
 .world-sidebar__icon:hover, .world-sidebar__icon.active {
-  border-color: var(--magic-blue);
-  color: var(--magic-blue);
-  box-shadow: 0 0 10px var(--magic-blue);
-  border-radius: 12px; /* Discord-style squircle hover */
+  border-radius: 16px;
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.world-sidebar__icon.active {
+  border-color: #fff;
+  box-shadow: 0 0 15px rgba(255,255,255,0.2);
 }
 
 .world-sidebar__tooltip {
-  display: none;
+  position: absolute;
+  left: calc(100% + 12px);
+  background: var(--bg-tooltip);
+  color: var(--text-primary);
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.2s;
+  z-index: 1000;
+  border: 1px solid var(--border-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.world-sidebar__item:hover .world-sidebar__tooltip {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* ─── Top bar ────────────────────────────────────────────────────────────────── */
@@ -209,12 +363,47 @@ body::after {
   justify-content: space-between;
   padding: 0 28px;
   height: 64px;
-  background: linear-gradient(180deg, #352b21 0%, #241b12 100%);
+  background: var(--bg-header);
   border-bottom: 4px solid var(--border-dark);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.8);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
   flex-shrink: 0;
   z-index: 10;
   gap: 20px;
+}
+
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.2);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-dark);
+}
+
+.theme-btn {
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.theme-btn:hover {
+  background: rgba(255,255,255,0.1);
+  transform: scale(1.1);
+}
+
+.theme-btn.active {
+  background: rgba(255,255,255,0.15);
+  border-color: var(--gold);
+  box-shadow: 0 0 5px var(--gold);
 }
 .topbar__left {
   display: flex;
@@ -372,7 +561,7 @@ body::after {
 }
 .biome-tab:hover { border-color: var(--gold-dim); color: var(--parchment); }
 .biome-tab.active {
-  background: linear-gradient(135deg, #2e2610, #1e1b0e);
+  background: var(--bg-card-hover);
   border-color: var(--gold);
   color: var(--gold-bright);
   box-shadow: 0 0 10px rgba(201,168,76,.22);
@@ -395,11 +584,11 @@ body::after {
   justify-content: center;
   padding: 40px;
   /* Warm Wood Panel Background */
-  background: #2a1e14;
+  background: var(--bg-map-panel);
   background-image: 
-    radial-gradient(circle at center, #3d2b1a 0%, #1a120b 100%),
+    radial-gradient(circle at center, var(--bg-panel) 0%, var(--bg-deep) 100%),
     repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 20px);
-  border: 14px solid #3d2b1a;
+  border: 14px solid var(--border-thick);
   outline: 1px solid #e5c185;
   outline-offset: -8px;
   box-shadow: 
@@ -446,11 +635,11 @@ body::after {
   pointer-events: none;
   /* border-radius removed so they act as solid blobs that blur */
 }
-.terrain-forest   { background: #5c8b52; } /* Green */
-.terrain-desert   { background: #e0ac4a; } /* Yellow */
-.terrain-ice      { background: #b0c4de; } /* Snow/Ice */
-.terrain-volcano  { background: #8e4a3b; } /* Dark Red/Brown */
-.terrain-jungle   { background: #3b5f30; } /* Dark Green */
+.terrain-forest   { background: var(--terrain-forest); }
+.terrain-desert   { background: var(--terrain-desert); }
+.terrain-ice      { background: var(--terrain-ice); }
+.terrain-volcano  { background: var(--terrain-volcano); }
+.terrain-jungle   { background: var(--terrain-jungle); }
 
 .terrain-label {
   position: absolute;
@@ -494,10 +683,10 @@ body::after {
   left: 50%;
   transform: translateX(-50%);
   font-size: 8px;
-  color: #fff;
+  color: var(--text-primary);
   white-space: nowrap;
   background: var(--bg-card);
-  border: 1px solid #fff;
+  border: 1px solid var(--border);
   padding: 2px 6px;
 }
 
@@ -505,13 +694,13 @@ body::after {
 .quest-panel {
   width: 400px;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #2a1e14 0%, #1a120b 100%);
-  border: 14px solid #3d2b1a;
-  outline: 1px solid #e5c185;
+  background: var(--bg-panel);
+  border: 14px solid var(--border-thick);
+  outline: 1px solid var(--border);
   outline-offset: -8px;
   box-shadow: 
-    inset 0 0 50px rgba(0,0,0,0.9),
-    -8px 0 32px rgba(0,0,0,0.8);
+    inset 0 0 50px rgba(0,0,0,0.1),
+    -8px 0 32px rgba(0,0,0,0.2);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -520,12 +709,12 @@ body::after {
 
 .quest-panel__header {
   padding: 32px 24px;
-  border-bottom: 2px solid var(--border);
-  background: linear-gradient(180deg, rgba(61, 43, 26, 0.95) 0%, rgba(42, 30, 20, 1) 100%);
+  border-bottom: 2px solid var(--border-dark);
+  background: var(--bg-card);
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
-  box-shadow: inset 0 0 30px rgba(0,0,0,0.4);
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.05);
 }
 
 /* Decorative background glow based on biome */
@@ -560,7 +749,7 @@ body::after {
 .quest-panel__title {
   font-family: var(--font-heading);
   font-size: 18px;
-  color: #fff;
+  color: var(--text-primary);
   margin-bottom: 10px;
   text-shadow: 0 2px 4px rgba(0,0,0,0.5);
   line-height: 1.4;
@@ -826,7 +1015,7 @@ body::after {
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: #1a120b; /* Solid background to hide map */
+  background: var(--bg-modal); /* Solid background to hide map */
   display: flex;
   flex-direction: row; /* Sidebar next to main column */
   overflow: hidden;
@@ -850,7 +1039,7 @@ body::after {
   justify-content: space-between;
   padding: 0 24px;
   height: 64px;
-  background: #231912; /* Solid background */
+  background: var(--bg-deep); /* Solid background */
   border-bottom: 2px solid var(--border);
   flex-shrink: 0;
 }
@@ -2617,7 +2806,6 @@ body::after {
 }
 .stats-history-dungeon {
   color: var(--text-dim);
-}
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3335,103 +3523,11 @@ body::after {
   animation: levelUpFade 4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
-.world-sidebar {
-  width: var(--sidebar-w);
-  background: var(--bg-sidebar);
-  border-right: 2px solid var(--border-dark);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 16px 0;
-  gap: 12px;
-  z-index: 100;
-  box-shadow: 4px 0 15px rgba(0,0,0,0.5);
-}
+/* world-sidebar consolidated above */
 
-.world-sidebar__logo {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #2a1e14;
-  border: 2px solid var(--border);
-  color: var(--gold);
-  font-family: var(--font-heading);
-  font-size: 20px;
-  cursor: pointer;
-  transition: all 0.3s;
-  border-radius: 8px; /* Matches screenshot style better than circle for # */
-}
+/* world-sidebar__logo consolidated above */
 
-.world-sidebar__divider {
-  width: 32px;
-  height: 2px;
-  background: var(--border-dark);
-  border-radius: 1px;
-}
-
-.world-sidebar__item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-.world-sidebar__pill {
-  position: absolute;
-  left: 0;
-  width: 4px;
-  height: 8px;
-  background: #fff;
-  border-radius: 0 4px 4px 0;
-  transition: height 0.3s, opacity 0.3s;
-  opacity: 0;
-}
-.world-sidebar__pill.active {
-  height: 24px;
-  opacity: 1;
-}
-
-.world-sidebar__icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  background: var(--bg-panel);
-  color: #fff;
-  font-family: var(--font-heading);
-  font-size: 11px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-}
-
-.world-sidebar__icon::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgba(255,255,255,0.1), transparent);
-  pointer-events: none;
-}
-
-.world-sidebar__icon:hover {
-  border-radius: 16px;
-  border-color: var(--gold);
-  transform: translateY(-2px);
-}
-
-.world-sidebar__icon.active {
-  border-radius: 16px;
-  border-color: #fff;
-  box-shadow: 0 0 15px rgba(255,255,255,0.2);
-}
+/* world-sidebar sub-components consolidated above */
 
 .level-up-banner {
   text-align: center;
