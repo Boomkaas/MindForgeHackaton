@@ -31,20 +31,20 @@ function AccuracyRing({ correct, total }: { correct: number; total: number }) {
   const pct = total === 0 ? 0 : Math.round((correct / total) * 100)
   const color = pct >= 70 ? 'var(--gold)' : pct >= 40 ? '#3498db' : 'var(--ember)'
   
-  const radius = 70 // Increased radius
+  const radius = 85 // Increased radius
   const circum = 2 * Math.PI * radius
   const offset = circum - (pct / 100) * circum
 
   return (
-    <div className="stats-ring-wrap stats-ring-pulse" style={{ width: '200px', height: '200px', color }}>
-      <svg width="200" height="200" viewBox="0 0 200 200" style={{ transform: 'rotate(-90deg)' }}>
+    <div className="stats-ring-wrap stats-ring-pulse" style={{ width: '220px', height: '220px', color }}>
+      <svg width="220" height="220" viewBox="0 0 220 220" style={{ transform: 'rotate(-90deg)' }}>
         <circle
-          cx="100" cy="100" r={radius}
-          fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="10"
+          cx="110" cy="110" r={radius}
+          fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="12"
         />
         <circle
-          cx="100" cy="100" r={radius}
-          fill="none" stroke="currentColor" strokeWidth="10"
+          cx="110" cy="110" r={radius}
+          fill="none" stroke="currentColor" strokeWidth="12"
           strokeDasharray={circum}
           strokeDashoffset={offset}
           strokeLinecap="round"
@@ -52,8 +52,8 @@ function AccuracyRing({ correct, total }: { correct: number; total: number }) {
         />
       </svg>
       <div className="stats-ring-label" style={{ position: 'absolute' }}>
-        <span className="stats-ring-pct" style={{ color: '#fff', fontSize: '52px', fontWeight: 'bold', fontFamily: 'var(--font-retro)', textShadow: `0 0 20px ${color}` }}>{pct}%</span>
-        <span className="stats-ring-sub" style={{ fontSize: '14px', color: 'var(--text-dim)', marginTop: '12px', letterSpacing: '3px' }}>ACCURACY</span>
+        <span className="stats-ring-pct" style={{ color: '#fff', fontSize: '48px', fontWeight: 'bold', fontFamily: 'var(--font-retro)', textShadow: `0 0 30px ${color}` }}>{pct}%</span>
+        <span className="stats-ring-sub" style={{ fontSize: '12px', color: 'var(--text-dim)', marginTop: '8px', letterSpacing: '4px' }}>ACCURACY</span>
       </div>
     </div>
   )

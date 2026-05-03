@@ -2078,13 +2078,55 @@ body::after {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(255,90,31,0.2);
 }
-.stats-tab {
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+.stats-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 4px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 8px;
+  width: fit-content;
+  border: 1px solid rgba(255,255,255,0.05);
 }
+
+.stats-tab {
+  background: transparent;
+  border: 2px solid transparent;
+  color: var(--text-dim);
+  padding: 10px 24px;
+  font-family: var(--font-heading);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 6px;
+  position: relative;
+}
+
 .stats-tab:hover:not(.active) {
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(201,168,76,0.2);
   transform: translateY(-2px);
-  border-color: var(--gold-bright) !important;
-  box-shadow: 0 4px 12px rgba(201,168,76,0.2);
+}
+
+.stats-tab.active {
+  background: linear-gradient(135deg, #3d2b1a, #251a10);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4), 0 0 10px rgba(212,175,55,0.2);
+}
+
+.stats-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px var(--gold-bright);
 }
 
 /* Empty state */
@@ -2317,29 +2359,31 @@ body::after {
   100% { filter: drop-shadow(0 0 10px currentColor); transform: scale(1); }
 }
 .stats-ring-wrap {
-  width: auto;
-  height: auto;
+  width: 220px;
+  height: 220px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='2'/%3E%3Ccircle cx='50' cy='50' r='48' fill='none' stroke='rgba(201,168,76,0.1)' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: contain;
+  background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 75%);
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.1);
 }
 .stats-ring-label {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  z-index: 2;
 }
 .stats-ring-pct {
-  font-size: 16px;
-  color: var(--magic-blue);
+  font-family: var(--font-retro);
+  line-height: 1;
 }
 .stats-ring-sub {
-  font-size: 8px;
-  color: #fff;
-  margin-top: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  opacity: 0.6;
 }
 
 /* Stats cards grid */
