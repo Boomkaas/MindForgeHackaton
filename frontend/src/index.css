@@ -177,7 +177,6 @@ body::after {
   border-color: var(--magic-blue);
   color: var(--magic-blue);
   box-shadow: 0 0 10px var(--magic-blue);
-  transform: translateX(4px);
 }
 
 .world-sidebar__tooltip {
@@ -2257,4 +2256,31 @@ body::after {
     grid-template-columns: 1fr;
   }
 }
+
+/* Chart Legend */
+.stats-chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dot.gold { background: var(--gold); }
+.dot.blue { background: var(--magic-blue); }
+.dot.dashed { border: 1px dashed var(--magic-blue); background: transparent; }
 

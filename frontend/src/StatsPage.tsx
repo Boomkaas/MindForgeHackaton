@@ -231,56 +231,77 @@ function PieChart({ stats, worlds }: { stats: SessionStats; worlds: World[] }) {
 function ProgressLineChart({ history }: { history: HistoryEntry[] }) {
   if (history.length < 2) return null
 
-  const data = [...history].reverse().slice(-10).reduce((acc: number[], h) => {
+  // Calculate cumulative XP
+  const xpData = [...history].reverse().slice(-10).reduce((acc: number[], h) => {
     const prev = acc.length > 0 ? acc[acc.length - 1] : 0
     acc.push(prev + (h.correct ? 50 : 0))
     return acc
   }, [])
 
-  const maxVal = Math.max(...data, 100)
+  // Calculate rolling accuracy
+  const accuracyData: number[] = []
+  let correctCount = 0
+  const historyRev = [...history].reverse().slice(-10)
+  historyRev.forEach((h, i) => {
+    if (h.correct) correctCount++
+    accuracyData.push((correctCount / (i + 1)) * 100)
+  })
+
+  const maxXP = Math.max(...xpData, 100)
   const width = 400
-  const height = 180 // Increased height
-  const points = data.map((d, i) => `${(i / (data.length - 1)) * width},${height - (d / maxVal) * height}`).join(' ')
-  const areaPoints = `${points} ${width},${height} 0,${height}`
+  const height = 180
+  const xpPoints = xpData.map((d, i) => `${(i / (xpData.length - 1)) * width},${height - (d / maxXP) * height}`).join(' ')
+  const accPoints = accuracyData.map((d, i) => `${(i / (accuracyData.length - 1)) * width},${height - (d / 100) * height}`).join(' ')
+  const areaPoints = `${xpPoints} ${width},${height} 0,${height}`
 
   return (
     <div className="stats-section stats-section--ornamental">
       <div className="stats-section-header">
         <h3 className="stats-section-title">PROGRESS OVER TIME</h3>
-        <p className="stats-section-subtitle">TOTAL XP ACCUMULATION (LAST 10)</p>
+        <p className="stats-section-subtitle">XP GROWTH & ACCURACY TREND</p>
       </div>
       <div className="stats-line-chart">
-        <svg width="100%" height={height + 60} viewBox={`0 0 ${width} ${height + 60}`} preserveAspectRatio="none">
+        <svg width="100%" height={height + 60} viewBox={`-40 0 ${width + 60} ${height + 60}`}>
           <defs>
-            <linearGradient id="lineAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="var(--gold)" stopOpacity="0.3" />
+            <linearGradient id="xpAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="var(--gold)" stopOpacity="0.2" />
               <stop offset="100%" stopColor="var(--gold)" stopOpacity="0" />
             </linearGradient>
           </defs>
           
-          {/* Grid lines - shifted lower to 40 */}
-          {[0, 0.25, 0.5, 0.75, 1].map(p => (
-            <line key={p} x1="0" y1={height * (1 - p) + 40} x2={width} y2={height * (1 - p) + 40} stroke="rgba(255,255,255,0.05)" />
+          {/* Y-axis labels */}
+          {[0, 0.5, 1].map(p => (
+            <g key={p}>
+              <line x1="0" y1={height * (1 - p) + 20} x2={width} y2={height * (1 - p) + 20} stroke="rgba(255,255,255,0.05)" />
+              <text x="-10" y={height * (1 - p) + 24} textAnchor="end" fontSize="9" fill="var(--text-dim)">{Math.round(p * maxXP)}</text>
+              <text x={width + 10} y={height * (1 - p) + 24} textAnchor="start" fontSize="9" fill="var(--magic-blue)">{Math.round(p * 100)}%</text>
+            </g>
           ))}
 
-          {/* Area fill */}
-          <g transform="translate(0, 40)">
-            <polygon points={areaPoints} fill="url(#lineAreaGrad)" />
+          <g transform="translate(0, 20)">
+            {/* XP Area */}
+            <polygon points={areaPoints} fill="url(#xpAreaGrad)" />
             
-            {/* Line */}
-            <polyline
-              fill="none"
-              stroke="var(--gold)"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              points={points}
-            />
-            {data.map((d, i) => (
-              <circle key={i} cx={(i / (data.length - 1)) * width} cy={height - (d / maxVal) * height} r="4" fill="var(--gold)" />
+            {/* XP Line (Gold) */}
+            <polyline fill="none" stroke="var(--gold)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points={xpPoints} />
+            
+            {/* Accuracy Line (Blue) */}
+            <polyline fill="none" stroke="var(--magic-blue)" strokeWidth="2" strokeDasharray="4" strokeLinecap="round" strokeLinejoin="round" points={accPoints} />
+
+            {xpData.map((d, i) => (
+              <circle key={i} cx={(i / (xpData.length - 1)) * width} cy={height - (d / maxXP) * height} r="3" fill="var(--gold)" />
             ))}
           </g>
+
+          {/* X-axis labels */}
+          {xpData.map((_, i) => (
+            <text key={i} x={(i / (xpData.length - 1)) * width} y={height + 45} textAnchor="middle" fontSize="9" fill="var(--text-dim)">#{i + 1}</text>
+          ))}
         </svg>
+      </div>
+      <div className="stats-chart-legend">
+        <div className="legend-item"><span className="dot gold" /> Cumulative XP</div>
+        <div className="legend-item"><span className="dot blue dashed" /> Accuracy %</div>
       </div>
     </div>
   )
