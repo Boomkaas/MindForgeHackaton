@@ -1,8 +1,9 @@
 // src/StatsPage.tsx — Statistics tab
 
 import { useState, useEffect } from 'react'
-import type { SessionStats, HistoryEntry } from './App'
+import type { SessionStats, HistoryEntry } from './types/index'
 import { type World } from './api'
+// katex css moved to index.css
 
 interface Props {
   stats: SessionStats

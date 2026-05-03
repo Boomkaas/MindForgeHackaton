@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap');
 
 /* ─── Design tokens (Adventure Fantasy x Retro) ─────────────────────────────────── */
+/* @import 'katex/dist/katex.min.css'; */
 :root {
   --bg-deep:       linear-gradient(135deg, #251a10 0%, #150e09 100%);
   --bg-sidebar:    linear-gradient(180deg, #322316 0%, #1e150d 100%);
@@ -2569,7 +2570,7 @@ body::after {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
+  padding: 12px 16px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -2590,14 +2591,33 @@ body::after {
 .stats-history-info {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 4px;
   flex: 1;
   min-width: 0;
 }
-.stats-history-quest {
+.stats-history-question {
   color: var(--parchment);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
+  line-height: 1.5;
+}
+.stats-history-question p { margin: 0; }
+.stats-history-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.stats-history-sep { opacity: 0.4; }
+.stats-history-quest {
+  color: var(--text-muted);
+}
+.stats-history-dungeon {
+  color: var(--text-dim);
+}
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

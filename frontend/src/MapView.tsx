@@ -1,7 +1,6 @@
-
 import React from 'react'
 import type { Biome } from './api'
-import type { DungeonWithContext, GridMap } from './App'
+import type { DungeonWithContext, GridMap } from './types/index'
 
 const RUIN_VARIANTS = [
   'Brown_ruins',

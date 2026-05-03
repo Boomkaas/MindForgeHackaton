@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { fetchRandomTask, submitAnswer, fetchWorldBossTasks, type Task } from './api'
-import type { DungeonWithContext, QuestWithTask } from './App'
+import type { DungeonWithContext, QuestWithTask } from './types/index'
 import ReactMarkdown from 'react-markdown'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'

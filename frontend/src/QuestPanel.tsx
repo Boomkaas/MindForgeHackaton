@@ -1,7 +1,7 @@
 // src/QuestPanel.tsx — Right-side quest list with expandable task drawer
 
 import React, { useState } from 'react'
-import type { DungeonWithContext, QuestWithTask } from './App'
+import type { DungeonWithContext, QuestWithTask } from './types/index'
 import ReactMarkdown from 'react-markdown'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'

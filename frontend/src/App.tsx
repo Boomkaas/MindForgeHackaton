@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback, useRef } from 'react'
 import {
   fetchWorlds, fetchBiomes, fetchDungeons, fetchQuests, fetchRandomTask, fetchTheories,
-  type Biome, type Dungeon, type Quest, type Task, type World, type Theory,
+  type Biome, type Dungeon, type World, type Theory,
 } from './api'
 import MapView from './MapView'
 import QuestPanel from './QuestPanel'
@@ -28,55 +28,11 @@ export function calculateLevel(totalXp: number) {
 
 // ─── Enriched types ───────────────────────────────────────────────────────────
 
-export interface DungeonWithContext extends Dungeon {
-  biome: Biome
-  worldId: string
-  mapX: number
-  mapY: number
-  regionIdx: number
-}
-
-export interface QuestWithTask extends Quest {
-  task?: Task | null
-  taskLoading?: boolean
-}
-
-export interface Tile {
-  x: number;
-  y: number;
-  biomeIdx: number; // -1 for water
-  decor: number;
-}
-
-export interface GridMap {
-  cols: number;
-  rows: number;
-  tiles: Tile[][];
-}
+import { type DungeonWithContext, type QuestWithTask, type Tile, type GridMap } from './types/index'
 
 // ─── Stats ────────────────────────────────────────────────────────────────────
 
-export interface BasicStats {
-  totalAnswered: number
-  totalCorrect: number
-  totalWrong: number
-  xpEarned: number
-  hpLost: number
-  questsCompleted: number
-  history: HistoryEntry[]
-}
-
-export interface SessionStats extends BasicStats {
-  // perWorld stats
-  perWorld: Record<string, BasicStats>
-}
-
-export interface HistoryEntry {
-  questName: string
-  dungeonName: string
-  correct: boolean
-  timestamp: number
-}
+import type { SessionStats, BasicStats, HistoryEntry } from './types/index'
 
 const STATS_KEY = 'vk_stats'
 const AVATAR_KEY = 'vk_avatar'
@@ -325,13 +281,13 @@ export default function App() {
   // ── Stats ─────────────────────────────────────────────────────────────────
   const [stats, setStats] = useState<SessionStats>(loadStats)
 
-  function recordRound(correct: boolean, quest: QuestWithTask, dungeon: DungeonWithContext, xp: number, hp: number) {
+  function recordRound(correct: boolean, quest: QuestWithTask, dungeon: DungeonWithContext, xp: number, hp: number, question?: string) {
     setStats(prev => {
       const wid = dungeon.worldId
       const emptyBasic = (): BasicStats => ({ totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [] })
       const wStats = prev.perWorld[wid] || emptyBasic()
 
-      const newHistoryEntry = { questName: quest.name, dungeonName: dungeon.name, correct, timestamp: Date.now() }
+      const newHistoryEntry: HistoryEntry = { questName: quest.name, dungeonName: dungeon.name, correct, timestamp: Date.now(), question }
 
       const nextWStats: BasicStats = {
         totalAnswered: wStats.totalAnswered + 1,
@@ -636,7 +592,6 @@ export default function App() {
           >
             <span className="stats-smiley">📈</span>
           </button>
-          
           <div className="user-profile">
             <div className="user-profile__info">
               <span className="user-profile__name">{username}</span>
@@ -738,10 +693,10 @@ export default function App() {
           onStatUpdate={(xp) => {
             setWorld(prev => prev ? { ...prev, character_xp: xp } : prev)
           }}
-          onRoundResult={(correct) => {
+          onRoundResult={(correct, question) => {
             if (selDungeon && fightQuest) {
               // We don't have xp/hp delta here directly — track via state update
-              recordRound(correct, fightQuest, selDungeon, correct ? 100 : 0, correct ? 0 : 10)
+              recordRound(correct, fightQuest, selDungeon, correct ? 100 : 0, correct ? 0 : 10, question)
             }
           }}
           onVictory={recordQuestComplete}
