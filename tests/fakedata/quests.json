@@ -474,6 +474,42 @@
     "name": "Punctuation Perils",
     "description": "Fix comma splices and misplaced apostrophes.",
     "difficulty": 2,
-    "enemies": 3
+    "enemies": 12
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "dungeon": "The Idiom Isles",
+    "name": "Phrasal Verb Voyage",
+    "description": "Navigate the tricky waters of phrasal verbs and their many meanings.",
+    "difficulty": 3,
+    "enemies": 15
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Iron Curtain Vault",
+    "name": "Cold War Tensions",
+    "description": "Navigate the delicate diplomacy and proxy wars of the 20th century.",
+    "difficulty": 4,
+    "enemies": 15
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Revolutionary Roads",
+    "name": "The French Revolution",
+    "description": "Experience the rise and fall of the First Republic and the Reign of Terror.",
+    "difficulty": 4,
+    "enemies": 12
+  },
+  {
+    "world": "English",
+    "biome": "Classic Literature",
+    "dungeon": "Victorian Novels",
+    "name": "Sherlock's Deduction",
+    "description": "Use logic and literary analysis to solve mysteries with Arthur Conan Doyle.",
+    "difficulty": 4,
+    "enemies": 10
   }
 ]
