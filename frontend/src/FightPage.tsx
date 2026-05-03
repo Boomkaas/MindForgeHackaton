@@ -100,6 +100,63 @@ function generateRandomAccessory(): Accessory {
   }
 }
 
+// ─── Mineral system ──────────────────────────────────────────────────────────
+type MineralEffectType = 'critDamage' | 'xpBonus' | 'timeBonus' | 'lifesteal';
+
+interface Mineral {
+  id: string;
+  name: string;
+  img: string;
+  effectType: MineralEffectType;
+  effectValue: number;
+}
+
+const MINERAL_KEY = 'vk_mineral'
+
+function loadMineral(): Mineral | null {
+  try {
+    const raw = localStorage.getItem(MINERAL_KEY)
+    if (raw) return JSON.parse(raw) as Mineral
+  } catch { /* ignore */ }
+  return null
+}
+
+function saveMineral(min: Mineral | null) {
+  try {
+    if (min) localStorage.setItem(MINERAL_KEY, JSON.stringify(min))
+    else localStorage.removeItem(MINERAL_KEY)
+  } catch { /* ignore */ }
+}
+
+const MINERAL_NAMES: Record<MineralEffectType, string[]> = {
+  critDamage: ['Obsidian Core', 'Ruby of Power', 'Bloodstone'],
+  xpBonus: ['Emerald Insight', 'Knowledge Crystal', 'Sage Jade'],
+  timeBonus: ['Quartz of Haste', 'Amber Sands', 'Chrono Diamond'],
+  lifesteal: ['Vampiric Garnet', 'Leech Opal', 'Souldrained Amethyst']
+}
+
+function generateRandomMineral(): Mineral {
+  const iconIdx = Math.floor(Math.random() * 48) + 1;
+  const effects: MineralEffectType[] = ['critDamage', 'xpBonus', 'timeBonus', 'lifesteal'];
+  const effectType = effects[Math.floor(Math.random() * effects.length)];
+  const nameOpts = MINERAL_NAMES[effectType];
+  const name = nameOpts[Math.floor(Math.random() * nameOpts.length)];
+  
+  let effectValue = 0;
+  if (effectType === 'critDamage') effectValue = 50; // +50% bonus damage
+  if (effectType === 'xpBonus') effectValue = 20;    // +20% XP
+  if (effectType === 'timeBonus') effectValue = 5;    // +5s
+  if (effectType === 'lifesteal') effectValue = 5;    // +5 HP on hit
+
+  return {
+    id: `min_${Date.now()}`,
+    name,
+    img: `/minerals/Icon${iconIdx}.png`,
+    effectType,
+    effectValue
+  }
+}
+
 // ─── Enemy sprites by name keyword ───────────────────────────────────────────
 function getMonsterUrl(idx: number): string {
   return `/monsters/Icon${idx}.png`
@@ -145,13 +202,14 @@ interface FightPageProps {
   onStatUpdate:  (xp: number) => void
   onRoundResult?: (correct: boolean) => void
   onVictory?:    () => void
+  avatar:       string
 }
 
 type Phase = 'loading' | 'question' | 'correct' | 'wrong' | 'victory' | 'defeat'
 
 export default function FightPage({
   dungeon, quest, worldId,
-  onClose, onStatUpdate, onRoundResult, onVictory,
+  onClose, onStatUpdate, onRoundResult, onVictory, avatar,
 }: FightPageProps) {
   const isInfinite = quest.id.startsWith('infinite-')
   const totalEnemies = isInfinite ? 0 : Math.max(1, quest.enemies)
@@ -161,8 +219,6 @@ export default function FightPage({
   const [task, setTask]             = useState<Task | null>(null)
   const [selected, setSelected]     = useState<string | null>(null)
   const [numericInput, setNumericInput] = useState<string>('')
-  const [feedback, setFeedback]     = useState<string>('')
-  const [xpGained, setXpGained]     = useState(0)
   const [hpLost, setHpLost]         = useState(0)
   const [enemiesLeft, setEnemiesLeft] = useState(totalEnemies)
   const [playerHp, setPlayerHp]     = useState(100)
@@ -178,6 +234,7 @@ export default function FightPage({
   const [playerAttacking, setPlayerAttacking] = useState(false)
   const [monsterAttacking, setMonsterAttacking] = useState(false)
   const [correctAnswer, setCorrectAnswer] = useState<string | null>(null)
+  const [showFleeConfirm, setShowFleeConfirm] = useState(false)
 
   // Timer state
   const [timeLeft, setTimeLeft] = useState(0)
@@ -195,6 +252,10 @@ export default function FightPage({
   // ── Accessory state ────────────────────────────────────────────────────────
   const [equippedAccessory, setEquippedAccessory] = useState<Accessory | null>(loadAccessory)
   const [pendingAccessory, setPendingAccessory] = useState<Accessory | null>(null)
+
+  // ── Mineral state ──────────────────────────────────────────────────────────
+  const [equippedMineral, setEquippedMineral] = useState<Mineral | null>(loadMineral)
+  const [pendingMineral, setPendingMineral] = useState<Mineral | null>(null)
 
   const playerMaxHp = 100 + (equippedAccessory?.effectType === 'maxHp' ? equippedAccessory.effectValue : 0);
 
@@ -363,7 +424,6 @@ export default function FightPage({
     setPhase('loading')
     setSelected(null)
     setNumericInput('')
-    setFeedback('')
     setCorrectAnswer(null)
     try {
       const t = await fetchRandomTask(worldId, dungeon.biome.id, dungeon.id, quest.id)
@@ -372,8 +432,9 @@ export default function FightPage({
       if (t.correct_answer) setCorrectAnswer(t.correct_answer)
       setPhase('question')
 
-      // Reset timer
-      const time = getRandomTime(quest.difficulty)
+      const timeBase = getRandomTime(quest.difficulty)
+      const timeBonus = equippedMineral?.effectType === 'timeBonus' ? equippedMineral.effectValue : 0;
+      const time = timeBase + timeBonus;
       setTimeLeft(time)
       setMaxTime(time)
       setIsDecaying(false)
@@ -381,7 +442,7 @@ export default function FightPage({
       if (!mountedRef.current) return
       setPhase('question')
     }
-  }, [worldId, dungeon, quest, getRandomTime])
+  }, [worldId, dungeon, quest, getRandomTime, equippedMineral])
 
   useEffect(() => { loadTask() }, [loadTask])
 
@@ -389,6 +450,14 @@ export default function FightPage({
   useEffect(() => {
     saveInventory(inventory)
   }, [inventory])
+
+  useEffect(() => {
+    saveAccessory(equippedAccessory)
+  }, [equippedAccessory])
+
+  useEffect(() => {
+    saveMineral(equippedMineral)
+  }, [equippedMineral])
 
   // ── Speed potion countdown ─────────────────────────────────────────────────
   useEffect(() => {
@@ -464,15 +533,20 @@ export default function FightPage({
       if (res.correct) {
         playSfx('success')
         playSfx('hit') // Enemy hit
-        setXpGained(res.xp_gained)
         setHpLost(0)
-        setFeedback(res.message)
         setCorrectRounds(r => r + 1)
         onRoundResult?.(true)
         setEnemyShake(true)
         setArenaShake(true)
         setEnemyExplosion(true)
         setPlayerAttacking(true)
+        // ── Apply Mineral Effects (Correct Answer) ───────────────────
+        if (equippedMineral?.effectType === 'lifesteal') {
+          setPlayerHp(prev => Math.min(playerMaxHp, prev + equippedMineral.effectValue));
+          setRegenFlash(true);
+          setTimeout(() => { if (mountedRef.current) setRegenFlash(false) }, 500);
+        }
+
         setTimeout(() => {
           if (mountedRef.current) {
             setEnemyShake(false)
@@ -499,8 +573,11 @@ export default function FightPage({
         setEnemiesLeft(newEnemies)
         setPhase('correct')
 
-        // ── Accessory drop chance (15%) ────────────────────────────────────
-        if (Math.random() < 0.15) {
+        // ── Mineral drop chance (10%) ────────────────────────────────────
+        if (Math.random() < 0.10) {
+          setPendingMineral(generateRandomMineral())
+        } else if (Math.random() < 0.15) {
+          // Accessory drop chance (15%) - only if mineral didn't drop
           setPendingAccessory(generateRandomAccessory())
         } else {
           if (!isInfinite && newEnemies <= 0) {
@@ -515,7 +592,6 @@ export default function FightPage({
       } else {
         playSfx('failure')
         playSfx('hit') // Player hit
-        setXpGained(0)
         let damage = Math.floor(Math.random() * (35 - 25 + 1)) + 25
         if (equippedAccessory?.effectType === 'resistance') {
           damage = Math.floor(damage * 0.85) // 15% damage reduction
@@ -523,7 +599,6 @@ export default function FightPage({
         const newHp = Math.max(0, playerHp - damage)
         setPlayerHp(newHp)
         setHpLost(damage)
-        setFeedback(res.message)
         setCorrectAnswer(res.correct_answer || null)
         onRoundResult?.(false)
         setPlayerShake(true)
@@ -584,6 +659,22 @@ export default function FightPage({
     }
   }
 
+  function handleMineralChoice(equip: boolean) {
+    if (equip && pendingMineral) {
+      setEquippedMineral(pendingMineral)
+    }
+    setPendingMineral(null)
+    
+    // Resume combat progression
+    if (!isInfinite && enemiesLeft <= 0) {
+      onVictory?.()
+      setTimeout(() => { if (mountedRef.current) setPhase('victory') }, 1400)
+    } else {
+      setMonsterIdx(Math.floor(Math.random() * 100) + 1)
+      setTimeout(() => { if (mountedRef.current) loadTask() }, 1600)
+    }
+  }
+
   // ── Potion usage handlers ──────────────────────────────────────────────────
   function useSpeedPotion() {
     if (inventory.speed <= 0 || speedPotionActive || phase !== 'question') return
@@ -619,6 +710,18 @@ export default function FightPage({
     const randomWrong = incorrectOptions[Math.floor(Math.random() * incorrectOptions.length)]
     setRevealedWrongOptions(prev => [...prev, randomWrong])
     playSfx('success')
+  }
+  
+  const handleRetry = () => {
+    setPlayerHp(playerMaxHp)
+    setEnemiesLeft(totalEnemies)
+    setTotalRounds(0)
+    setCorrectRounds(0)
+    setPlayerXp(0)
+    setMonsterIdx(Math.floor(Math.random() * 100) + 1)
+    setPhase('loading')
+    setRevealedWrongOptions([])
+    loadTask()
   }
 
   // ── derived ────────────────────────────────────────────────────────────────
@@ -658,23 +761,37 @@ export default function FightPage({
   if (phase === 'defeat') {
     return (
       <div className="fight-overlay fight-overlay--defeat">
-        <div className="fight-result">
-          <div className="fight-result__emoji">💀</div>
-          <h2 className="fight-result__title">Defeated</h2>
-          <p className="fight-result__sub">Your health has been depleted</p>
-          <div className="fight-result__stats">
-            <div className="fight-result__stat">
-              <span className="fight-result__stat-label">Enemies slain</span>
-              <span className="fight-result__stat-val fight-result__stat-val--gold">{totalEnemies - enemiesLeft}/{totalEnemies}</span>
-            </div>
-            <div className="fight-result__stat">
-              <span className="fight-result__stat-label">XP gained</span>
-              <span className="fight-result__stat-val fight-result__stat-val--gold">Retry needed</span>
-            </div>
+        <div className="fight-result fight-result--defeat">
+          <div className="fight-result__avatar-container">
+             <img src={`/avatars/${avatar}`} className="fight-result__avatar" alt="Dead Avatar" />
+             <div className="fight-result__avatar-skull">💀</div>
           </div>
-          <button className="fight-btn fight-btn--ember" onClick={onClose} id="fight-close-defeat">
-            Retreat to Map
-          </button>
+          <h2 className="fight-result__title">YOU DIED</h2>
+          <p className="fight-result__sub">Your journey ends here... for now.</p>
+          
+          <div className="fight-result__stats-grid">
+             <div className="fight-result__stat-card">
+                <span className="fight-result__stat-value">{correctRounds}</span>
+                <span className="fight-result__stat-label">Correct</span>
+             </div>
+             <div className="fight-result__stat-card">
+                <span className="fight-result__stat-value">{totalRounds}</span>
+                <span className="fight-result__stat-label">Rounds</span>
+             </div>
+             <div className="fight-result__stat-card">
+                <span className="fight-result__stat-value">{playerXp}</span>
+                <span className="fight-result__stat-label">XP</span>
+             </div>
+          </div>
+
+          <div className="fight-result__actions">
+            <button className="fight-btn fight-btn--gold" onClick={handleRetry} id="fight-retry-btn">
+              Try Again
+            </button>
+            <button className="fight-btn fight-btn--ember" onClick={onClose} id="fight-close-defeat">
+              Map
+            </button>
+          </div>
         </div>
       </div>
     )
@@ -686,7 +803,7 @@ export default function FightPage({
       <div className="fight-main-column">
         {/* ── Header ── */}
         <div className="fight-header">
-          <button className="fight-back" onClick={onClose} id="fight-back-btn" title="Flee combat">
+          <button className="fight-back" onClick={() => setShowFleeConfirm(true)} id="fight-back-btn" title="Flee combat">
             ← Flee
           </button>
           <div className="fight-header__center">
@@ -704,10 +821,18 @@ export default function FightPage({
           <div className={`fight-combatant fight-combatant--player${playerAttacking ? ' fight-sprite--player-attack' : ''}`}>
             <div className={`fight-sprite fight-sprite--player${playerShake || isDecaying ? ' shake' : ''}${playerExplosion ? ' fight-sprite--flash' : ''}${isDecaying ? ' fight-sprite--decay' : ''}${speedPotionActive ? ' fight-sprite--speed-aura' : ''}${regenFlash ? ' fight-sprite--regen-flash' : ''}`}>
               <div className="fight-sprite__bg fight-sprite__bg--player" />
-              <div className="fight-sprite__emoji">🧙‍♂️</div>
+              <div className="fight-sprite__avatar">
+                <img 
+                  src={`/avatars/${avatar}`} 
+                  alt="Player Avatar" 
+                />
+              </div>
               {playerExplosion && <div className="fight-explosion" />}
               {phase === 'wrong' && (
-                <div className="fight-hit-fx fight-hit-fx--player">💢</div>
+                <>
+                  <div className="fight-hit-fx fight-hit-fx--player">💢</div>
+                  <div className="fight-damage-popup fight-damage-popup--player">-{hpLost}</div>
+                </>
               )}
               {speedPotionActive && <div className="fight-speed-aura-fx" />}
             </div>
@@ -762,7 +887,10 @@ export default function FightPage({
               </div>
               {enemyExplosion && <div className="fight-explosion" />}
               {phase === 'correct' && (
-                <div className="fight-hit-fx fight-hit-fx--enemy">⚡</div>
+                <>
+                  <div className="fight-hit-fx fight-hit-fx--enemy">⚡</div>
+                  <div className="fight-damage-popup fight-damage-popup--enemy">HIT!</div>
+                </>
               )}
             </div>
             <div className="fight-enemy-count-label">
@@ -802,20 +930,7 @@ export default function FightPage({
           </div>
         )}
 
-        {/* ── Feedback banner ── */}
-        {feedback && (phase === 'correct' || phase === 'wrong') && (
-          <div className={`fight-feedback fight-feedback--${phase}`}>
-            {phase === 'correct' && <span className="fight-feedback__icon">✅</span>}
-            {phase === 'wrong'   && <span className="fight-feedback__icon">❌</span>}
-            <span className="fight-feedback__msg">{feedback}</span>
-            {phase === 'correct' && xpGained > 0 && (
-              <span className="fight-feedback__xp">+{xpGained} XP</span>
-            )}
-            {phase === 'wrong' && hpLost > 0 && (
-              <span className="fight-feedback__hp">−{hpLost} HP</span>
-            )}
-          </div>
-        )}
+        {/* (Feedback banner moved to end to prevent layout shifts) */}
 
         {/* ── Question area ── */}
         <div className="fight-question-area">
@@ -963,6 +1078,56 @@ export default function FightPage({
         </div>
       )}
 
+      {/* ── Mineral Loot Modal ── */}
+      {pendingMineral && (
+        <div className="fight-accessory-modal-overlay">
+          <div className="fight-accessory-modal">
+            <h2 className="fight-accessory-modal__title">Mineral Discovered!</h2>
+            <div className="fight-accessory-modal__content">
+              <div className="fight-accessory-compare">
+                {/* New Mineral */}
+                <div className="fight-accessory-item fight-accessory-item--new">
+                  <span className="fight-accessory-item__label">New</span>
+                  <div className="fight-accessory-item__icon">
+                    <img src={pendingMineral.img} alt="" />
+                  </div>
+                  <div className="fight-accessory-item__name">{pendingMineral.name}</div>
+                  <div className="fight-accessory-item__effect">
+                    {pendingMineral.effectType === 'critDamage' && `+${pendingMineral.effectValue}% Critical Intensity`}
+                    {pendingMineral.effectType === 'xpBonus' && `+${pendingMineral.effectValue}% XP Gains`}
+                    {pendingMineral.effectType === 'timeBonus' && `+${pendingMineral.effectValue}s Thinking Time`}
+                    {pendingMineral.effectType === 'lifesteal' && `+${pendingMineral.effectValue} HP on Correct Answer`}
+                  </div>
+                </div>
+
+                {/* Arrow or VS */}
+                <div className="fight-accessory-vs">VS</div>
+
+                {/* Current Mineral */}
+                <div className={`fight-accessory-item ${!equippedMineral ? 'fight-accessory-item--empty' : ''}`}>
+                  <span className="fight-accessory-item__label">Current</span>
+                  <div className="fight-accessory-item__icon">
+                    {equippedMineral ? <img src={equippedMineral.img} alt="" /> : <span>Empty</span>}
+                  </div>
+                  <div className="fight-accessory-item__name">{equippedMineral ? equippedMineral.name : 'None'}</div>
+                  <div className="fight-accessory-item__effect">
+                    {equippedMineral && equippedMineral.effectType === 'critDamage' && `+${equippedMineral.effectValue}% Critical Intensity`}
+                    {equippedMineral && equippedMineral.effectType === 'xpBonus' && `+${equippedMineral.effectValue}% XP Gains`}
+                    {equippedMineral && equippedMineral.effectType === 'timeBonus' && `+${equippedMineral.effectValue}s Thinking Time`}
+                    {equippedMineral && equippedMineral.effectType === 'lifesteal' && `+${equippedMineral.effectValue} HP on Correct Answer`}
+                    {!equippedMineral && 'No bonus'}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="fight-accessory-modal__actions">
+              <button className="fight-btn" onClick={() => handleMineralChoice(false)}>Discard</button>
+              <button className="fight-btn fight-btn--gold" onClick={() => handleMineralChoice(true)}>Equip</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ── Inventory Sidebar ── */}
       <aside className="fight-inv-sidebar" id="fight-inventory-panel">
         <div className="fight-inv-sidebar__header">
@@ -993,6 +1158,33 @@ export default function FightPage({
                     {equippedAccessory.effectType === 'resistance' && `-${equippedAccessory.effectValue}% Damage`}
                   </>
                 ) : 'Defeat monsters for loot'}
+              </span>
+            </div>
+          </div>
+
+          {/* Equipped Mineral */}
+          <div className="fight-inv-sidebar__section-title" style={{ marginTop: '8px' }}>Equipped Mineral</div>
+          <div className={`fight-inv-card ${!equippedMineral ? 'fight-inv-card--empty' : 'fight-inv-card--mineral'}`}>
+            <div className="fight-inv-card__icon-wrap">
+              {equippedMineral ? (
+                <img src={equippedMineral.img} className="fight-inv-card__img" alt="" />
+              ) : (
+                <span className="fight-inv-card__icon" style={{ opacity: 0.2 }}>💎</span>
+              )}
+            </div>
+            <div className="fight-inv-card__info">
+              <span className="fight-inv-card__name" style={{ color: equippedMineral ? '#00f2ff' : 'inherit' }}>
+                {equippedMineral ? equippedMineral.name : 'Empty Slot'}
+              </span>
+              <span className="fight-inv-card__desc">
+                {equippedMineral ? (
+                  <>
+                    {equippedMineral.effectType === 'critDamage' && `+${equippedMineral.effectValue}% Crit Intensity`}
+                    {equippedMineral.effectType === 'xpBonus' && `+${equippedMineral.effectValue}% XP Gains`}
+                    {equippedMineral.effectType === 'timeBonus' && `+${equippedMineral.effectValue}s Thinking Time`}
+                    {equippedMineral.effectType === 'lifesteal' && `+${equippedMineral.effectValue} HP on Hit`}
+                  </>
+                ) : 'Crystals of ancient power'}
               </span>
             </div>
           </div>
@@ -1082,6 +1274,34 @@ export default function FightPage({
           </div>
         )}
       </aside>
+      
+      {/* ── Flee Confirmation Modal ────────────────────────────────────── */}
+      {showFleeConfirm && (
+        <div className="fight-accessory-modal-overlay">
+          <div className="fight-accessory-modal" style={{ width: '400px', textAlign: 'center' }}>
+            <h3 className="fight-accessory-modal__title">Retreat?</h3>
+            <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>
+              Are you sure you want to flee? You will lose all current progress in this quest.
+            </p>
+            <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
+              <button 
+                className="fight-btn fight-btn--ember" 
+                onClick={onClose}
+                style={{ padding: '12px 24px', flex: 1 }}
+              >
+                Flee
+              </button>
+              <button 
+                className="fight-btn fight-btn--gold" 
+                onClick={() => setShowFleeConfirm(false)}
+                style={{ padding: '12px 24px', flex: 1 }}
+              >
+                Stay
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   )

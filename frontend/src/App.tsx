@@ -1,6 +1,6 @@
 // src/App.tsx — Root component
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import {
   fetchWorlds, fetchBiomes, fetchDungeons, fetchQuests, fetchRandomTask, fetchTheories,
   type Biome, type Dungeon, type Quest, type Task, type World, type Theory,
@@ -10,6 +10,21 @@ import QuestPanel from './QuestPanel'
 import FightPage from './FightPage'
 import AuthPage from './AuthPage'
 import StatsPage from './StatsPage'
+
+// ─── Level Logic ──────────────────────────────────────────────────────────────
+export function calculateLevel(totalXp: number) {
+  let level = 1;
+  let xpForNext = 100;
+  let xpRemaining = totalXp;
+  
+  while (xpRemaining >= xpForNext) {
+    xpRemaining -= xpForNext;
+    level++;
+    xpForNext *= 2;
+  }
+  
+  return { level, currentLevelXp: xpRemaining, nextLevelXp: xpForNext };
+}
 
 // ─── Enriched types ───────────────────────────────────────────────────────────
 
@@ -64,6 +79,7 @@ export interface HistoryEntry {
 }
 
 const STATS_KEY = 'vk_stats'
+const AVATAR_KEY = 'vk_avatar'
 
 export function loadStats(): SessionStats {
   const emptyBasic = (): BasicStats => ({ totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [] })
@@ -196,12 +212,14 @@ interface WorldSidebarProps {
   onSelect: (w: World) => void
   activeTab: 'map' | 'stats'
   onTabChange: (t: 'map' | 'stats') => void
+  onOpenBrowser: () => void
 }
 
-function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: WorldSidebarProps) {
+function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange, onOpenBrowser }: WorldSidebarProps) {
   return (
     <aside className="world-sidebar" aria-label="World selector">
-      <div className="world-sidebar__logo">⚔</div>
+      <div className="world-sidebar__logo">#</div>
+      <div className="world-sidebar__divider" />
 
       {worlds.map((w, i) => {
         const isActive = current?.id === w.id && activeTab === 'map'
@@ -218,7 +236,7 @@ function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: Wor
               aria-label={`Switch to ${w.name}`}
               id={`world-btn-${w.id}`}
             >
-              {w.name}
+              {w.name.substring(0, 2).toUpperCase()}
             </button>
             <div className="world-sidebar__tooltip">
               <strong>{w.name}</strong>
@@ -228,36 +246,18 @@ function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: Wor
         )
       })}
 
-
-      {/* Add world placeholder */}
       <div className="world-sidebar__item">
-        <button className="world-sidebar__icon world-sidebar__add" title="More worlds coming soon" disabled>
+        <button 
+          className="world-sidebar__icon world-sidebar__add" 
+          title="Discover more worlds" 
+          onClick={onOpenBrowser}
+          id="discover-worlds-btn"
+        >
           +
         </button>
       </div>
 
       <div className="world-sidebar__spacer" style={{ flex: 1 }} />
-
-      {/* Stats tab at the bottom */}
-      <div className="world-sidebar__item">
-        <button
-          className={`world-sidebar__icon world-sidebar__stats-btn${activeTab === 'stats' ? ' active' : ''}`}
-          onClick={() => onTabChange('stats')}
-          title="Statistics"
-          aria-label="View statistics"
-          id="sidebar-stats-btn"
-        >
-          <img 
-            src="/stats_icon_fantasy_1777770586704.png" 
-            alt="Statistics" 
-            style={{ width: '28px', height: '28px', objectFit: 'contain', filter: activeTab === 'stats' ? 'none' : 'grayscale(1) brightness(1.5) contrast(1.2)' }}
-          />
-        </button>
-        <div className="world-sidebar__tooltip">
-          <strong>Statistics</strong>
-          <span>Your progress overview</span>
-        </div>
-      </div>
     </aside>
   )
 }
@@ -266,6 +266,7 @@ function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: Wor
 
 export default function App() {
   const [hasToken, setHasToken] = useState(() => !!sessionStorage.getItem('vk_token'))
+  const [username] = useState(() => sessionStorage.getItem('vk_username') || 'Adventurer')
   const [activeTab, setActiveTab] = useState<'map' | 'stats'>('map')
   const [worlds, setWorlds]           = useState<World[]>([])
   const [world, setWorld]             = useState<World | null>(null)
@@ -281,6 +282,32 @@ export default function App() {
   const [theories, setTheories]       = useState<Theory[]>([])
   const [showTheory, setShowTheory]   = useState(false)
   const [theoryLoading, setTheoryLoading] = useState(false)
+  const [showLevelUp, setShowLevelUp] = useState(false)
+  const [avatar, setAvatar] = useState<string>(localStorage.getItem(AVATAR_KEY) || 'Icon1.png')
+  const [showAvatarPicker, setShowAvatarPicker] = useState(false)
+  const [showWorldBrowser, setShowWorldBrowser] = useState(false)
+  const [discoveredWorlds] = useState<World[]>([
+    { id: 'fake-math', name: 'Mathematics', character_xp: 0, user_id: 'sys', description: 'Calculus, Algebra and more', tags: ['science'], created_at: '', updated_at: '' },
+    { id: 'fake-cyber', name: 'Cybersecurity', character_xp: 0, user_id: 'sys', description: 'Hacking and defense', tags: ['tech'], created_at: '', updated_at: '' },
+    { id: 'fake-history', name: 'Ancient History', character_xp: 0, user_id: 'sys', description: 'Greece and Rome', tags: ['humanities'], created_at: '', updated_at: '' },
+    { id: 'fake-ai', name: 'Artificial Intelligence', character_xp: 0, user_id: 'sys', description: 'Neural networks', tags: ['tech'], created_at: '', updated_at: '' },
+  ])
+
+  const prevWorldIdRef = useRef<string | null>(null)
+  const prevLevelRef = useRef<number>(0)
+  const { level, currentLevelXp, nextLevelXp } = world ? calculateLevel(world.character_xp) : { level: 1, currentLevelXp: 0, nextLevelXp: 100 }
+
+  useEffect(() => {
+    if (world) {
+      const isSameWorld = prevWorldIdRef.current === world.id
+      if (isSameWorld && prevLevelRef.current > 0 && level > prevLevelRef.current) {
+        setShowLevelUp(true)
+        setTimeout(() => setShowLevelUp(false), 4000)
+      }
+      prevLevelRef.current = level
+      prevWorldIdRef.current = world.id
+    }
+  }, [level, world])
 
   // ── Stats ─────────────────────────────────────────────────────────────────
   const [stats, setStats] = useState<SessionStats>(loadStats)
@@ -342,6 +369,14 @@ export default function App() {
       saveStats(next)
       return next
     })
+  }
+
+  function joinWorld(w: World) {
+    if (worlds.some(existing => existing.id === w.id)) return
+    setWorlds(prev => [...prev, w])
+    setShowWorldBrowser(false)
+    loadWorld(w)
+    setActiveTab('map')
   }
 
   // ── Load biomes + dungeons for a world ────────────────────────────────────
@@ -421,7 +456,8 @@ export default function App() {
         const ws = await fetchWorlds()
         if (!ws.length) throw new Error('No worlds found — run `make fakedata` first')
         setWorlds(ws)
-        await loadWorld(ws[0])
+        const calculus = ws.find(w => w.name.toLowerCase().includes('calculus')) || ws[0]
+        await loadWorld(calculus)
       } catch (e: unknown) {
         setError(e instanceof Error ? e.message : String(e))
       } finally {
@@ -495,74 +531,101 @@ export default function App() {
   }
 
   return (
-    <div className="shell">
+    <div className="shell" style={{ flexDirection: 'column' }}>
 
-      {/* ── Discord-style world sidebar ──────────────────────────────────── */}
-      <WorldSidebar
-        worlds={worlds}
-        current={world}
-        onSelect={loadWorld}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-      />
 
-      {/* ── Main column ─────────────────────────────────────────────────── */}
-      <div className="main-col">
-
-        {/* Topbar */}
-        <header className="topbar">
-          <div className="topbar__left">
-            <span className="topbar__logo">⚔ MINDFORGE</span>
-            <div className="topbar__sep" />
-            {world && activeTab === 'map' && (
-              <div className="topbar__world-info">
-                <span className="topbar__world-name">{world.name}</span>
-                <div className="topbar__stats">
-                  <span className="topbar__stat topbar__stat--xp">⚔ {world.character_xp} XP</span>
-                </div>
-              </div>
-            )}
-            {activeTab === 'stats' && (
-              <span className="topbar__world-name" style={{ color: 'var(--gold)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <img src="/stats_icon_fantasy_1777770586704.png" alt="" style={{ width: '20px', height: '20px' }} />
-                Statistics
-              </span>
-            )}
-          </div>
-        </header>
-
-        {/* Content */}
-        <main className="content">
-          {activeTab === 'map' ? (
-            <>
-              <MapView
-                dungeons={dungeons}
-                biomes={biomes}
-                gridMap={gridMap}
-                selectedDungeon={selDungeon}
-                onSelectDungeon={(d: DungeonWithContext | null) => setSelDungeon(d)}
-                onOpenTheory={handleOpenTheory}
-              />
-              <QuestPanel
-                dungeon={selDungeon}
-                quests={quests}
-                loading={questsLoading}
-                onQuestClick={loadTask}
-                onFightQuest={setFightQuest}
-              />
-            </>
-          ) : (
-            <StatsPage
-              stats={stats}
-              worlds={worlds}
-              onReset={() => {
-                resetStats()
-                setStats({ totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [], perWorld: {} })
-              }}
-            />
+      {/* Topbar spans full width now */}
+      <header className="topbar">
+        <div className="topbar__left">
+          <span className="topbar__logo">⚔ MINDFORGE</span>
+          <div className="topbar__sep" />
+          {world && activeTab === 'map' && (
+            <div className="topbar__world-info">
+              <span className="topbar__world-name">{world.name}</span>
+            </div>
           )}
-        </main>
+          {activeTab === 'stats' && (
+            <span className="topbar__world-name" style={{ color: 'var(--gold)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <img src="/stats_icon_fantasy_1777770586704.png" alt="" style={{ width: '20px', height: '20px' }} />
+              Statistics
+            </span>
+          )}
+        </div>
 
+        <div className="topbar__right">
+          <button 
+            className={`topbar__stats-btn${activeTab === 'stats' ? ' active' : ''}`}
+            onClick={() => setActiveTab(activeTab === 'stats' ? 'map' : 'stats')}
+            title="Statistics"
+          >
+            <span className="stats-smiley">📈</span>
+          </button>
+          
+          <div className="user-profile">
+            <div className="user-profile__info">
+              <span className="user-profile__name">{username}</span>
+              {world && activeTab === 'map' && (
+                <span className="user-profile__level">LVL {level} <span style={{ opacity: 0.7, fontSize: '10px' }}>({currentLevelXp} / {nextLevelXp} XP)</span></span>
+              )}
+            </div>
+            <div className="user-profile__avatar" onClick={() => setShowAvatarPicker(true)}>
+              <img 
+                src={`/avatars/${avatar}`} 
+                alt="Avatar" 
+                style={{ imageRendering: 'pixelated' }}
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main body contains sidebar and content side-by-side */}
+      <div className="main-body" style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+        
+        {/* ── Discord-style world sidebar ──────────────────────────────────── */}
+        <WorldSidebar
+          worlds={worlds}
+          current={world}
+          onSelect={loadWorld}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          onOpenBrowser={() => setShowWorldBrowser(true)}
+        />
+
+        {/* ── Main column ─────────────────────────────────────────────────── */}
+        <div className="main-col">
+          {/* Content */}
+          <main className="content">
+            {activeTab === 'map' ? (
+              <>
+                <MapView
+                  dungeons={dungeons}
+                  biomes={biomes}
+                  gridMap={gridMap}
+                  selectedDungeon={selDungeon}
+                  onSelectDungeon={(d: DungeonWithContext | null) => setSelDungeon(d)}
+                  onOpenTheory={handleOpenTheory}
+                />
+                <QuestPanel
+                  dungeon={selDungeon}
+                  quests={quests}
+                  loading={questsLoading}
+                  onQuestClick={loadTask}
+                  onFightQuest={setFightQuest}
+                />
+              </>
+            ) : (
+              <StatsPage
+                stats={stats}
+                worlds={worlds}
+                onReset={() => {
+                  resetStats()
+                  setStats({ totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [], perWorld: {} })
+                }}
+              />
+            )}
+          </main>
+        </div>
       </div>
 
       {error && <div className="error-banner">⚠ {error}</div>}
@@ -573,6 +636,7 @@ export default function App() {
           dungeon={selDungeon}
           quest={fightQuest}
           worldId={world.id}
+          avatar={avatar}
           onClose={() => {
             setFightQuest(null)
             // Re-fetch world to get updated stats from server
@@ -627,6 +691,90 @@ export default function App() {
             </div>
 
             <div className="scroll-roller scroll-roller--bottom" />
+          </div>
+        </div>
+      )}
+
+      {/* ── Level Up Overlay ──────────────────────────────────────────────── */}
+      {showLevelUp && (
+        <div className="level-up-overlay">
+          <div className="level-up-banner">
+            <h2 className="level-up-title">LEVEL UP!</h2>
+            <p className="level-up-desc">You have reached Level {level}</p>
+          </div>
+        </div>
+      )}
+      {/* ── Avatar Picker ─────────────────────────────────────────────────── */}
+      {showAvatarPicker && (
+        <div className="theory-overlay" style={{ zIndex: 35000 }} onClick={() => setShowAvatarPicker(false)}>
+          <div className="theory-scroll" style={{ maxWidth: '500px', height: '60vh' }} onClick={e => e.stopPropagation()}>
+            <div className="scroll-roller scroll-roller--top" />
+            <div className="scroll-paper">
+              <button className="scroll-close" onClick={() => setShowAvatarPicker(false)}>✕</button>
+              <header className="scroll-header">
+                <h2 className="scroll-title">Select Avatar</h2>
+                <div className="scroll-divider" />
+              </header>
+              <div className="avatar-grid">
+                {Array.from({ length: 48 }, (_, i) => `Icon${i + 1}.png`).map(a => (
+                  <div 
+                    key={a}
+                    className={`avatar-item${avatar === a ? ' active' : ''}`}
+                    onClick={() => {
+                      setAvatar(a)
+                      localStorage.setItem(AVATAR_KEY, a)
+                      setShowAvatarPicker(false)
+                    }}
+                  >
+                    <img src={`/avatars/${a}`} alt={a} />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="scroll-roller scroll-roller--bottom" />
+          </div>
+        </div>
+      )}
+      {/* ── World Browser Overlay ────────────────────────────────────────── */}
+      {showWorldBrowser && (
+        <div className="fight-accessory-modal-overlay" style={{ zIndex: 2000 }}>
+          <div className="fight-accessory-modal" style={{ width: '800px', maxHeight: '80vh', overflowY: 'auto' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+              <h2 className="fight-accessory-modal__title" style={{ margin: 0 }}>Discover Worlds</h2>
+              <button className="fight-btn fight-btn--ember" onClick={() => setShowWorldBrowser(false)}>Close</button>
+            </div>
+            
+            <div className="discover-list">
+              {discoveredWorlds.filter(dw => !worlds.some(w => w.id === dw.id)).map((dw, i) => (
+                <div key={dw.id} className="discover-row">
+                  <div className="discover-row__left">
+                    <div 
+                      className="discover-row__icon" 
+                      style={{ background: WORLD_COLORS[i % WORLD_COLORS.length] }}
+                    >
+                      {dw.name[0]}
+                    </div>
+                    <div className="discover-row__info">
+                      <div className="discover-row__name">{dw.name}</div>
+                      <div className="discover-row__desc">{dw.description}</div>
+                    </div>
+                  </div>
+                  <button 
+                    className="fight-btn fight-btn--gold" 
+                    style={{ padding: '8px 24px' }}
+                    onClick={() => joinWorld(dw)}
+                  >
+                    Join
+                  </button>
+                </div>
+              ))}
+              
+              {discoveredWorlds.every(dw => worlds.some(w => w.id === dw.id)) && (
+                <div style={{ textAlign: 'center', padding: '40px' }}>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '18px' }}>You have joined all available worlds!</p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

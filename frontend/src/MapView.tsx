@@ -62,13 +62,12 @@ export default function MapView({ dungeons, gridMap, selectedDungeon, onSelectDu
 
           {/* Theory Citadel */}
           <div 
-            className="theory-citadel"
+            className="dungeon-pin theory-citadel-pin"
             style={{
               position: 'absolute',
               left: '12%',
-              top: '88%',
+              top: '80%',
               width: '100px',
-              height: '100px',
               transform: 'translate(-50%, -50%)',
               display: 'flex',
               flexDirection: 'column',
@@ -82,11 +81,29 @@ export default function MapView({ dungeons, gridMap, selectedDungeon, onSelectDu
               onOpenTheory()
             }}
           >
-            <div className="citadel-glow" />
-            <div className="citadel-icon">🏛️</div>
-            <div className="citadel-label">
-              <span className="citadel-label__main">CITADEL</span>
-              <span className="citadel-label__sub">OF KNOWLEDGE</span>
+            <div
+              className="dungeon-pin__icon"
+              style={{
+                width: '80px',
+                height: '80px',
+                backgroundImage: `url(/dungeons/White_ruins5.png)`,
+                backgroundSize: 'contain',
+                backgroundRepeat: 'no-repeat',
+                backgroundPosition: 'center',
+                filter: `drop-shadow(0 0 10px #fff) drop-shadow(0 0 25px rgba(255,255,255,0.8))`,
+                transition: 'transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+              }}
+            />
+            <div 
+              className="dungeon-pin__label"
+              style={{ 
+                color: '#fff',
+                borderColor: 'rgba(255,255,255,0.5)',
+                whiteSpace: 'nowrap',
+                marginTop: '4px'
+              }}
+            >
+              CITADEL OF KNOWLEDGE
             </div>
           </div>
 

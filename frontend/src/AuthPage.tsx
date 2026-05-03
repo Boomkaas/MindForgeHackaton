@@ -48,12 +48,14 @@ export default function AuthPage({ onAuthSuccess }: AuthPageProps) {
       if (mode === 'login') {
         const token = await loginUser(username, password)
         sessionStorage.setItem('vk_token', token)
+        sessionStorage.setItem('vk_username', username)
         onAuthSuccess(token)
       } else {
         await registerUser(username, email, password)
         // Auto-login after registration
         const token = await loginUser(username, password)
         sessionStorage.setItem('vk_token', token)
+        sessionStorage.setItem('vk_username', username)
         onAuthSuccess(token)
       }
     } catch (err: unknown) {
