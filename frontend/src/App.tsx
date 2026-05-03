@@ -262,25 +262,32 @@ export default function App() {
   useEffect(() => {
     const audio = new Audio('/bg_music.mp3')
     audio.loop = true
-    audio.volume = 0.03 // Subtle background atmosphere, but audible
+    audio.volume = 0.25 // Clear background atmosphere, but not as loud as combat
     bgMusicRef.current = audio
 
     const startMusic = () => {
-      audio.play().catch(() => {})
-      window.removeEventListener('click', startMusic)
-      window.removeEventListener('keydown', startMusic)
-      window.removeEventListener('touchstart', startMusic)
+      audio.play()
+        .then(() => {
+          // Only remove listeners if playback actually started
+          window.removeEventListener('click', startMusic, { capture: true })
+          window.removeEventListener('keydown', startMusic, { capture: true })
+          window.removeEventListener('touchstart', startMusic, { capture: true })
+        })
+        .catch(() => {
+          // If failed (likely blocked), keep listeners for next interaction
+        })
     }
 
-    window.addEventListener('click', startMusic)
-    window.addEventListener('keydown', startMusic)
-    window.addEventListener('touchstart', startMusic)
+    // Use capture: true to ensure we catch the interaction even if stopPropagation is called
+    window.addEventListener('click', startMusic, { capture: true })
+    window.addEventListener('keydown', startMusic, { capture: true })
+    window.addEventListener('touchstart', startMusic, { capture: true })
 
     return () => {
       audio.pause()
-      window.removeEventListener('click', startMusic)
-      window.removeEventListener('keydown', startMusic)
-      window.removeEventListener('touchstart', startMusic)
+      window.removeEventListener('click', startMusic, { capture: true })
+      window.removeEventListener('keydown', startMusic, { capture: true })
+      window.removeEventListener('touchstart', startMusic, { capture: true })
     }
   }, [])
 
