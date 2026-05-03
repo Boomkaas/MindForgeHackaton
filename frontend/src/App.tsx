@@ -291,6 +291,12 @@ export default function App() {
     { id: 'fake-cyber', name: 'Cybersecurity', character_xp: 0, user_id: 'sys', description: 'Hacking and defense', tags: ['tech'], created_at: '', updated_at: '' },
     { id: 'fake-history', name: 'Ancient History', character_xp: 0, user_id: 'sys', description: 'Greece and Rome', tags: ['humanities'], created_at: '', updated_at: '' },
     { id: 'fake-ai', name: 'Artificial Intelligence', character_xp: 0, user_id: 'sys', description: 'Neural networks', tags: ['tech'], created_at: '', updated_at: '' },
+    { id: 'fake-literature', name: 'Literature', character_xp: 0, user_id: 'sys', description: 'Classic novels and poetry', tags: ['humanities'], created_at: '', updated_at: '' },
+    { id: 'fake-biology', name: 'Biology', character_xp: 0, user_id: 'sys', description: 'Cellular life and ecosystems', tags: ['science'], created_at: '', updated_at: '' },
+    { id: 'fake-physics', name: 'Physics', character_xp: 0, user_id: 'sys', description: 'Mechanics and quantum theory', tags: ['science'], created_at: '', updated_at: '' },
+    { id: 'fake-geography', name: 'Geography', character_xp: 0, user_id: 'sys', description: 'Continents, oceans, and capitals', tags: ['humanities'], created_at: '', updated_at: '' },
+    { id: 'fake-astronomy', name: 'Astronomy', character_xp: 0, user_id: 'sys', description: 'Stars, planets, and galaxies', tags: ['science'], created_at: '', updated_at: '' },
+    { id: 'fake-music', name: 'Music Theory', character_xp: 0, user_id: 'sys', description: 'Chords, scales, and rhythm', tags: ['arts'], created_at: '', updated_at: '' },
   ])
 
   const prevWorldIdRef = useRef<string | null>(null)
@@ -388,15 +394,25 @@ export default function App() {
     setDungeons([])
     setGridMap(null)
 
-    const bs = await fetchBiomes(w.id)
+    let bs: Biome[] = []
+    try {
+      bs = await fetchBiomes(w.id)
+    } catch (e) {
+      console.warn("World has no biomes or fetch failed:", e)
+    }
     setBiomes(bs)
     
     const grid = await scanMapImage()
     setGridMap(grid)
 
-    const groups = await Promise.all(
-      bs.map(b => fetchDungeons(w.id, b.id))
-    )
+    let groups: Dungeon[][] = []
+    try {
+      groups = await Promise.all(
+        bs.map(b => fetchDungeons(w.id, b.id))
+      )
+    } catch (e) {
+      console.warn("Failed to fetch dungeons:", e)
+    }
 
     const placed: DungeonWithContext[] = []
     const availTiles = new Map<number, Tile[]>()
