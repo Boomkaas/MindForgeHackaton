@@ -57,6 +57,7 @@ export interface Task {
   quest_id: string
   question: string
   options: string[]
+  correct_answer?: string
   created_at: string
   updated_at: string
 }

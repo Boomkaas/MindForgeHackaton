@@ -7,6 +7,99 @@ import ReactMarkdown from 'react-markdown'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
 
+// ─── Inventory system ────────────────────────────────────────────────────────
+type PotionType = 'speed' | 'regen' | 'clarity'
+
+interface InventoryState {
+  speed: number
+  regen: number
+  clarity: number
+}
+
+const INVENTORY_KEY = 'vk_inventory'
+
+const POTION_INFO: Record<PotionType, { name: string; img: string; desc: string; color: string }> = {
+  speed:   { name: 'Speed Potion',     img: '/potions/speed.png',   desc: 'Slows time by 0.5x for 15s', color: '#4fc3f7' },
+  regen:   { name: 'Regeneration Potion', img: '/potions/regen.png',   desc: 'Restores +30 HP', color: '#66bb6a' },
+  clarity: { name: 'Clarity Potion',   img: '/potions/clarity.png', desc: 'Reveals one wrong answer', color: '#ce93d8' },
+}
+
+function loadInventory(): InventoryState {
+  try {
+    const raw = localStorage.getItem(INVENTORY_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw) as InventoryState
+      return {
+        speed: parsed.speed ?? 0,
+        regen: parsed.regen ?? 0,
+        clarity: parsed.clarity ?? 0,
+      }
+    }
+  } catch { /* ignore */ }
+  return { speed: 0, regen: 0, clarity: 0 }
+}
+
+function saveInventory(inv: InventoryState) {
+  try { localStorage.setItem(INVENTORY_KEY, JSON.stringify(inv)) } catch { /* ignore */ }
+}
+
+// ─── Accessory system ────────────────────────────────────────────────────────
+type AccessoryEffectType = 'maxHp' | 'regen' | 'scavenger' | 'resistance';
+
+interface Accessory {
+  id: string;
+  name: string;
+  img: string;
+  effectType: AccessoryEffectType;
+  effectValue: number;
+}
+
+const ACCESSORY_KEY = 'vk_accessory'
+
+function loadAccessory(): Accessory | null {
+  try {
+    const raw = localStorage.getItem(ACCESSORY_KEY)
+    if (raw) return JSON.parse(raw) as Accessory
+  } catch { /* ignore */ }
+  return null
+}
+
+function saveAccessory(acc: Accessory | null) {
+  try {
+    if (acc) localStorage.setItem(ACCESSORY_KEY, JSON.stringify(acc))
+    else localStorage.removeItem(ACCESSORY_KEY)
+  } catch { /* ignore */ }
+}
+
+const ACCESSORY_NAMES = {
+  maxHp: ['Amulet of Vitality', 'Heart of the Mountain', 'Titan Shield'],
+  regen: ['Aegis of Rebirth', 'Tear of the Goddess', 'Mending Charm'],
+  scavenger: ['Bandit Mask', 'Coin of Fortune', 'Scavenger Shield'],
+  resistance: ['Void Aegis', 'Shield of the Ages', 'Ironhide Amulet']
+}
+
+function generateRandomAccessory(): Accessory {
+  const iconIdx = Math.floor(Math.random() * 48) + 1;
+  const effects: AccessoryEffectType[] = ['maxHp', 'regen', 'scavenger', 'resistance'];
+  const effectType = effects[Math.floor(Math.random() * effects.length)];
+  const nameOpts = ACCESSORY_NAMES[effectType];
+  const name = nameOpts[Math.floor(Math.random() * nameOpts.length)];
+  
+  let effectValue = 0;
+  if (effectType === 'maxHp') effectValue = 20;
+  if (effectType === 'regen') effectValue = 2;
+  if (effectType === 'scavenger') effectValue = 10;
+  if (effectType === 'resistance') effectValue = 15;
+
+  return {
+    id: `acc_${Date.now()}`,
+    name,
+    img: `/accessories/Icon${iconIdx}.png`,
+    effectType,
+    effectValue
+  }
+}
+
 // ─── Enemy sprites by name keyword ───────────────────────────────────────────
 function getMonsterUrl(idx: number): string {
   return `/monsters/Icon${idx}.png`
@@ -73,7 +166,6 @@ export default function FightPage({
   const [hpLost, setHpLost]         = useState(0)
   const [enemiesLeft, setEnemiesLeft] = useState(totalEnemies)
   const [playerHp, setPlayerHp]     = useState(100)
-  const [playerMaxHp]               = useState(100)
   const [playerXp, setPlayerXp]     = useState(0) // Internal XP tracking for the session
   const [playerShake, setPlayerShake] = useState(false)
   const [enemyShake, setEnemyShake] = useState(false)
@@ -92,6 +184,45 @@ export default function FightPage({
   const [maxTime, setMaxTime] = useState(0)
   const [isDecaying, setIsDecaying] = useState(false)
 
+  // ── Inventory state ────────────────────────────────────────────────────────
+  const [inventory, setInventory] = useState<InventoryState>(loadInventory)
+  const [speedPotionActive, setSpeedPotionActive] = useState(false)
+  const [speedPotionTimer, setSpeedPotionTimer] = useState(0)
+  const [lootDrop, setLootDrop] = useState<{ type: PotionType; visible: boolean } | null>(null)
+  const [regenFlash, setRegenFlash] = useState(false)
+  const [revealedWrongOptions, setRevealedWrongOptions] = useState<string[]>([])
+
+  // ── Accessory state ────────────────────────────────────────────────────────
+  const [equippedAccessory, setEquippedAccessory] = useState<Accessory | null>(loadAccessory)
+  const [pendingAccessory, setPendingAccessory] = useState<Accessory | null>(null)
+
+  const playerMaxHp = 100 + (equippedAccessory?.effectType === 'maxHp' ? equippedAccessory.effectValue : 0);
+
+  // Clamp HP when max HP changes
+  useEffect(() => {
+    if (playerHp > playerMaxHp) {
+      setPlayerHp(playerMaxHp);
+    }
+  }, [playerMaxHp, playerHp])
+
+  // Persist accessory
+  useEffect(() => {
+    saveAccessory(equippedAccessory)
+  }, [equippedAccessory])
+
+  // Accessory: Passive Regen
+  useEffect(() => {
+    if (phase !== 'question' || timeLeft <= 0 || pendingAccessory) return;
+    if (equippedAccessory?.effectType === 'regen') {
+      const regenTimer = setInterval(() => {
+        setPlayerHp(prev => Math.min(playerMaxHp, prev + equippedAccessory.effectValue));
+        setRegenFlash(true);
+        setTimeout(() => setRegenFlash(false), 500);
+      }, 5000);
+      return () => clearInterval(regenTimer);
+    }
+  }, [phase, timeLeft, pendingAccessory, equippedAccessory, playerMaxHp]);
+
   // Timer generation helper
   const getRandomTime = useCallback((difficulty: number) => {
     const ranges = [
@@ -106,90 +237,100 @@ export default function FightPage({
     return Math.round(raw / 5) * 5
   }, [])
 
-  // SFX helper (Procedural synthesis for better reliability and retro feel)
-  const playSfx = useCallback((type: 'hit' | 'success' | 'failure' | 'victory' | 'defeat') => {
-    try {
-      const AudioContextClass = (window.AudioContext || (window as any).webkitAudioContext);
-      if (!AudioContextClass) return;
-      
-      const ctx = new AudioContextClass();
-      const now = ctx.currentTime;
-      
-      if (type === 'hit') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(150, now);
-        osc.frequency.exponentialRampToValueAtTime(40, now + 0.1);
-        gain.gain.setValueAtTime(0.5, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-        osc.start(now);
-        osc.stop(now + 0.1);
-      } else if (type === 'success') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(400, now);
-        osc.frequency.exponentialRampToValueAtTime(800, now + 0.2);
-        gain.gain.setValueAtTime(0.3, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
-        osc.start(now);
-        osc.stop(now + 0.2);
-      } else if (type === 'failure') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(200, now);
-        osc.frequency.exponentialRampToValueAtTime(100, now + 0.3);
-        gain.gain.setValueAtTime(0.3, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-        osc.start(now);
-        osc.stop(now + 0.3);
-      } else if (type === 'victory') {
-        [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
-          o.connect(g);
-          g.connect(ctx.destination);
-          o.type = 'sine';
-          o.frequency.setValueAtTime(freq, now + i * 0.1);
-          g.gain.setValueAtTime(0.15, now + i * 0.1);
-          g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.3);
-          o.start(now + i * 0.1);
-          o.stop(now + i * 0.1 + 0.3);
-        });
-      } else if (type === 'defeat') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(100, now);
-        osc.frequency.exponentialRampToValueAtTime(40, now + 0.8);
-        gain.gain.setValueAtTime(0.5, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.8);
-        osc.start(now);
-        osc.stop(now + 0.8);
-      }
-    } catch (e) {
-      console.warn("Audio Context failed:", e);
-    }
-  }, [])
-
   const mountedRef = useRef(true)
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const audioCtxRef = useRef<AudioContext | null>(null)
+  const musicGainRef = useRef<GainNode | null>(null)
+
+  // Get or create AudioContext
+  const getAudioCtx = useCallback(() => {
+    if (!audioCtxRef.current) {
+      const AudioContextClass = (window.AudioContext || (window as any).webkitAudioContext);
+      if (AudioContextClass) {
+        audioCtxRef.current = new AudioContextClass();
+      }
+    }
+    return audioCtxRef.current;
+  }, []);
+
+  // SFX helper (Procedural synthesis)
+  const playSfx = useCallback((type: 'hit' | 'success' | 'failure' | 'victory' | 'defeat') => {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    
+    // Ensure context is running (it might be suspended by the browser)
+    if (ctx.state === 'suspended') ctx.resume();
+    
+    const now = ctx.currentTime;
+    
+    if (type === 'hit') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(150, now);
+      osc.frequency.exponentialRampToValueAtTime(40, now + 0.1);
+      gain.gain.setValueAtTime(0.5, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    } else if (type === 'success') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(400, now);
+      osc.frequency.exponentialRampToValueAtTime(800, now + 0.2);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    } else if (type === 'failure') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(200, now);
+      osc.frequency.exponentialRampToValueAtTime(100, now + 0.3);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } else if (type === 'defeat') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(100, now);
+      osc.frequency.exponentialRampToValueAtTime(40, now + 0.8);
+      gain.gain.setValueAtTime(0.5, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.8);
+      osc.start(now);
+      osc.stop(now + 0.8);
+    }
+  }, [getAudioCtx]);
 
   useEffect(() => {
     const audio = new Audio('/fight-music.mp3')
     audio.loop = true
-    audio.volume = 0.2
+    audio.crossOrigin = "anonymous";
     audioRef.current = audio
+    
+    const ctx = getAudioCtx();
+    if (ctx) {
+      const source = ctx.createMediaElementSource(audio);
+      const gainNode = ctx.createGain();
+      gainNode.gain.value = 0.2; // Music volume
+      musicGainRef.current = gainNode;
+      source.connect(gainNode);
+      gainNode.connect(ctx.destination);
+    } else {
+      audio.volume = 0.2;
+    }
     
     const playAudio = () => {
       audio.play().catch(err => {
@@ -203,12 +344,17 @@ export default function FightPage({
       audio.pause()
       audioRef.current = null
       mountedRef.current = false
+      if (audioCtxRef.current) {
+        // We don't close the context here as it might be used by other pages
+        // but we can suspend it
+        audioCtxRef.current.suspend();
+      }
     }
-  }, [])
+  }, [getAudioCtx])
 
   // Initial monster
   useEffect(() => {
-    setMonsterIdx(Math.floor(Math.random() * 50) + 1)
+    setMonsterIdx(Math.floor(Math.random() * 100) + 1)
   }, [])
 
   // ── load a task ────────────────────────────────────────────────────────────
@@ -223,6 +369,7 @@ export default function FightPage({
       const t = await fetchRandomTask(worldId, dungeon.biome.id, dungeon.id, quest.id)
       if (!mountedRef.current) return
       setTask(t)
+      if (t.correct_answer) setCorrectAnswer(t.correct_answer)
       setPhase('question')
 
       // Reset timer
@@ -238,14 +385,35 @@ export default function FightPage({
 
   useEffect(() => { loadTask() }, [loadTask])
 
-  // ── Countdown effect ────────────────────────────────────────────────────────
+  // ── Persist inventory ──────────────────────────────────────────────────────
   useEffect(() => {
-    if (phase !== 'question' || timeLeft <= 0) return
+    saveInventory(inventory)
+  }, [inventory])
+
+  // ── Speed potion countdown ─────────────────────────────────────────────────
+  useEffect(() => {
+    if (!speedPotionActive || speedPotionTimer <= 0) return
     const timer = setInterval(() => {
-      setTimeLeft(prev => Math.max(0, prev - 1))
+      setSpeedPotionTimer(prev => {
+        if (prev <= 1) {
+          setSpeedPotionActive(false)
+          return 0
+        }
+        return prev - 1
+      })
     }, 1000)
     return () => clearInterval(timer)
-  }, [phase, timeLeft])
+  }, [speedPotionActive, speedPotionTimer])
+
+  // ── Countdown effect (modified for speed potion) ───────────────────────────
+  useEffect(() => {
+    if (phase !== 'question' || timeLeft <= 0) return
+    const interval = speedPotionActive ? 2000 : 1000
+    const timer = setInterval(() => {
+      setTimeLeft(prev => Math.max(0, prev - 1))
+    }, interval)
+    return () => clearInterval(timer)
+  }, [phase, timeLeft, speedPotionActive])
 
   // ── Health Decay effect ─────────────────────────────────────────────────────
   useEffect(() => {
@@ -314,23 +482,44 @@ export default function FightPage({
           }
         }, 600)
 
+        // ── Potion drop chance ──────────────────────────────────────
+        const potionChance = equippedAccessory?.effectType === 'scavenger' ? 0.2 : 0.1;
+        if (Math.random() < potionChance) {
+          const types: PotionType[] = ['speed', 'regen', 'clarity']
+          const type = types[Math.floor(Math.random() * types.length)]
+          const next = { ...inventory, [type]: inventory[type] + 1 }
+          setInventory(next)
+          setLootDrop({ type, visible: true })
+          setTimeout(() => {
+            if (mountedRef.current) setLootDrop(null)
+          }, 2500)
+        }
+
         const newEnemies = enemiesLeft - 1
         setEnemiesLeft(newEnemies)
         setPhase('correct')
 
-        if (!isInfinite && newEnemies <= 0) {
-          onVictory?.()
-          setTimeout(() => { if (mountedRef.current) setPhase('victory') }, 1400)
+        // ── Accessory drop chance (15%) ────────────────────────────────────
+        if (Math.random() < 0.15) {
+          setPendingAccessory(generateRandomAccessory())
         } else {
-          // Pick next monster for the next enemy
-          setMonsterIdx(Math.floor(Math.random() * 50) + 1)
-          setTimeout(() => { if (mountedRef.current) loadTask() }, 1600)
+          if (!isInfinite && newEnemies <= 0) {
+            onVictory?.()
+            setTimeout(() => { if (mountedRef.current) setPhase('victory') }, 1400)
+          } else {
+            // Pick next monster for the next enemy
+            setMonsterIdx(Math.floor(Math.random() * 100) + 1)
+            setTimeout(() => { if (mountedRef.current) loadTask() }, 1600)
+          }
         }
       } else {
         playSfx('failure')
         playSfx('hit') // Player hit
         setXpGained(0)
-        const damage = Math.floor(Math.random() * (35 - 25 + 1)) + 25
+        let damage = Math.floor(Math.random() * (35 - 25 + 1)) + 25
+        if (equippedAccessory?.effectType === 'resistance') {
+          damage = Math.floor(damage * 0.85) // 15% damage reduction
+        }
         const newHp = Math.max(0, playerHp - damage)
         setPlayerHp(newHp)
         setHpLost(damage)
@@ -377,6 +566,59 @@ export default function FightPage({
     if (e.key === 'Enter' && numericInput.trim() && !selected) {
       handleAnswer(numericInput.trim())
     }
+  }
+
+  function handleAccessoryChoice(equip: boolean) {
+    if (equip && pendingAccessory) {
+      setEquippedAccessory(pendingAccessory)
+    }
+    setPendingAccessory(null)
+    
+    // Resume combat progression
+    if (!isInfinite && enemiesLeft <= 0) {
+      onVictory?.()
+      setTimeout(() => { if (mountedRef.current) setPhase('victory') }, 1400)
+    } else {
+      setMonsterIdx(Math.floor(Math.random() * 100) + 1)
+      setTimeout(() => { if (mountedRef.current) loadTask() }, 1600)
+    }
+  }
+
+  // ── Potion usage handlers ──────────────────────────────────────────────────
+  function useSpeedPotion() {
+    if (inventory.speed <= 0 || speedPotionActive || phase !== 'question') return
+    const next = { ...inventory, speed: inventory.speed - 1 }
+    setInventory(next)
+    setSpeedPotionActive(true)
+    setSpeedPotionTimer(15)
+    playSfx('success')
+  }
+
+  function useRegenPotion() {
+    if (inventory.regen <= 0 || playerHp >= playerMaxHp || phase !== 'question') return
+    const next = { ...inventory, regen: inventory.regen - 1 }
+    setInventory(next)
+    setPlayerHp(prev => Math.min(playerMaxHp, prev + 30))
+    setRegenFlash(true)
+    playSfx('success')
+    setTimeout(() => {
+      if (mountedRef.current) setRegenFlash(false)
+    }, 800)
+  }
+
+  function useClarityPotion() {
+    if (inventory.clarity <= 0 || phase !== 'question' || !task || !task.options || task.options.length < 2) return
+    if (!correctAnswer) return
+
+    const incorrectOptions = task.options.filter(opt => opt !== correctAnswer && !revealedWrongOptions.includes(opt))
+    if (incorrectOptions.length === 0) return
+
+    const next = { ...inventory, clarity: inventory.clarity - 1 }
+    setInventory(next)
+
+    const randomWrong = incorrectOptions[Math.floor(Math.random() * incorrectOptions.length)]
+    setRevealedWrongOptions(prev => [...prev, randomWrong])
+    playSfx('success')
   }
 
   // ── derived ────────────────────────────────────────────────────────────────
@@ -440,213 +682,406 @@ export default function FightPage({
 
   // ── main fight UI ──────────────────────────────────────────────────────────
   return (
-    <div className="fight-page">
-
-      {/* ── Header ── */}
-      <div className="fight-header">
-        <button className="fight-back" onClick={onClose} id="fight-back-btn" title="Flee combat">
-          ← Flee
-        </button>
-        <div className="fight-header__center">
-          <span className="fight-header__dungeon">{dungeon.name}</span>
-          <span className="fight-header__quest">⚔ {quest.name}</span>
-        </div>
-        <div className="fight-header__difficulty">
-          <Stars n={quest.difficulty} />
-        </div>
-      </div>
-
-      {/* ── Arena ── */}
-      <div className={`fight-arena${arenaShake ? ' fight-arena--shake' : ''}`}>
-
-        {/* Enemy side */}
-        <div className={`fight-combatant fight-combatant--enemy${monsterAttacking ? ' fight-sprite--monster-attack' : ''}`}>
-          <div className={`fight-sprite fight-sprite--enemy${enemyShake ? ' shake' : ''}${enemyExplosion ? ' fight-sprite--flash' : ''}`}>
-            <div className="fight-sprite__bg" />
-            <div className="fight-sprite__image-wrap">
-              <img src={spriteUrl} alt="Monster" className="fight-monster-img" />
-            </div>
-            {enemyExplosion && <div className="fight-explosion" />}
-            {phase === 'correct' && (
-              <div className="fight-hit-fx fight-hit-fx--enemy">⚡</div>
-            )}
+    <div className="fight-page fight-page--with-inventory">
+      <div className="fight-main-column">
+        {/* ── Header ── */}
+        <div className="fight-header">
+          <button className="fight-back" onClick={onClose} id="fight-back-btn" title="Flee combat">
+            ← Flee
+          </button>
+          <div className="fight-header__center">
+            <span className="fight-header__dungeon">{dungeon.name}</span>
+            <span className="fight-header__quest">⚔ {quest.name}</span>
           </div>
-          <div className="fight-enemy-count-label">
-            {isInfinite ? (
-              <>Enemies Slain: <span className="gold-text">{totalRounds - (phase === 'wrong' ? 1 : 0)}</span></>
+          <div className="fight-header__difficulty">
+            <Stars n={quest.difficulty} />
+          </div>
+        </div>
+
+        {/* ── Arena ── */}
+        <div className={`fight-arena${arenaShake ? ' fight-arena--shake' : ''}`}>
+          {/* Player side */}
+          <div className={`fight-combatant fight-combatant--player${playerAttacking ? ' fight-sprite--player-attack' : ''}`}>
+            <div className={`fight-sprite fight-sprite--player${playerShake || isDecaying ? ' shake' : ''}${playerExplosion ? ' fight-sprite--flash' : ''}${isDecaying ? ' fight-sprite--decay' : ''}${speedPotionActive ? ' fight-sprite--speed-aura' : ''}${regenFlash ? ' fight-sprite--regen-flash' : ''}`}>
+              <div className="fight-sprite__bg fight-sprite__bg--player" />
+              <div className="fight-sprite__emoji">🧙‍♂️</div>
+              {playerExplosion && <div className="fight-explosion" />}
+              {phase === 'wrong' && (
+                <div className="fight-hit-fx fight-hit-fx--player">💢</div>
+              )}
+              {speedPotionActive && <div className="fight-speed-aura-fx" />}
+            </div>
+            <div className="fight-combatant__name">Hero</div>
+            <HealthBar
+              current={playerHp}
+              max={playerMaxHp}
+              label="Your HP"
+              colorVar="--gold"
+            />
+
+            <div className="fight-xp-badge">
+              ⚔ {playerXp} XP
+            </div>
+          </div>
+
+          {/* VS divider */}
+          <div className="fight-vs">
+            {timeLeft > 0 ? (
+              <div className={`fight-timer ${timeLeft <= 5 ? 'fight-timer--critical' : timeLeft <= 15 ? 'fight-timer--warning' : ''}`}>
+                <div className="fight-timer__label">TIME</div>
+                <div className="fight-timer__val">{timeLeft}s</div>
+                <div className="fight-timer__ring">
+                  <svg viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="18" className="fight-timer__ring-bg" />
+                    <circle
+                      cx="20" cy="20" r="18"
+                      className="fight-timer__ring-fill"
+                      style={{ strokeDashoffset: 113 - (113 * timeLeft / maxTime) }}
+                    />
+                  </svg>
+                </div>
+              </div>
             ) : (
-              <>Enemies: <span className="gold-text">{enemiesLeft} / {totalEnemies}</span></>
+              <div className="fight-decay-warning">
+                <div className="fight-decay-warning__icon">⚠️</div>
+                <div className="fight-decay-warning__text">OVERTIME!</div>
+              </div>
+            )}
+            <div className="fight-vs__circle">VS</div>
+            <div className="fight-progress-bar">
+              <div className="fight-progress-bar__fill" style={{ height: `${progressPct}%` }} />
+            </div>
+          </div>
+
+          {/* Enemy side */}
+          <div className={`fight-combatant fight-combatant--enemy${monsterAttacking ? ' fight-sprite--monster-attack' : ''}`}>
+            <div className={`fight-sprite fight-sprite--enemy${enemyShake ? ' shake' : ''}${enemyExplosion ? ' fight-sprite--flash' : ''}`}>
+              <div className="fight-sprite__bg" />
+              <div className="fight-sprite__image-wrap">
+                <img src={spriteUrl} alt="Monster" className="fight-monster-img" />
+              </div>
+              {enemyExplosion && <div className="fight-explosion" />}
+              {phase === 'correct' && (
+                <div className="fight-hit-fx fight-hit-fx--enemy">⚡</div>
+              )}
+            </div>
+            <div className="fight-enemy-count-label">
+              {isInfinite ? (
+                <>Enemies Slain: <span className="gold-text">{totalRounds - (phase === 'wrong' ? 1 : 0)}</span></>
+              ) : (
+                <>Enemies: <span className="gold-text">{enemiesLeft} / {totalEnemies}</span></>
+              )}
+            </div>
+            {!isInfinite && (
+              <div className="fight-enemy-count">
+                {Array.from({ length: totalEnemies }, (_, i) => (
+                  <span key={i} className={`fight-skull${i < (totalEnemies - enemiesLeft) ? ' dead' : ''}`}>
+                    {i < (totalEnemies - enemiesLeft) ? '💀' : '👾'}
+                  </span>
+                ))}
+              </div>
             )}
           </div>
-          {!isInfinite && (
-            <div className="fight-enemy-count">
-              {Array.from({ length: totalEnemies }, (_, i) => (
-                <span key={i} className={`fight-skull${i < (totalEnemies - enemiesLeft) ? ' dead' : ''}`}>
-                  {i < (totalEnemies - enemiesLeft) ? '💀' : '👾'}
-                </span>
-              ))}
-            </div>
-          )}
         </div>
 
-        {/* VS divider */}
-        <div className="fight-vs">
-          {timeLeft > 0 ? (
-            <div className={`fight-timer ${timeLeft <= 5 ? 'fight-timer--critical' : timeLeft <= 15 ? 'fight-timer--warning' : ''}`}>
-              <div className="fight-timer__label">TIME</div>
-              <div className="fight-timer__val">{timeLeft}s</div>
-              <div className="fight-timer__ring">
-                <svg viewBox="0 0 40 40">
-                  <circle cx="20" cy="20" r="18" className="fight-timer__ring-bg" />
-                  <circle
-                    cx="20" cy="20" r="18"
-                    className="fight-timer__ring-fill"
-                    style={{ strokeDashoffset: 113 - (113 * timeLeft / maxTime) }}
-                  />
-                </svg>
+        {/* ── Loot drop popup ── */}
+        {lootDrop && lootDrop.visible && (
+          <div className="fight-loot-popup" id="loot-popup">
+            <div className="fight-loot-popup__glow" />
+            <div className="fight-loot-popup__content">
+              <span className="fight-loot-popup__icon">
+              <img src={POTION_INFO[lootDrop.type].img} alt="" />
+            </span>
+              <div className="fight-loot-popup__info">
+                <span className="fight-loot-popup__title">Loot!</span>
+                <span className="fight-loot-popup__name" style={{ color: POTION_INFO[lootDrop.type].color }}>
+                  {POTION_INFO[lootDrop.type].name}
+                </span>
               </div>
             </div>
-          ) : (
-            <div className="fight-decay-warning">
-              <div className="fight-decay-warning__icon">⚠️</div>
-              <div className="fight-decay-warning__text">OVERTIME!</div>
-            </div>
-          )}
-          <div className="fight-vs__circle">VS</div>
-          <div className="fight-progress-bar">
-            <div className="fight-progress-bar__fill" style={{ height: `${progressPct}%` }} />
           </div>
-        </div>
+        )}
 
-        {/* Player side */}
-        <div className={`fight-combatant fight-combatant--player${playerAttacking ? ' fight-sprite--player-attack' : ''}`}>
-          <div className={`fight-sprite fight-sprite--player${playerShake || isDecaying ? ' shake' : ''}${playerExplosion ? ' fight-sprite--flash' : ''}${isDecaying ? ' fight-sprite--decay' : ''}`}>
-            <div className="fight-sprite__bg fight-sprite__bg--player" />
-            <div className="fight-sprite__emoji">🧙‍♂️</div>
-            {playerExplosion && <div className="fight-explosion" />}
-            {phase === 'wrong' && (
-              <div className="fight-hit-fx fight-hit-fx--player">💢</div>
+        {/* ── Feedback banner ── */}
+        {feedback && (phase === 'correct' || phase === 'wrong') && (
+          <div className={`fight-feedback fight-feedback--${phase}`}>
+            {phase === 'correct' && <span className="fight-feedback__icon">✅</span>}
+            {phase === 'wrong'   && <span className="fight-feedback__icon">❌</span>}
+            <span className="fight-feedback__msg">{feedback}</span>
+            {phase === 'correct' && xpGained > 0 && (
+              <span className="fight-feedback__xp">+{xpGained} XP</span>
+            )}
+            {phase === 'wrong' && hpLost > 0 && (
+              <span className="fight-feedback__hp">−{hpLost} HP</span>
             )}
           </div>
-          <div className="fight-combatant__name">Hero</div>
-          <HealthBar
-            current={playerHp}
-            max={playerMaxHp}
-            label="Your HP"
-            colorVar="--gold"
-          />
-          <div className="fight-xp-badge">
-            ⚔ {playerXp} XP
-          </div>
+        )}
+
+        {/* ── Question area ── */}
+        <div className="fight-question-area">
+          {phase === 'loading' && (
+            <div className="fight-loading">
+              <div className="fight-loading__rune">⚔️</div>
+              <div className="fight-loading__text">Summoning challenge…</div>
+            </div>
+          )}
+
+          {(phase === 'question' || phase === 'correct' || phase === 'wrong') && task && (
+            <>
+              <div className="fight-question">
+                <span className="fight-question__num">
+                  {isInfinite ? (
+                    <>Endless Challenge — Wave {totalRounds + 1}</>
+                  ) : (
+                    <>Enemy {totalEnemies - enemiesLeft + 1} of {totalEnemies}</>
+                  )}
+                </span>
+                <div className="fight-question__text">
+                  <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
+                    {task.question}
+                  </ReactMarkdown>
+                </div>
+              </div>
+
+              <div className="fight-options">
+                {(!task.options || task.options.length === 0) ? (
+                  /* ── Numeric-only input ── */
+                  <div className="fight-input-wrapper">
+                    <div className="fight-input-hint">Enter a number</div>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      pattern="-?[0-9]*\.?[0-9]*"
+                      className={`fight-text-input${phase === 'wrong' ? ' fight-text-input--wrong' : ''}${phase === 'correct' ? ' fight-text-input--correct' : ''}`}
+                      placeholder="0"
+                      value={numericInput}
+                      onChange={handleNumericChange}
+                      onKeyDown={handleNumericKeyDown}
+                      disabled={!!selected}
+                      autoFocus
+                    />
+                    <button
+                      className="fight-btn fight-btn--gold fight-input-strike"
+                      onClick={() => handleAnswer(numericInput.trim())}
+                      disabled={!numericInput.trim() || !!selected}
+                    >
+                      Strike
+                    </button>
+                    {phase === 'wrong' && correctAnswer && (
+                      <div className="fight-input-correct-reveal">
+                        Correct answer: <span className="gold-text">{correctAnswer}</span>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  task.options.map((opt, i) => {
+                    let cls = 'fight-option'
+                    const isRevealedWrong = revealedWrongOptions.includes(opt)
+                    if (isRevealedWrong) cls += ' fight-option--revealed-wrong'
+
+                    if (selected) {
+                      if (opt === selected && phase === 'correct') cls += ' fight-option--correct'
+                      else if (opt === selected && phase === 'wrong') cls += ' fight-option--wrong'
+                      else if (phase === 'wrong' && correctAnswer && opt === correctAnswer) cls += ' fight-option--highlight-correct'
+                      else cls += ' fight-option--disabled'
+                    }
+                    return (
+                      <button
+                        key={i}
+                        className={cls}
+                        onClick={() => handleAnswer(opt)}
+                        disabled={!!selected || isRevealedWrong}
+                        id={`fight-option-${i}`}
+                      >
+                        <span className="fight-option__letter">{String.fromCharCode(65 + i)}</span>
+                        <span className="fight-option__text">
+                          <ReactMarkdown
+                            remarkPlugins={[remarkMath]}
+                            rehypePlugins={[rehypeKatex]}
+                            components={{ p: ({node: _node, ...props}) => <span {...props} /> }}
+                          >
+                            {opt}
+                          </ReactMarkdown>
+                        </span>
+                      </button>
+                    )
+                  })
+                )}
+              </div>
+            </>
+          )}
         </div>
       </div>
 
-      {/* ── Feedback banner ── */}
-      {feedback && (phase === 'correct' || phase === 'wrong') && (
-        <div className={`fight-feedback fight-feedback--${phase}`}>
-          {phase === 'correct' && <span className="fight-feedback__icon">✅</span>}
-          {phase === 'wrong'   && <span className="fight-feedback__icon">❌</span>}
-          <span className="fight-feedback__msg">{feedback}</span>
-          {phase === 'correct' && xpGained > 0 && (
-            <span className="fight-feedback__xp">+{xpGained} XP</span>
-          )}
-          {phase === 'wrong' && hpLost > 0 && (
-            <span className="fight-feedback__hp">−{hpLost} HP</span>
-          )}
+      {/* ── Accessory Loot Modal ── */}
+      {pendingAccessory && (
+        <div className="fight-accessory-modal-overlay">
+          <div className="fight-accessory-modal">
+            <h2 className="fight-accessory-modal__title">Loot Discovered!</h2>
+            <div className="fight-accessory-modal__content">
+              <div className="fight-accessory-compare">
+                {/* New Accessory */}
+                <div className="fight-accessory-item fight-accessory-item--new">
+                  <span className="fight-accessory-item__label">New</span>
+                  <div className="fight-accessory-item__icon">
+                    <img src={pendingAccessory.img} alt="" />
+                  </div>
+                  <div className="fight-accessory-item__name">{pendingAccessory.name}</div>
+                  <div className="fight-accessory-item__effect">
+                    {pendingAccessory.effectType === 'maxHp' && `+${pendingAccessory.effectValue} Max HP`}
+                    {pendingAccessory.effectType === 'regen' && `+${pendingAccessory.effectValue} HP / 5s`}
+                    {pendingAccessory.effectType === 'scavenger' && `+${pendingAccessory.effectValue}% Potion Drop`}
+                    {pendingAccessory.effectType === 'resistance' && `-${pendingAccessory.effectValue}% Damage Taken`}
+                  </div>
+                </div>
+
+                {/* Arrow or VS */}
+                <div className="fight-accessory-vs">VS</div>
+
+                {/* Current Accessory */}
+                <div className={`fight-accessory-item ${!equippedAccessory ? 'fight-accessory-item--empty' : ''}`}>
+                  <span className="fight-accessory-item__label">Current</span>
+                  <div className="fight-accessory-item__icon">
+                    {equippedAccessory ? <img src={equippedAccessory.img} alt="" /> : <span>Empty</span>}
+                  </div>
+                  <div className="fight-accessory-item__name">{equippedAccessory ? equippedAccessory.name : 'None'}</div>
+                  <div className="fight-accessory-item__effect">
+                    {equippedAccessory && equippedAccessory.effectType === 'maxHp' && `+${equippedAccessory.effectValue} Max HP`}
+                    {equippedAccessory && equippedAccessory.effectType === 'regen' && `+${equippedAccessory.effectValue} HP / 5s`}
+                    {equippedAccessory && equippedAccessory.effectType === 'scavenger' && `+${equippedAccessory.effectValue}% Potion Drop`}
+                    {equippedAccessory && equippedAccessory.effectType === 'resistance' && `-${equippedAccessory.effectValue}% Damage Taken`}
+                    {!equippedAccessory && 'No bonus'}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="fight-accessory-modal__actions">
+              <button className="fight-btn" onClick={() => handleAccessoryChoice(false)}>Discard</button>
+              <button className="fight-btn fight-btn--gold" onClick={() => handleAccessoryChoice(true)}>Equip</button>
+            </div>
+          </div>
         </div>
       )}
 
-      {/* ── Question area ── */}
-      <div className="fight-question-area">
-        {phase === 'loading' && (
-          <div className="fight-loading">
-            <div className="fight-loading__rune">⚔️</div>
-            <div className="fight-loading__text">Summoning challenge…</div>
-          </div>
-        )}
+      {/* ── Inventory Sidebar ── */}
+      <aside className="fight-inv-sidebar" id="fight-inventory-panel">
+        <div className="fight-inv-sidebar__header">
+          <span className="fight-inv-sidebar__title">🎒 Inventory</span>
+        </div>
 
-        {(phase === 'question' || phase === 'correct' || phase === 'wrong') && task && (
-          <>
-            <div className="fight-question">
-              <span className="fight-question__num">
-                {isInfinite ? (
-                  <>Endless Challenge — Wave {totalRounds + 1}</>
-                ) : (
-                  <>Enemy {totalEnemies - enemiesLeft + 1} of {totalEnemies}</>
-                )}
-              </span>
-              <div className="fight-question__text">
-                <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
-                  {task.question}
-                </ReactMarkdown>
-              </div>
-            </div>
-
-            <div className="fight-options">
-              {(!task.options || task.options.length === 0) ? (
-                /* ── Numeric-only input ── */
-                <div className="fight-input-wrapper">
-                  <div className="fight-input-hint">Enter a number</div>
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    pattern="-?[0-9]*\.?[0-9]*"
-                    className={`fight-text-input${phase === 'wrong' ? ' fight-text-input--wrong' : ''}${phase === 'correct' ? ' fight-text-input--correct' : ''}`}
-                    placeholder="0"
-                    value={numericInput}
-                    onChange={handleNumericChange}
-                    onKeyDown={handleNumericKeyDown}
-                    disabled={!!selected}
-                    autoFocus
-                  />
-                  <button
-                    className="fight-btn fight-btn--gold fight-input-strike"
-                    onClick={() => handleAnswer(numericInput.trim())}
-                    disabled={!numericInput.trim() || !!selected}
-                  >
-                    Strike
-                  </button>
-                  {phase === 'wrong' && correctAnswer && (
-                    <div className="fight-input-correct-reveal">
-                      Correct answer: <span className="gold-text">{correctAnswer}</span>
-                    </div>
-                  )}
-                </div>
+        <div className="fight-inv-sidebar__list">
+          {/* Equipped Accessory */}
+          <div className="fight-inv-sidebar__section-title">Equipped Accessory</div>
+          <div className={`fight-inv-card ${!equippedAccessory ? 'fight-inv-card--empty' : 'fight-inv-card--accessory'}`}>
+            <div className="fight-inv-card__icon-wrap">
+              {equippedAccessory ? (
+                <img src={equippedAccessory.img} className="fight-inv-card__img" alt="" />
               ) : (
-                task.options.map((opt, i) => {
-                  let cls = 'fight-option'
-                  if (selected) {
-                    if (opt === selected && phase === 'correct') cls += ' fight-option--correct'
-                    else if (opt === selected && phase === 'wrong') cls += ' fight-option--wrong'
-                    else if (phase === 'wrong' && correctAnswer && opt === correctAnswer) cls += ' fight-option--highlight-correct'
-                    else cls += ' fight-option--disabled'
-                  }
-                  return (
-                    <button
-                      key={i}
-                      className={cls}
-                      onClick={() => handleAnswer(opt)}
-                      disabled={!!selected}
-                      id={`fight-option-${i}`}
-                    >
-                      <span className="fight-option__letter">{String.fromCharCode(65 + i)}</span>
-                      <span className="fight-option__text">
-                        <ReactMarkdown
-                          remarkPlugins={[remarkMath]}
-                          rehypePlugins={[rehypeKatex]}
-                          components={{ p: ({node: _node, ...props}) => <span {...props} /> }}
-                        >
-                          {opt}
-                        </ReactMarkdown>
-                      </span>
-                    </button>
-                  )
-                })
+                <span className="fight-inv-card__icon" style={{ opacity: 0.2 }}>🛡️</span>
               )}
             </div>
-          </>
+            <div className="fight-inv-card__info">
+              <span className="fight-inv-card__name" style={{ color: equippedAccessory ? '#e5c185' : 'inherit' }}>
+                {equippedAccessory ? equippedAccessory.name : 'Empty Slot'}
+              </span>
+              <span className="fight-inv-card__desc">
+                {equippedAccessory ? (
+                  <>
+                    {equippedAccessory.effectType === 'maxHp' && `+${equippedAccessory.effectValue} Max HP`}
+                    {equippedAccessory.effectType === 'regen' && `+${equippedAccessory.effectValue} HP/5s`}
+                    {equippedAccessory.effectType === 'scavenger' && `+${equippedAccessory.effectValue}% Potion Drop`}
+                    {equippedAccessory.effectType === 'resistance' && `-${equippedAccessory.effectValue}% Damage`}
+                  </>
+                ) : 'Defeat monsters for loot'}
+              </span>
+            </div>
+          </div>
+          
+          <div className="fight-inv-sidebar__section-title" style={{ marginTop: '8px' }}>Potions</div>
+          {/* Speed Potion Card */}
+          <div className={`fight-inv-card${speedPotionActive ? ' fight-inv-card--active-speed' : ''}${inventory.speed <= 0 ? ' fight-inv-card--empty' : ''}`}>
+            <div className="fight-inv-card__icon-wrap" style={{ borderColor: POTION_INFO.speed.color }}>
+              <img src={POTION_INFO.speed.img} className="fight-inv-card__img" alt="" />
+            </div>
+            <div className="fight-inv-card__info">
+              <span className="fight-inv-card__name" style={{ color: POTION_INFO.speed.color }}>
+                {POTION_INFO.speed.name}
+              </span>
+              <span className="fight-inv-card__desc">{POTION_INFO.speed.desc}</span>
+              <span className="fight-inv-card__count">× {inventory.speed}</span>
+            </div>
+            <button
+              className={`fight-inv-card__cast${speedPotionActive ? ' fight-inv-card__cast--active' : ''}`}
+              onClick={useSpeedPotion}
+              disabled={inventory.speed <= 0 || speedPotionActive || phase !== 'question'}
+              id="potion-speed-btn"
+            >
+              {speedPotionActive ? `${speedPotionTimer}s` : 'Cast'}
+            </button>
+          </div>
+
+          {/* Regen Potion Card */}
+          <div className={`fight-inv-card${inventory.regen <= 0 ? ' fight-inv-card--empty' : ''}${regenFlash ? ' fight-inv-card--flash-regen' : ''}`}>
+            <div className="fight-inv-card__icon-wrap" style={{ borderColor: POTION_INFO.regen.color }}>
+              <img src={POTION_INFO.regen.img} className="fight-inv-card__img" alt="" />
+            </div>
+            <div className="fight-inv-card__info">
+              <span className="fight-inv-card__name" style={{ color: POTION_INFO.regen.color }}>
+                {POTION_INFO.regen.name}
+              </span>
+              <span className="fight-inv-card__desc">{POTION_INFO.regen.desc}</span>
+              <span className="fight-inv-card__count">× {inventory.regen}</span>
+            </div>
+            <button
+              className="fight-inv-card__cast"
+              onClick={useRegenPotion}
+              disabled={inventory.regen <= 0 || playerHp >= playerMaxHp || phase !== 'question'}
+              id="potion-regen-btn"
+            >
+              {playerHp >= playerMaxHp ? 'MAX' : 'Cast'}
+            </button>
+          </div>
+
+          {/* Clarity Potion Card */}
+          <div className={`fight-inv-card${inventory.clarity <= 0 ? ' fight-inv-card--empty' : ''}`}>
+            <div className="fight-inv-card__icon-wrap" style={{ borderColor: POTION_INFO.clarity.color }}>
+              <img src={POTION_INFO.clarity.img} className="fight-inv-card__img" alt="" />
+            </div>
+            <div className="fight-inv-card__info">
+              <span className="fight-inv-card__name" style={{ color: POTION_INFO.clarity.color }}>
+                {POTION_INFO.clarity.name}
+              </span>
+              <span className="fight-inv-card__desc">{POTION_INFO.clarity.desc}</span>
+              <span className="fight-inv-card__count">× {inventory.clarity}</span>
+            </div>
+            <button
+              className="fight-inv-card__cast"
+              onClick={useClarityPotion}
+              disabled={inventory.clarity <= 0 || phase !== 'question' || !task || !task.options || task.options.length < 2 || (task.options.filter(o => o !== correctAnswer && !revealedWrongOptions.includes(o)).length === 0)}
+              id="potion-clarity-btn"
+            >
+              Cast
+            </button>
+          </div>
+        </div>
+
+        {/* Active effects */}
+        {speedPotionActive && (
+          <div className="fight-inv-sidebar__active">
+            <div className="fight-inv-active-effect">
+              <img src={POTION_INFO.speed.img} className="fight-inv-active-effect__img" alt="" />
+              <span className="fight-inv-active-effect__name">Speed</span>
+              <span className="fight-inv-active-effect__timer">{speedPotionTimer}s</span>
+              <div className="fight-inv-active-effect__bar">
+                <div
+                  className="fight-inv-active-effect__bar-fill"
+                  style={{ width: `${(speedPotionTimer / 15) * 100}%` }}
+                />
+              </div>
+            </div>
+          </div>
         )}
-      </div>
+      </aside>
 
     </div>
   )

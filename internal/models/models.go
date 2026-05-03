@@ -67,7 +67,7 @@ type Task struct {
 	ID        string    `json:"id"`
 	QuestID   string    `json:"quest_id"`
 	Question  string    `json:"question"`
-	Answer    string    `json:"-"` // never serialised to client
+	Answer    string    `json:"correct_answer,omitempty"`
 	Options   []string  `json:"options"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
