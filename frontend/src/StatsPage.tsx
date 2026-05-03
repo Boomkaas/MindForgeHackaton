@@ -120,7 +120,7 @@ function WorldPerformanceChart({ stats, worlds }: { stats: SessionStats; worlds:
   const gap = 35
 
   return (
-    <div className="stats-section stats-section--ornamental">
+    <div className="stats-section stats-section--ornamental animate-slide-up animate-delay-1">
       <div className="stats-section-header">
         <h3 className="stats-section-title">SUBJECT PERFORMANCE</h3>
         <p className="stats-section-subtitle">CORRECT VS WRONG PER WORLD</p>
@@ -186,7 +186,7 @@ function PieChart({ stats, worlds }: { stats: SessionStats; worlds: World[] }) {
   }
 
   return (
-    <div className="stats-section stats-section--ornamental">
+    <div className="stats-section stats-section--ornamental animate-slide-up animate-delay-2">
       <div className="stats-section-header">
         <h3 className="stats-section-title">SUBJECT DISTRIBUTION</h3>
         <p className="stats-section-subtitle">QUEST VOLUME BY WORLD</p>
@@ -255,7 +255,7 @@ function ProgressLineChart({ history }: { history: HistoryEntry[] }) {
   const areaPoints = `${xpPoints} ${width},${height} 0,${height}`
 
   return (
-    <div className="stats-section stats-section--ornamental">
+    <div className="stats-section stats-section--ornamental animate-slide-up animate-delay-3">
       <div className="stats-section-header">
         <h3 className="stats-section-title">PROGRESS OVER TIME</h3>
         <p className="stats-section-subtitle">XP GROWTH & ACCURACY TREND</p>
@@ -358,7 +358,7 @@ export default function StatsPage({ stats, worlds, onReset }: Props) {
       ) : (
         <>
           {/* ── Top row: accuracy ring + key stats ── */}
-          <div className="stats-top-row">
+          <div className="stats-top-row animate-slide-up">
             <div className="stats-cards-grid">
               <StatCard icon="📝" label="Total answered" value={currentStats.totalAnswered} accent="gold" />
               <StatCard icon="✅" label="Correct" value={currentStats.totalCorrect} accent="green" />
@@ -373,7 +373,7 @@ export default function StatsPage({ stats, worlds, onReset }: Props) {
             <PieChart stats={stats} worlds={worlds} />
             <ProgressLineChart history={currentStats.history} />
             
-            <div className="stats-accuracy-box">
+            <div className="stats-accuracy-box animate-slide-up animate-delay-1">
               <div className="stats-section-header">
                 <h3 className="stats-section-title">MASTERY</h3>
                 <p className="stats-section-subtitle">ACCURACY</p>
@@ -383,7 +383,7 @@ export default function StatsPage({ stats, worlds, onReset }: Props) {
           </div>
 
           {/* ── XP / HP row ── */}
-          <div className="stats-xp-row">
+          <div className="stats-xp-row animate-slide-up animate-delay-2">
             <div className="stats-xp-item">
               <span className="stats-xp-icon">⚔</span>
               <div>
@@ -405,7 +405,7 @@ export default function StatsPage({ stats, worlds, onReset }: Props) {
 
           {/* ── Recent history ── */}
           {currentStats.history.length > 0 && (
-            <div className="stats-history-section">
+            <div className="stats-history-section animate-slide-up animate-delay-3">
               <div className="stats-history-title">Recent answers</div>
               <div className="stats-history-list">
                 {currentStats.history.slice(0, 20).map((h, i) => (
