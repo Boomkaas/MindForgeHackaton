@@ -97,9 +97,10 @@ func (h *TaskHandler) Answer(w http.ResponseWriter, r *http.Request) {
 }
 // GlobalTasks handles GET /api/{worldID}/world-boss/tasks
 func (h *TaskHandler) GlobalTasks(w http.ResponseWriter, r *http.Request) {
-	tasks, err := h.tasks.GetRandomGlobal(r.Context(), 20)
+	worldID := chi.URLParam(r, "worldID")
+	tasks, err := h.tasks.GetRandomFromWorld(r.Context(), worldID, 20)
 	if err != nil {
-		writeError(w, http.StatusInternalServerError, "failed to fetch global tasks")
+		writeError(w, http.StatusInternalServerError, "failed to fetch world boss tasks")
 		return
 	}
 	writeJSON(w, http.StatusOK, tasks)

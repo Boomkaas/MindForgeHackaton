@@ -247,6 +247,11 @@ export default function FightPage({
   const [timeLeft, setTimeLeft] = useState(0)
   const [maxTime, setMaxTime] = useState(0)
   const [isDecaying, setIsDecaying] = useState(false)
+  const [bossMaxHp] = useState(2000)
+  const [bossHp, setBossHp] = useState(2000)
+  const [damageNumbers, setDamageNumbers] = useState<{ id: number; val: number; x: number; y: number }[]>([])
+  const [bossShake, setBossShake] = useState(false)
+  const [flashEffect, setFlashEffect] = useState(false)
 
   // ── Inventory state ────────────────────────────────────────────────────────
   const [inventory, setInventory] = useState<InventoryState>(loadInventory)
@@ -392,12 +397,12 @@ export default function FightPage({
     if (ctx) {
       const source = ctx.createMediaElementSource(audio);
       const gainNode = ctx.createGain();
-      gainNode.gain.value = 0.2; // Music volume
+      gainNode.gain.value = 0.5; // Music volume (increased)
       musicGainRef.current = gainNode;
       source.connect(gainNode);
       gainNode.connect(ctx.destination);
     } else {
-      audio.volume = 0.2;
+      audio.volume = 0.5;
     }
     
     const playAudio = () => {
@@ -580,6 +585,39 @@ export default function FightPage({
         setArenaShake(true)
         setEnemyExplosion(true)
         setPlayerAttacking(true)
+
+        // ── World Boss Damage Logic ──────────────────────────────────
+        if (isWorldBoss) {
+          const baseDamage = 100
+          const critMod = equippedMineral?.effectType === 'critDamage' ? (1 + equippedMineral.effectValue / 100) : 1
+          const totalDamage = Math.floor(baseDamage * critMod)
+          
+          setBossHp(prev => {
+            const next = Math.max(0, prev - totalDamage)
+            if (next <= 0) {
+              onVictory?.()
+              setTimeout(() => { if (mountedRef.current) setPhase('victory') }, 1400)
+            }
+            return next
+          })
+          
+          setBossShake(true)
+          setFlashEffect(true)
+          
+          const newPopup = { id: Date.now(), val: totalDamage, x: Math.random() * 40 - 20, y: Math.random() * 40 - 20 }
+          setDamageNumbers(prev => [...prev, newPopup])
+          setTimeout(() => {
+            if (mountedRef.current) setDamageNumbers(p => p.filter(x => x.id !== newPopup.id))
+          }, 1000)
+
+          setTimeout(() => {
+            if (mountedRef.current) {
+              setBossShake(false)
+              setFlashEffect(false)
+            }
+          }, 600)
+        }
+
         // ── Apply Mineral Effects (Correct Answer) ───────────────────
         if (equippedMineral?.effectType === 'lifesteal') {
           setPlayerHp(prev => Math.min(playerMaxHp, prev + equippedMineral.effectValue));
@@ -766,7 +804,7 @@ export default function FightPage({
 
   // ── derived ────────────────────────────────────────────────────────────────
   const spriteUrl  = isWorldBoss ? '/bosses/world-boss.png' : getMonsterUrl(monsterIdx)
-  const progressPct  = isInfinite ? 100 : ((totalEnemies - enemiesLeft) / totalEnemies) * 100
+  const progressPct  = isInfinite ? 100 : (isWorldBoss ? (bossHp / bossMaxHp) * 100 : ((totalEnemies - enemiesLeft) / totalEnemies) * 100)
 
   // ── overlay screens ────────────────────────────────────────────────────────
   if (phase === 'victory') {
@@ -919,35 +957,60 @@ export default function FightPage({
           </div>
 
           {/* Enemy side */}
-          <div className={`fight-combatant fight-combatant--enemy${monsterAttacking ? ' fight-sprite--monster-attack' : ''}`}>
-            <div className={`fight-sprite fight-sprite--enemy${enemyShake ? ' shake' : ''}${enemyExplosion ? ' fight-sprite--flash' : ''}`}>
-              <div className="fight-sprite__bg" />
+          <div className={`fight-combatant fight-combatant--enemy${monsterAttacking ? ' fight-sprite--monster-attack' : ''}${isWorldBoss ? ' fight-combatant--boss' : ''}`}>
+            <div className={`fight-sprite fight-sprite--enemy${enemyShake || (isWorldBoss && bossShake) ? ' shake' : ''}${enemyExplosion || (isWorldBoss && flashEffect) ? ' fight-sprite--flash' : ''}${isWorldBoss ? ' fight-sprite--boss' : ''}`}>
+              <div className={`fight-sprite__bg${isWorldBoss ? ' fight-sprite__bg--boss' : ''}`} />
               <div className="fight-sprite__image-wrap">
-                <img src={spriteUrl} alt="Monster" className="fight-monster-img" />
+                <img src={spriteUrl} alt="Monster" className={`fight-monster-img${isWorldBoss ? ' fight-monster-img--boss' : ''}`} />
               </div>
               {enemyExplosion && <div className="fight-explosion" />}
-              {phase === 'correct' && (
+              {phase === 'correct' && !isWorldBoss && (
                 <>
                   <div className="fight-hit-fx fight-hit-fx--enemy">⚡</div>
                   <div className="fight-damage-popup fight-damage-popup--enemy">HIT!</div>
                 </>
               )}
+              {isWorldBoss && damageNumbers.map(p => (
+                <div key={p.id} className="boss-damage-number" style={{ left: `calc(50% + ${p.x}px)`, top: `calc(50% + ${p.y}px)` }}>
+                  -{p.val}
+                </div>
+              ))}
             </div>
-            <div className="fight-enemy-count-label">
-              {isInfinite ? (
-                <>Slay Count: <span className="gold-text">{totalRounds - (phase === 'wrong' ? 1 : 0)}</span></>
-              ) : (
-                <>Enemies: <span className="gold-text">{enemiesLeft} / {totalEnemies}</span></>
-              )}
-            </div>
-            {!isInfinite && (
-              <div className="fight-enemy-count">
-                {Array.from({ length: totalEnemies }, (_, i) => (
-                  <span key={i} className={`fight-skull${i < (totalEnemies - enemiesLeft) ? ' dead' : ''}`}>
-                    {i < (totalEnemies - enemiesLeft) ? '💀' : '👾'}
-                  </span>
-                ))}
+            
+            {isWorldBoss ? (
+              <div className="boss-ui">
+                <div className="boss-hp-bar">
+                   <HealthBar
+                      current={bossHp}
+                      max={bossMaxHp}
+                      label="WORLD BOSS"
+                      colorVar="--ember"
+                   />
+                </div>
+                <div className="boss-status-effects">
+                   <span className="boss-status-tag">IMMUTABLE</span>
+                   <span className="boss-status-tag">CORE-CORRUPTED</span>
+                </div>
               </div>
+            ) : (
+              <>
+                <div className="fight-enemy-count-label">
+                  {isInfinite ? (
+                    <>Slay Count: <span className="gold-text">{totalRounds - (phase === 'wrong' ? 1 : 0)}</span></>
+                  ) : (
+                    <>Enemies: <span className="gold-text">{enemiesLeft} / {totalEnemies}</span></>
+                  )}
+                </div>
+                {!isInfinite && (
+                  <div className="fight-enemy-count">
+                    {Array.from({ length: totalEnemies }, (_, i) => (
+                      <span key={i} className={`fight-skull${i < (totalEnemies - enemiesLeft) ? ' dead' : ''}`}>
+                        {i < (totalEnemies - enemiesLeft) ? '💀' : '👾'}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>
