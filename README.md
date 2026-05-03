@@ -1,387 +1,181 @@
-# API Documentation
+# Vibekodery - Gamified Coding Platform
 
-This document provides the JSON contracts for all API endpoints.
-Auth endpoints use `POST` (not `GET`). All protected routes require a `Bearer` JWT token in the `Authorization` header.
-
----
-
-## Authentication
-
-### `POST /api/auth/register`
-Registers a new user.
-
-**Request Body:**
-```json
-{
-  "username": "testuser",
-  "email": "testuser@example.com",
-  "password": "securepassword"
-}
-```
-
-**Response (201 Created):**
-```json
-{
-  "id": "123e4567-e89b-12d3-a456-426614174000",
-  "username": "testuser",
-  "email": "testuser@example.com",
-  "created_at": "2026-05-02T12:00:00Z",
-  "updated_at": "2026-05-02T12:00:00Z"
-}
-```
+Vibekodery is a gamified learning platform designed for practicing programming skills through interactive worlds, quests, and boss encounters.
 
 ---
 
-### `POST /api/auth/login`
-Authenticates a user and returns a JWT token.
+## Deployment Guide
 
-**Request Body:**
-```json
-{
-  "username": "testuser",
-  "password": "securepassword"
-}
+This project uses a `Makefile` to orchestrate Docker containers for development and deployment.
+
+### 1. Prerequisites
+Ensure the following tools are installed on your system:
+- **Docker** and **Docker Compose**
+- **GNU Make**
+
+### 2. Configuration
+Initialize the environment configuration by copying the example file:
+```bash
+cp .env.example .env
+```
+Edit the `.env` file to configure database credentials, ports, and the JWT secret.
+
+### 3. Service Initialization
+To build and start all services (PostgreSQL, Backend, Frontend) in detached mode, execute:
+```bash
+make up
 ```
 
-**Response (200 OK):**
-```json
-{
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-}
+### 4. Database Migrations
+After the initial service startup, apply the database schema migrations:
+```bash
+make migrate-up
 ```
+
+### 5. Initial Data Loading (Optional)
+To populate the database with sample worlds, biomes, and quests for testing purposes, run:
+```bash
+make fakedata
+```
+
+### 6. Service Termination
+To stop and remove all project containers, use:
+```bash
+make down
+```
+
+### Available Make Commands
+- `make up` — Builds and starts all services.
+- `make down` — Stops and removes all services.
+- `make migrate-up` — Applies all pending migrations.
+- `make migrate-down` — Rolls back the last migration.
+- `make migrate-create name=<name>` — Generates a new migration file with the specified name.
+- `make fakedata` — Executes the Python script to populate the database with dummy data.
+- `make postgres-up` — Starts the PostgreSQL service.
+- `make backend-up` — Builds and starts the Go backend service.
+- `make frontend-up` — Builds and starts the React frontend service.
 
 ---
 
-## Users
+## API Documentation
 
-> All routes below require `Authorization: Bearer <token>` header.
+All protected routes require an `Authorization` header with a `Bearer <token>`.
 
-### `GET /api/user`
-Retrieves the currently authenticated user's profile.
+### Authentication
 
-**Response (200 OK):**
-```json
-{
-  "id": "123e4567-e89b-12d3-a456-426614174000",
-  "username": "testuser",
-  "email": "testuser@example.com",
-  "created_at": "2026-05-02T12:00:00Z",
-  "updated_at": "2026-05-02T12:00:00Z"
-}
-```
+#### `POST /api/auth/register`
+Registers a new user account.
+- **Request Body:** `{ "username": "...", "email": "...", "password": "..." }`
+- **Response (201):** User object.
+
+#### `POST /api/auth/login`
+Authenticates a user and returns a session token.
+- **Request Body:** `{ "username": "...", "password": "..." }`
+- **Response (200):** `{ "token": "..." }`
 
 ---
 
-## Worlds
+### User Profile
 
-### `GET /api/worlds`
-Returns all worlds owned by the authenticated user.
+#### `GET /api/user`
+Retrieves the profile information of the currently authenticated user.
 
-**Response (200 OK):**
-```json
-[
+---
+
+### Worlds
+
+#### `GET /api/worlds`
+Lists all worlds the user is subscribed to or has created.
+
+#### `POST /api/worlds`
+Creates a new world.
+- **Request Body:** `{ "name": "...", "description": "...", "tags": ["..."] }`
+
+#### `GET /api/{worldID}`
+Retrieves detailed information for a specific world.
+
+#### `POST /api/{worldID}`
+Updates an existing world's metadata.
+
+#### `POST /api/{worldID}/subscribe`
+Subscribes the authenticated user to a specific world.
+
+#### `GET /api/{worldID}/world-boss/tasks`
+Retrieves 20 random global tasks for the World Boss encounter.
+
+---
+
+### Theory
+
+#### `GET /api/{worldID}/theory`
+Lists all theoretical materials associated with a world.
+
+#### `POST /api/{worldID}/theory`
+Creates a new theoretical material entry.
+
+---
+
+### Biomes
+
+#### `GET /api/{worldID}/biomes`
+Lists all biomes within a world.
+
+#### `POST /api/{worldID}/biomes`
+Creates a new biome.
+
+#### `GET /api/{worldID}/{biomeID}`
+Retrieves details for a specific biome.
+
+---
+
+### Dungeons
+
+#### `GET /api/{worldID}/{biomeID}/dungeons`
+Lists all dungeons within a biome.
+
+#### `POST /api/{worldID}/{biomeID}/dungeons`
+Creates a new dungeon.
+
+#### `GET /api/{worldID}/{biomeID}/{dungeonID}`
+Retrieves details for a specific dungeon.
+
+---
+
+### Quests
+
+#### `GET /api/{worldID}/{biomeID}/{dungeonID}/quests`
+Lists all quests available in a dungeon.
+
+#### `POST /api/{worldID}/{biomeID}/{dungeonID}/quests`
+Creates a new quest.
+
+---
+
+### Tasks and Combat
+
+#### `GET /api/{worldID}/{biomeID}/{dungeonID}/{questID}/random-task`
+Retrieves a randomly selected task for a quest.
+*Note: If `questID` begins with `infinite-`, a task is randomly selected from the entire dungeon.*
+
+#### `POST /api/{worldID}/{biomeID}/{dungeonID}/{questID}/{taskID}/answer`
+Submits an answer for verification.
+- **Request Body:** `{ "answer": "..." }`
+- **Response (200):**
+  ```json
   {
-    "id": "123e4567-e89b-12d3-a456-426614174000",
-    "user_id": "123e4567-e89b-12d3-a456-426614174000",
-    "name": "Fantasy Realm",
-    "description": "A world full of magic and dragons.",
-    "tags": ["fantasy", "magic"],
-    "character_xp": 0,
-    "created_at": "2026-05-02T12:00:00Z",
-    "updated_at": "2026-05-02T12:00:00Z"
+    "correct": boolean,
+    "message": "string",
+    "xp_gained": integer,
+    "character_xp": integer,
+    "correct_answer": "string" // Returned only on incorrect submission
   }
-]
-```
+  ```
+  *Correct answers grant +100 XP to the world character.*
 
 ---
 
-### `POST /api/worlds`
-Creates a new world for the authenticated user.
-
-**Request Body:**
-```json
-{
-  "name": "Fantasy Realm",
-  "description": "A world full of magic and dragons.",
-  "tags": ["fantasy", "magic"]
-}
-```
-
-**Response (201 Created):**
-```json
-{
-  "id": "123e4567-e89b-12d3-a456-426614174000",
-  "user_id": "123e4567-e89b-12d3-a456-426614174000",
-  "name": "Fantasy Realm",
-  "description": "A world full of magic and dragons.",
-  "tags": ["fantasy", "magic"],
-  "character_xp": 0,
-  "created_at": "2026-05-02T12:00:00Z",
-  "updated_at": "2026-05-02T12:00:00Z"
-}
-```
-
----
-
-### `GET /api/{worldID}`
-Retrieves a specific world by ID.
-
-**Response (200 OK):**
-```json
-{
-  "id": "123e4567-e89b-12d3-a456-426614174000",
-  "user_id": "123e4567-e89b-12d3-a456-426614174000",
-  "name": "Fantasy Realm",
-  "description": "A world full of magic and dragons.",
-  "tags": ["fantasy", "magic"],
-  "character_xp": 300,
-  "created_at": "2026-05-02T12:00:00Z",
-  "updated_at": "2026-05-02T12:00:00Z"
-}
-```
-
----
-
-### `POST /api/{worldID}`
-Updates an existing world.
-
-**Request Body:**
-```json
-{
-  "name": "Fantasy Realm Updated",
-  "description": "A world full of magic and dragons, updated.",
-  "tags": ["fantasy", "magic", "dragons"]
-}
-```
-
-**Response (200 OK):**
-```json
-{
-  "id": "123e4567-e89b-12d3-a456-426614174000",
-  "user_id": "123e4567-e89b-12d3-a456-426614174000",
-  "name": "Fantasy Realm Updated",
-  "description": "A world full of magic and dragons, updated.",
-  "tags": ["fantasy", "magic", "dragons"],
-  "character_xp": 300,
-  "created_at": "2026-05-02T12:00:00Z",
-  "updated_at": "2026-05-02T12:05:00Z"
-}
-```
-
----
-
-## Theory
-
-### `GET /api/{worldID}/theory`
-Retrieves all theories for a world.
-
-**Response (200 OK):**
-```json
-[
-  {
-    "id": "123e4567-e89b-12d3-a456-426614174001",
-    "world_id": "123e4567-e89b-12d3-a456-426614174000",
-    "name": "Magic System",
-    "description": "Rules of magic",
-    "theory": "Magic requires mana, which regenerates over time...",
-    "created_at": "2026-05-02T12:00:00Z",
-    "updated_at": "2026-05-02T12:00:00Z"
-  }
-]
-```
-
----
-
-### `POST /api/{worldID}/theory`
-Creates a new theory for a world.
-
-**Request Body:**
-```json
-{
-  "name": "Magic System",
-  "description": "Rules of magic",
-  "theory": "Magic requires mana, which regenerates over time..."
-}
-```
-
-**Response (201 Created):** *(same shape as a single theory object above)*
-
----
-
-## Biomes
-
-### `GET /api/{worldID}/biomes`
-Retrieves all biomes for a world.
-
-**Response (200 OK):**
-```json
-[
-  {
-    "id": "123e4567-e89b-12d3-a456-426614174002",
-    "world_id": "123e4567-e89b-12d3-a456-426614174000",
-    "name": "Dark Forest",
-    "description": "A dense, spooky forest filled with dangerous creatures.",
-    "created_at": "2026-05-02T12:00:00Z",
-    "updated_at": "2026-05-02T12:00:00Z"
-  }
-]
-```
-
----
-
-### `POST /api/{worldID}/biomes`
-Creates a new biome in a world.
-
-**Request Body:**
-```json
-{
-  "name": "Dark Forest",
-  "description": "A dense, spooky forest filled with dangerous creatures."
-}
-```
-
-**Response (201 Created):** *(same shape as a single biome object above)*
-
----
-
-### `GET /api/{worldID}/{biomeID}`
-Retrieves a specific biome by ID.
-
-**Response (200 OK):** *(same shape as a single biome object above)*
-
----
-
-## Dungeons
-
-### `GET /api/{worldID}/{biomeID}/dungeons`
-Retrieves all dungeons within a biome.
-
-**Response (200 OK):**
-```json
-[
-  {
-    "id": "123e4567-e89b-12d3-a456-426614174003",
-    "biome_id": "123e4567-e89b-12d3-a456-426614174002",
-    "name": "Goblin Cave",
-    "description": "A dark cave infested with goblins.",
-    "created_at": "2026-05-02T12:00:00Z",
-    "updated_at": "2026-05-02T12:00:00Z"
-  }
-]
-```
-
----
-
-### `POST /api/{worldID}/{biomeID}/dungeons`
-Creates a new dungeon within a biome.
-
-**Request Body:**
-```json
-{
-  "name": "Goblin Cave",
-  "description": "A dark cave infested with goblins."
-}
-```
-
-**Response (201 Created):** *(same shape as a single dungeon object above)*
-
----
-
-### `GET /api/{worldID}/{biomeID}/{dungeonID}`
-Retrieves a specific dungeon by ID.
-
-**Response (200 OK):** *(same shape as a single dungeon object above)*
-
----
-
-## Quests
-
-### `GET /api/{worldID}/{biomeID}/{dungeonID}/quests`
-Retrieves all quests for a dungeon.
-
-**Response (200 OK):**
-```json
-[
-  {
-    "id": "123e4567-e89b-12d3-a456-426614174004",
-    "dungeon_id": "123e4567-e89b-12d3-a456-426614174003",
-    "name": "Slay the Goblin King",
-    "description": "Find and defeat the Goblin King.",
-    "difficulty": 5,
-    "enemies": 15,
-    "created_at": "2026-05-02T12:00:00Z",
-    "updated_at": "2026-05-02T12:00:00Z"
-  }
-]
-```
-
----
-
-### `POST /api/{worldID}/{biomeID}/{dungeonID}/quests`
-Creates a new quest for a dungeon.
-
-**Request Body:**
-```json
-{
-  "name": "Slay the Goblin King",
-  "description": "Find and defeat the Goblin King.",
-  "difficulty": 5,
-  "enemies": 15
-}
-```
-
-**Response (201 Created):** *(same shape as a single quest object above)*
-
----
-
-## Tasks
-
-### `GET /api/{worldID}/{biomeID}/{dungeonID}/{questID}/random-task`
-Returns a randomly selected task for the quest. The `answer` field is **never** included in the response.
-
-**Response (200 OK):**
-```json
-{
-  "id": "123e4567-e89b-12d3-a456-426614174005",
-  "quest_id": "123e4567-e89b-12d3-a456-426614174004",
-  "question": "What is the capital of France?",
-  "options": ["London", "Berlin", "Paris", "Madrid"],
-  "created_at": "2026-05-02T12:00:00Z",
-  "updated_at": "2026-05-02T12:00:00Z"
-}
-```
-
----
-
-### `POST /api/{worldID}/{biomeID}/{dungeonID}/{questID}/{taskID}/answer`
-Submits an answer for a task. Comparison is case-insensitive and trims whitespace.
-
-On a **correct** answer the world character gains **+100 XP**.  
-On an **incorrect** answer the player can try again. Combat logic is handled by the client.
-
-**Request Body:**
-```json
-{
-  "answer": "Paris"
-}
-```
-
-**Response (200 OK) — correct:**
-```json
-{
-  "correct": true,
-  "message": "Correct! You may proceed.",
-  "xp_gained": 100,
-  "character_xp": 400
-}
-```
-
-**Response (200 OK) — incorrect:**
-```json
-{
-  "correct": false,
-  "message": "Incorrect. Try again.",
-  "xp_gained": 0,
-  "character_xp": 300
-}
-```
+## Technical Stack
+- **Backend:** Go (chi, sqlx, PostgreSQL)
+- **Frontend:** React, Vite, Vanilla CSS
+- **Database:** PostgreSQL 18
+- **Infrastructure:** Docker, Docker Compose, GNU Make
