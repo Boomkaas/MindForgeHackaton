@@ -2495,3 +2495,48 @@ body::after {
   opacity: 0.6;
 }
 
+/* Infinite Mode Quest Styling - Muted Sand/Amber with Gold Contour */
+.quest-card--infinite {
+  border: 2px solid #c9a84c !important;
+  background: linear-gradient(135deg, rgba(45, 35, 20, 0.95) 0%, rgba(30, 25, 15, 0.95) 100%) !important;
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.2), 0 4px 15px rgba(0, 0, 0, 0.5);
+  position: relative;
+  border-radius: 8px;
+}
+
+.quest-card--infinite::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://www.transparenttextures.com/patterns/old-mathematics.png');
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.quest-card--infinite .quest-card__name {
+  color: #f4e4bc !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  letter-spacing: 1px;
+}
+
+.quest-card--infinite .quest-fight-btn {
+  background: linear-gradient(to right, #8d6e63, #a1887f) !important;
+  border-color: #d7ccc8 !important;
+  color: #3d2b1f !important;
+  font-weight: 800;
+  opacity: 0.9;
+}
+.quest-card--infinite .quest-fight-btn:hover {
+  opacity: 1;
+  background: #f4e4bc !important;
+  box-shadow: 0 0 10px rgba(201, 168, 76, 0.3);
+}
+
+.quest-card--infinite .quest-badge--infinite {
+  background: rgba(201, 168, 76, 0.15) !important;
+  color: #f4e4bc !important;
+  border-color: rgba(201, 168, 76, 0.4) !important;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+

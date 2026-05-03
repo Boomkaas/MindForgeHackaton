@@ -247,7 +247,11 @@ function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: Wor
           aria-label="View statistics"
           id="sidebar-stats-btn"
         >
-          📊
+          <img 
+            src="/stats_icon_fantasy_1777770586704.png" 
+            alt="Statistics" 
+            style={{ width: '28px', height: '28px', objectFit: 'contain', filter: activeTab === 'stats' ? 'none' : 'grayscale(1) brightness(1.5) contrast(1.2)' }}
+          />
         </button>
         <div className="world-sidebar__tooltip">
           <strong>Statistics</strong>
@@ -519,7 +523,10 @@ export default function App() {
               </div>
             )}
             {activeTab === 'stats' && (
-              <span className="topbar__world-name" style={{ color: 'var(--gold)' }}>📊 Statistics</span>
+              <span className="topbar__world-name" style={{ color: 'var(--gold)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <img src="/stats_icon_fantasy_1777770586704.png" alt="" style={{ width: '20px', height: '20px' }} />
+                Statistics
+              </span>
             )}
           </div>
         </header>

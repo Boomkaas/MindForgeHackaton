@@ -93,7 +93,7 @@ export default function QuestPanel({ dungeon, quests, loading, onQuestClick, onF
           return (
             <div key={q.id}>
               <div
-                className={`quest-card${isExpanded ? ' selected' : ''}`}
+                className={`quest-card${isExpanded ? ' selected' : ''}${q.enemies === 999 ? ' quest-card--infinite' : ''}`}
                 onClick={toggle}
               >
                 <div className="quest-card__name">{q.name}</div>
