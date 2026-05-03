@@ -262,22 +262,25 @@ export default function App() {
   useEffect(() => {
     const audio = new Audio('/bg_music.mp3')
     audio.loop = true
-    audio.volume = 0.008 // Barely audible background atmosphere
+    audio.volume = 0.03 // Subtle background atmosphere, but audible
     bgMusicRef.current = audio
 
     const startMusic = () => {
       audio.play().catch(() => {})
       window.removeEventListener('click', startMusic)
       window.removeEventListener('keydown', startMusic)
+      window.removeEventListener('touchstart', startMusic)
     }
 
     window.addEventListener('click', startMusic)
     window.addEventListener('keydown', startMusic)
+    window.addEventListener('touchstart', startMusic)
 
     return () => {
       audio.pause()
       window.removeEventListener('click', startMusic)
       window.removeEventListener('keydown', startMusic)
+      window.removeEventListener('touchstart', startMusic)
     }
   }, [])
 
