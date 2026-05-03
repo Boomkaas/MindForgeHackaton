@@ -1,6 +1,6 @@
 // src/QuestPanel.tsx — Right-side quest list with expandable task drawer
 
-import { useState } from 'react'
+import React, { useState } from 'react'
 import type { DungeonWithContext, QuestWithTask } from './App'
 import ReactMarkdown from 'react-markdown'
 import remarkMath from 'remark-math'
@@ -40,14 +40,34 @@ export default function QuestPanel({ dungeon, quests, loading, onQuestClick, onF
     )
   }
 
+  const infiniteQuest = quests.find(q => q.enemies === 999)
+  const normalQuests = quests.filter(q => q.enemies !== 999)
+
   return (
     <aside className="quest-panel">
       {/* Header */}
-      <div className="quest-panel__header">
-        <div className="quest-panel__title">{dungeon.name}</div>
-        <div className="quest-panel__sub">
-          {dungeon.biome.name} · {quests.length} quest{quests.length !== 1 ? 's' : ''}
+      <div 
+        className="quest-panel__header"
+        style={{ 
+          '--biome-glow': `var(--biome-${dungeon.regionIdx % 6})`,
+          '--biome-color': `var(--biome-${dungeon.regionIdx % 6})`,
+          '--biome-bg': `rgba(var(--biome-${dungeon.regionIdx % 6}-rgb, 0, 0, 0), 0.15)`
+        } as React.CSSProperties}
+      >
+        <div className="quest-panel__biome-badge" style={{ borderColor: `var(--biome-${dungeon.regionIdx % 6})`, color: `var(--biome-${dungeon.regionIdx % 6})` }}>
+          {dungeon.biome.name}
         </div>
+        
+        <div className="quest-panel__title">{dungeon.name}</div>
+        
+        <div className="quest-panel__header-meta">
+          <div className="quest-panel__sub">
+            {normalQuests.length} quest{normalQuests.length !== 1 ? 's' : ''} available
+          </div>
+        </div>
+
+        <div className="quest-panel__header-divider" />
+
         {/* ── LaTeX-rendered dungeon description ── */}
         <div className="quest-panel__desc-md">
           <ReactMarkdown
@@ -71,14 +91,30 @@ export default function QuestPanel({ dungeon, quests, loading, onQuestClick, onF
           </div>
         )}
 
-        {!loading && quests.length === 0 && (
+        {!loading && infiniteQuest && (
+          <div style={{ marginBottom: '16px' }}>
+            <button 
+              className="quest-infinite-btn"
+              onClick={() => onFightQuest(infiniteQuest)}
+              id={`fight-btn-${infiniteQuest.id}`}
+            >
+              <span className="quest-infinite-btn__icon">∞</span>
+              <div className="quest-infinite-btn__content">
+                <span className="quest-infinite-btn__title">Infinite Challenge</span>
+                <span className="quest-infinite-btn__desc">Dreadful Descent</span>
+              </div>
+            </button>
+          </div>
+        )}
+
+        {!loading && normalQuests.length === 0 && (
           <div className="quest-panel__empty" style={{ height: 'auto', padding: '40px 16px' }}>
             <div className="quest-panel__empty-icon">📜</div>
             <div className="quest-panel__empty-text">No quests found</div>
           </div>
         )}
 
-        {!loading && quests.map(q => {
+        {!loading && normalQuests.map(q => {
           const isExpanded = expandedQuestId === q.id
 
           function toggle() {
@@ -93,7 +129,7 @@ export default function QuestPanel({ dungeon, quests, loading, onQuestClick, onF
           return (
             <div key={q.id}>
               <div
-                className={`quest-card${isExpanded ? ' selected' : ''}${q.enemies === 999 ? ' quest-card--infinite' : ''}`}
+                className={`quest-card${isExpanded ? ' selected' : ''}`}
                 onClick={toggle}
               >
                 <div className="quest-card__name">{q.name}</div>
@@ -113,12 +149,7 @@ export default function QuestPanel({ dungeon, quests, loading, onQuestClick, onF
 
                 <div className="quest-meta">
                   <Stars n={q.difficulty} />
-                  {q.enemies === 999 && (
-                    <span className="quest-badge quest-badge--infinite">
-                      ∞ Infinite Mode
-                    </span>
-                  )}
-                  {q.enemies > 0 && q.enemies !== 999 && (
+                  {q.enemies > 0 && (
                     <span className="quest-badge">
                       💀 {q.enemies} {q.enemies === 1 ? 'enemy' : 'enemies'}
                     </span>

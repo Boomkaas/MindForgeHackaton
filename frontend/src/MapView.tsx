@@ -1,4 +1,5 @@
 
+import React from 'react'
 import type { Biome } from './api'
 import type { DungeonWithContext, GridMap } from './App'
 
@@ -123,14 +124,7 @@ export default function MapView({ dungeons, gridMap, selectedDungeon, onSelectDu
                       left: `${d.mapX}%`,
                       top:  `${d.mapY}%`,
                       width: '64px',
-                      height: '64px',
                       transform: 'translate(-50%, -50%)',
-                      background: 'none',
-                      boxShadow: 'none',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: 'pointer',
                       zIndex: isSelected ? 10 : 1,
                     }}
                     onClick={() => onSelectDungeon(isSelected ? null : d)}
@@ -150,6 +144,15 @@ export default function MapView({ dungeons, gridMap, selectedDungeon, onSelectDu
                         transform: isSelected ? 'scale(1.3) translateY(-10px)' : 'scale(1)',
                       }}
                     />
+                    <div 
+                      className="dungeon-pin__label"
+                      style={{ 
+                        color: GLOW_COLORS[d.regionIdx % 6] || 'var(--gold-bright)',
+                        borderColor: GLOW_COLORS[d.regionIdx % 6] || 'var(--gold-dim)'
+                      } as React.CSSProperties}
+                    >
+                      {d.name}
+                    </div>
                   </div>
                 )
               })}

@@ -29,6 +29,14 @@
   --ember:         #e25822;
   --amber:         #ffbf00;
 
+  /* Biome Colors */
+  --biome-0: #22c55e; /* Forest */
+  --biome-1: #eab308; /* Desert */
+  --biome-2: #06b6d4; /* Ice */
+  --biome-3: #ef4444; /* Volcano */
+  --biome-4: #84cc16; /* Plains */
+  --biome-5: #a855f7; /* Islands */
+
   --font-body:    'Inter', system-ui, sans-serif;
   --font-retro:   'Press Start 2P', cursive;
   --font-heading: 'Press Start 2P', cursive;
@@ -399,19 +407,82 @@ body::after {
 .quest-panel.empty { width: 400px; }
 
 .quest-panel__header {
-  padding: 24px;
+  padding: 32px 24px;
   border-bottom: 2px solid var(--border);
-  background: var(--bg-card);
+  background: linear-gradient(180deg, rgba(61, 43, 26, 0.95) 0%, rgba(42, 30, 20, 1) 100%);
   flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.4);
 }
+
+/* Decorative background glow based on biome */
+.quest-panel__header::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: var(--biome-glow, var(--gold));
+  filter: blur(60px);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.quest-panel__biome-badge {
+  display: inline-block;
+  font-family: var(--font-retro);
+  font-size: 7px;
+  padding: 4px 10px;
+  background: var(--biome-bg, rgba(0,0,0,0.3));
+  color: var(--biome-color, var(--gold-bright));
+  border: 1px solid var(--biome-color, var(--gold-dim));
+  border-radius: 2px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 10px var(--biome-bg, transparent);
+}
+
 .quest-panel__title {
-  font-size: 14px;
-  color: var(--magic-blue);
-  margin-bottom: 8px;
-}
-.quest-panel__sub {
-  font-size: 10px;
+  font-family: var(--font-heading);
+  font-size: 18px;
   color: #fff;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+
+.quest-panel__header-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.quest-panel__sub {
+  font-size: 9px;
+  color: var(--text-dim);
+  font-family: var(--font-retro);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.quest-panel__header-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin-bottom: 16px;
+}
+
+.quest-panel__desc-md {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-style: italic;
+  opacity: 0.9;
 }
 
 .quest-panel__body {
@@ -436,6 +507,84 @@ body::after {
   font-size: 10px;
   line-height: 1.6;
 }
+
+/* ─── Infinite Quest Button ─── */
+.quest-infinite-btn {
+  width: 100%;
+  background: var(--bg-card);
+  border: 2px solid var(--gold-dim);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.quest-infinite-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.quest-infinite-btn:hover {
+  border-color: var(--gold);
+  background: var(--bg-card-hover);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.15), inset 0 0 10px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.quest-infinite-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.quest-infinite-btn__icon {
+  font-family: var(--font-retro);
+  font-size: 28px;
+  color: var(--gold);
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+  animation: infinite-flicker 4s linear infinite;
+}
+
+@keyframes infinite-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.6; }
+  94% { opacity: 1; }
+  95% { opacity: 0.8; }
+  96% { opacity: 1; }
+}
+
+.quest-infinite-btn__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.quest-infinite-btn__title {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  color: var(--gold-bright);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.quest-infinite-btn__desc {
+  font-size: 9px;
+  color: var(--text-dim);
+  font-family: var(--font-retro);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
 
 /* ─── Quest card ─────────────────────────────────────────────────────────────── */
 .quest-card {
@@ -466,6 +615,7 @@ body::after {
   background: linear-gradient(90deg, #fff, #d4af37, #fff);
   background-size: 200% auto;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: shine 5s linear infinite;
 }
@@ -659,6 +809,45 @@ body::after {
 .fight-combatant__name {
   font-size: 10px;
   color: #fff;
+}
+
+.dungeon-pin {
+  position: absolute;
+  transition: transform 0.2s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.dungeon-pin__label {
+  margin-top: 8px;
+  background: rgba(15, 10, 5, 0.9);
+  border: 1px solid var(--gold-dim);
+  padding: 2px 12px;
+  border-radius: 2px;
+  color: var(--gold-bright);
+  font-family: var(--font-retro);
+  font-size: 6px;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.dungeon-pin.active .dungeon-pin__label {
+  border-color: var(--gold);
+  background: rgba(40, 30, 20, 0.95);
+  color: #fff;
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
 }
 
 .fight-sprite {
@@ -1947,7 +2136,7 @@ body::after {
   inset: 0;
   transform-origin: center center;
   will-change: transform;
-  animation: cinematic-pan 40s ease-in-out infinite;
+  animation: cinematic-pan 55s ease-in-out infinite;
 }
 
 /*
@@ -1965,12 +2154,12 @@ body::after {
 @keyframes cinematic-pan {
   /*  time    scale      translateX   translateY   */
   0%   { transform: scale(1.10) translate( 0.0%,   0.0%); }
-  10%  { transform: scale(1.13) translate(-1.6%,  -0.8%); }
-  22%  { transform: scale(1.11) translate(-1.2%,   1.0%); }
+  10%  { transform: scale(1.11) translate(-1.0%,  -0.8%); }
+  22%  { transform: scale(1.10) translate(-1.2%,   1.0%); }
   35%  { transform: scale(1.09) translate( 0.6%,   1.4%); }
-  48%  { transform: scale(1.12) translate( 1.8%,   0.4%); }
-  60%  { transform: scale(1.10) translate( 1.4%,  -1.2%); }
-  72%  { transform: scale(1.08) translate( 0.2%,  -1.6%); }
+  48%  { transform: scale(1.11) translate( 1.4%,   0.4%); }
+  60%  { transform: scale(1.10) translate( 1.0%,  -1.2%); }
+  72%  { transform: scale(1.08) translate( 0.0%,  -1.0%); }
   84%  { transform: scale(1.11) translate(-1.0%,  -0.6%); }
   100% { transform: scale(1.10) translate( 0.0%,   0.0%); }
 }
@@ -2106,3 +2295,520 @@ body::after {
   90% { transform: translate(1px, 2px) rotate(0deg); }
   100% { transform: translate(1px, -2px) rotate(-1deg); }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Inventory System — Sidebar, Cards, Loot Popup, Effects
+═══════════════════════════════════════════════════════════════════════════════ */
+
+/* (fight-page--with-inventory handled above in .fight-page section) */
+
+/* ─── Inventory Sidebar ─── */
+.fight-inv-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  z-index: 350;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: linear-gradient(180deg, rgba(42, 30, 20, 0.97), rgba(26, 18, 11, 0.98));
+  border-left: 2px solid var(--border);
+  box-shadow:
+    -5px 0 30px rgba(0, 0, 0, 0.6),
+    inset 0 0 20px rgba(0, 0, 0, 0.4);
+  animation: inv-slide-in 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes inv-slide-in {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ─── Sidebar Header ─── */
+.fight-inv-sidebar__header {
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--border);
+  background: linear-gradient(135deg, rgba(80, 60, 45, 0.5), rgba(50, 35, 25, 0.5));
+}
+
+.fight-inv-sidebar__title {
+  font-family: var(--font-retro);
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(201, 168, 76, 0.3);
+}
+
+/* ─── Potion Card List ─── */
+.fight-inv-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.fight-inv-sidebar__section-title {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 12px 14px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ─── Accessory Modal ─── */
+.fight-accessory-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fight-accessory-modal {
+  background: linear-gradient(180deg, rgba(42, 30, 20, 0.95), rgba(26, 18, 11, 0.98));
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(229, 193, 133, 0.1);
+  padding: 30px;
+  width: 500px;
+  max-width: 90%;
+  animation: inv-slide-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fight-accessory-modal__title {
+  font-family: var(--font-heading);
+  color: var(--gold);
+  text-align: center;
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 24px;
+  text-shadow: 0 0 10px rgba(229, 193, 133, 0.4);
+}
+
+.fight-accessory-compare {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.fight-accessory-item {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border);
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.fight-accessory-item--new {
+  border-color: var(--gold-dim);
+  background: rgba(229, 193, 133, 0.05);
+}
+
+.fight-accessory-item--empty {
+  opacity: 0.5;
+  border-style: dashed;
+}
+
+.fight-accessory-item__label {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a120b;
+  padding: 0 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.fight-accessory-item--new .fight-accessory-item__label {
+  color: var(--gold);
+}
+
+.fight-accessory-item__icon {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.fight-accessory-item__icon img {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+
+.fight-accessory-item__name {
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.fight-accessory-item__effect {
+  font-size: 12px;
+  color: #66bb6a;
+}
+
+.fight-accessory-vs {
+  font-family: var(--font-heading);
+  color: var(--ember);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.fight-accessory-modal__actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ─── Individual Potion Card ─── */
+.fight-inv-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(229, 193, 133, 0.15);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.fight-inv-card__img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+
+.fight-inv-active-effect__img {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  margin-right: 6px;
+}
+
+.fight-loot-popup__icon img {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+
+.fight-inv-card:last-child {
+  border-bottom: none;
+}
+
+.fight-inv-card:hover:not(.fight-inv-card--empty) {
+  background: rgba(229, 193, 133, 0.05);
+}
+
+.fight-inv-card--empty {
+  opacity: 0.35;
+}
+
+.fight-inv-card--active-speed {
+  background: rgba(79, 195, 247, 0.08) !important;
+  box-shadow: inset 3px 0 0 #4fc3f7;
+}
+
+.fight-inv-card--flash-regen {
+  animation: inv-card-regen-glow 0.8s ease-out;
+}
+
+@keyframes inv-card-regen-glow {
+  0% { background: transparent; }
+  30% { background: rgba(102, 187, 106, 0.2); box-shadow: inset 3px 0 0 #66bb6a; }
+  100% { background: transparent; }
+}
+
+/* Icon wrapper */
+.fight-inv-card__icon-wrap {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  background: rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+}
+
+.fight-inv-card__icon {
+  font-size: 18px;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3));
+}
+
+/* Info section */
+.fight-inv-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.fight-inv-card__name {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fight-inv-card__desc {
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 0.2px;
+}
+
+.fight-inv-card__count {
+  font-family: var(--font-retro);
+  font-size: 8px;
+  color: var(--gold-bright);
+  margin-top: 1px;
+}
+
+.fight-inv-card--empty .fight-inv-card__count {
+  color: var(--text-dim);
+}
+
+/* Cast button */
+.fight-inv-card__cast {
+  padding: 5px 10px;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.15), rgba(224, 139, 46, 0.1));
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  font-family: var(--font-retro);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fight-inv-card__cast:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.3), rgba(224, 139, 46, 0.2));
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  box-shadow: 0 0 12px rgba(201, 168, 76, 0.25);
+  transform: scale(1.05);
+}
+
+.fight-inv-card__cast:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.fight-inv-card__cast--active {
+  background: rgba(79, 195, 247, 0.15) !important;
+  border-color: #4fc3f7 !important;
+  color: #4fc3f7 !important;
+  animation: potion-active-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes potion-active-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(79, 195, 247, 0.3); }
+  50% { box-shadow: 0 0 16px rgba(79, 195, 247, 0.5); }
+}
+
+/* ─── Active Effects Section ─── */
+.fight-inv-sidebar__active {
+  padding: 10px 14px;
+  border-top: 2px solid var(--border);
+  background: rgba(79, 195, 247, 0.04);
+}
+
+.fight-inv-active-effect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.fight-inv-active-effect__icon {
+  font-size: 14px;
+}
+
+.fight-inv-active-effect__name {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  color: #4fc3f7;
+}
+
+.fight-inv-active-effect__timer {
+  font-family: var(--font-retro);
+  font-size: 9px;
+  color: #4fc3f7;
+  margin-left: auto;
+  animation: timer-pulse 0.8s infinite;
+}
+
+.fight-inv-active-effect__bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(79, 195, 247, 0.2);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.fight-inv-active-effect__bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, #4fc3f7, #81d4fa);
+  box-shadow: 0 0 6px rgba(79, 195, 247, 0.5);
+  transition: width 1s linear;
+}
+
+/* ─── Loot Drop Popup ─── */
+.fight-loot-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  pointer-events: none;
+  animation: loot-popup-appear 2.5s ease-out forwards;
+}
+
+.fight-loot-popup__glow {
+  position: absolute;
+  inset: -30px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: loot-glow 1s ease-out;
+}
+
+.fight-loot-popup__content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, rgba(50, 35, 22, 0.98), rgba(30, 21, 13, 0.98));
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 0 30px rgba(212, 175, 55, 0.4),
+    0 0 60px rgba(212, 175, 55, 0.15),
+    inset 0 0 15px rgba(212, 175, 55, 0.1);
+  position: relative;
+}
+
+.fight-loot-popup__icon {
+  font-size: 32px;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+  animation: loot-icon-bounce 0.6s ease-out;
+}
+
+.fight-loot-popup__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fight-loot-popup__title {
+  font-family: var(--font-retro);
+  font-size: 10px;
+  color: var(--gold-bright);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 223, 0, 0.6);
+}
+
+.fight-loot-popup__name {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+@keyframes loot-popup-appear {
+  0% { opacity: 0; transform: translate(-50%, -30%) scale(0.5); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  25% { transform: translate(-50%, -50%) scale(1); }
+  75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -70%) scale(0.9); }
+}
+
+@keyframes loot-glow {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes loot-icon-bounce {
+  0% { transform: scale(0) rotate(-20deg); }
+  50% { transform: scale(1.3) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ─── Speed Potion Aura Effect ─── */
+.fight-sprite--speed-aura {
+  box-shadow: 0 0 25px rgba(79, 195, 247, 0.4), 0 0 50px rgba(79, 195, 247, 0.15) !important;
+  border-color: #4fc3f7 !important;
+}
+
+.fight-speed-aura-fx {
+  position: absolute;
+  inset: -5px;
+  border: 2px solid rgba(79, 195, 247, 0.4);
+  z-index: 1;
+  pointer-events: none;
+  animation: speed-aura-rotate 3s linear infinite;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(79, 195, 247, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(79, 195, 247, 0.1) 0%, transparent 50%);
+}
+
+@keyframes speed-aura-rotate {
+  0% { 
+    box-shadow: 
+      inset 0 0 15px rgba(79, 195, 247, 0.2),
+      0 0 10px rgba(79, 195, 247, 0.15);
+  }
+  50% { 
+    box-shadow: 
+      inset 0 0 25px rgba(79, 195, 247, 0.3),
+      0 0 20px rgba(79, 195, 247, 0.25);
+  }
+  100% { 
+    box-shadow: 
+      inset 0 0 15px rgba(79, 195, 247, 0.2),
+      0 0 10px rgba(79, 195, 247, 0.15);
+  }
+}
+
+/* ─── Regen Flash Effect ─── */
+.fight-sprite--regen-flash {
+  animation: regen-flash-anim 0.8s ease-out !important;
+}
+
+@keyframes regen-flash-anim {
+  0% { 
+    box-shadow: 0 0 0 rgba(102, 187, 106, 0);
+    border-color: var(--border);
+  }
+  30% { 
+    box-shadow: 0 0 40px rgba(102, 187, 106, 0.6), inset 0 0 20px rgba(102, 187, 106, 0.3);
+    border-color: #66bb6a;
+  }
+  100% { 
+    box-shadow: 0 0 0 rgba(102, 187, 106, 0);
+    border-color: var(--border);
+  }
+}
+

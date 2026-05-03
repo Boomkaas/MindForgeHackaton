@@ -2,163 +2,157 @@
   {
     "world": "English",
     "biome": "Grammar Groves",
-    "name": "Parts of Speech Hollow",
+    "name": "Word Hollow",
     "description": "A sheltered hollow where nouns, verbs, adjectives, and adverbs take physical form and must be correctly identified to pass."
   },
   {
     "world": "History",
     "biome": "Ancient Empires",
-    "name": "Pharaoh's Archive",
+    "name": "Pharaoh's Tomb",
     "description": "A vast underground archive beneath the great pyramids, sealed with riddles about ancient Egyptian civilization."
   },
   {
     "world": "Calculus",
     "biome": "Limits",
-    "name": "Introduction & Basic Properties",
+    "name": "Limit Basics",
     "description": "The gateway dungeon: understand what it means for a function to approach a value and master the limit laws."
   },
   {
     "world": "Calculus",
     "biome": "Limits",
-    "name": "Remarkable Limits",
+    "name": "Iconic Limits",
     "description": "The legendary dungeon of the two remarkable limits that unlock every advanced technique in analysis."
   },
   {
     "world": "Calculus",
     "biome": "Limits",
-    "name": "Continuity & Asymptotes",
+    "name": "Boundless Walls",
     "description": "Explore where functions break, bounce back, and stretch toward infinity along forbidden walls."
   },
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "name": "Definition & Basic Rules",
+    "name": "Deriv. Rules",
     "description": "Learn the limit definition of the derivative and master the power, sum, product, and quotient rules."
   },
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "name": "Chain Rule & Implicit Differentiation",
+    "name": "Deep Rules",
     "description": "Conquer composite functions and equations where y cannot be isolated explicitly."
   },
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "name": "L'Hopital's Rule",
+    "name": "Duelist Rule",
     "description": "Resolve indeterminate forms by differentiating numerator and denominator in a climactic duel."
   },
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "name": "Applications of Derivatives",
+    "name": "Analyst Peak",
     "description": "Find maxima, minima, inflection points, and sketch the full story of a function's behavior."
   },
   {
     "world": "Calculus",
     "biome": "Integrals",
-    "name": "Indefinite Integrals & Substitution",
-    "description": "Discover the family of antiderivatives and learn to unravel the chain rule using u-substitution."
-  },
-  {
-    "world": "Calculus",
-    "biome": "Integrals",
-    "name": "Definite Integrals & Integration by Parts",
+    "name": "Area Arts",
     "description": "Compute the exact area under curves and master the art of integrating products."
   },
   {
     "world": "Calculus",
     "biome": "Integrals",
-    "name": "Improper Integrals (Type 1 & 2)",
+    "name": "Unbound Areas",
     "description": "Venture into infinity and unbounded functions to see if their enclosed areas converge."
   },
   {
     "world": "Calculus",
     "biome": "Series",
-    "name": "Number Series & Basic Convergence",
+    "name": "Sum Theory",
     "description": "Examine infinite sums of numbers, geometric progressions, and telescoping sequences."
   },
   {
     "world": "Calculus",
     "biome": "Series",
-    "name": "Convergence Tests",
+    "name": "The Gauntlet",
     "description": "A gauntlet of tests: Ratio, Root, Integral, and Comparison to determine convergence."
   },
   {
     "world": "Calculus",
     "biome": "Series",
-    "name": "Power Series, Taylor & Maclaurin Series",
+    "name": "Infinite Poly",
     "description": "Represent complex functions as infinite polynomials and discover their radii of convergence."
   },
   {
     "world": "Calculus",
     "biome": "Series",
-    "name": "Functional Sequences & Series",
+    "name": "Limit Funct",
     "description": "Explore pointwise and uniform convergence of sequences and series of functions."
   },
   {
     "world": "Calculus",
     "biome": "Multivariable Calculus",
-    "name": "Partial Derivatives",
+    "name": "Multi Deriv",
     "description": "Differentiate functions of multiple variables with respect to one variable at a time."
   },
   {
     "world": "Calculus",
     "biome": "Multivariable Calculus",
-    "name": "Multiple Integrals",
+    "name": "Hypervolumes",
     "description": "Calculate volumes and higher-dimensional hypervolumes using double and triple integration."
   },
   {
     "world": "English",
     "biome": "Classic Literature",
-    "name": "Shakespearean Tragedies",
+    "name": "Bard's Gloom",
     "description": "Analyze the themes, characters, and iambic pentameter of the Bard's darkest works."
   },
   {
     "world": "History",
     "biome": "Modern Era",
-    "name": "The Industrial Revolution",
+    "name": "Steel Age",
     "description": "Navigate the societal, economic, and technological upheavals that birthed the modern world."
   },
   {
     "world": "History",
     "biome": "Modern Era",
-    "name": "World War I Trenches",
+    "name": "Great War",
     "description": "Navigate the complex political alliances and technological shifts of the Great War."
   },
   {
     "world": "English",
     "biome": "Classic Literature",
-    "name": "Victorian Novels",
+    "name": "Social Sagas",
     "description": "Explore the social critiques and intricate plots of 19th-century British literature."
   },
   {
     "world": "History",
     "biome": "Ancient Empires",
-    "name": "Roman Colosseum",
+    "name": "Gladiator Hub",
     "description": "Gladiatorial arena of facts where the rise and fall of Rome are debated."
   },
   {
     "world": "English",
     "biome": "Grammar Groves",
-    "name": "The Syntax Swamp",
+    "name": "Syntax Mire",
     "description": "A dense swamp where dangling modifiers and run-on sentences lurk."
   },
   {
     "world": "English",
     "biome": "Grammar Groves",
-    "name": "The Idiom Isles",
+    "name": "Idiom Reef",
     "description": "Tropical islands where metaphors and phrasal verbs rule the waves."
   },
   {
     "world": "History",
     "biome": "Modern Era",
-    "name": "Iron Curtain Vault",
+    "name": "Cold Bunker",
     "description": "A high-security bunker containing the secrets and tensions of the Cold War era."
   },
   {
     "world": "History",
     "biome": "Modern Era",
-    "name": "Revolutionary Roads",
+    "name": "Rebel Path",
     "description": "Follow the path of revolutions that changed the course of history."
   }
 ]

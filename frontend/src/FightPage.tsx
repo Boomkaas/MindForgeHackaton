@@ -767,7 +767,7 @@ export default function FightPage({
             </div>
             <div className="fight-enemy-count-label">
               {isInfinite ? (
-                <>Enemies Slain: <span className="gold-text">{totalRounds - (phase === 'wrong' ? 1 : 0)}</span></>
+                <>Slay Count: <span className="gold-text">{totalRounds - (phase === 'wrong' ? 1 : 0)}</span></>
               ) : (
                 <>Enemies: <span className="gold-text">{enemiesLeft} / {totalEnemies}</span></>
               )}
@@ -831,7 +831,7 @@ export default function FightPage({
               <div className="fight-question">
                 <span className="fight-question__num">
                   {isInfinite ? (
-                    <>Endless Challenge — Wave {totalRounds + 1}</>
+                    <>∞ Infinite Wave {totalRounds + 1}</>
                   ) : (
                     <>Enemy {totalEnemies - enemiesLeft + 1} of {totalEnemies}</>
                   )}

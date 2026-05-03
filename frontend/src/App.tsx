@@ -90,10 +90,10 @@ export function resetStats() {
 
 const BIOME_COORDINATES: Record<number, {x: number, y: number}[]> = {
   0: [{x: 10, y: 35}, {x: 25, y: 45}, {x: 12, y: 55}, {x: 20, y: 62}], // Forest
-  1: [{x: 40, y: 15}, {x: 48, y: 25}, {x: 25, y: 25}],               // Desert
+  1: [{x: 32, y: 35}, {x: 48, y: 25}, {x: 40, y: 22}, {x: 60, y: 40}],  // Desert / History / Derivs
   2: [{x: 12, y: 12}, {x: 25, y: 12}],                               // Ice
   3: [{x: 75, y: 32}, {x: 88, y: 35}, {x: 75, y: 60}, {x: 88, y: 70}], // Right Landmass
-  4: [{x: 42, y: 38}, {x: 50, y: 42}, {x: 42, y: 60}, {x: 38, y: 75}, {x: 58, y: 68}, {x: 55, y: 82}], // Plains
+  4: [{x: 32, y: 72}, {x: 44, y: 68}, {x: 42, y: 60}, {x: 38, y: 75}, {x: 58, y: 68}, {x: 55, y: 82}], // Plains
   5: [{x: 52, y: 12}, {x: 12, y: 92}]                                // Islands
 };
 

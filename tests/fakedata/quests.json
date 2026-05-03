@@ -2,7 +2,7 @@
   {
     "world": "English",
     "biome": "Grammar Groves",
-    "dungeon": "Parts of Speech Hollow",
+    "dungeon": "Word Hollow",
     "name": "Noun Hunter",
     "description": "Identify and classify nouns in a series of enchanted sentences to unlock the path forward.",
     "difficulty": 1,
@@ -11,7 +11,7 @@
   {
     "world": "English",
     "biome": "Grammar Groves",
-    "dungeon": "Parts of Speech Hollow",
+    "dungeon": "Word Hollow",
     "name": "Verb Vanquisher",
     "description": "Choose the correct verb tense and form to dispel the grammar curses blocking the grove's exit.",
     "difficulty": 2,
@@ -20,7 +20,7 @@
   {
     "world": "History",
     "biome": "Ancient Empires",
-    "dungeon": "Pharaoh's Archive",
+    "dungeon": "Pharaoh's Tomb",
     "name": "Secrets of the Nile",
     "description": "Answer questions about ancient Egyptian civilization and geography to unseal the archive's inner chambers.",
     "difficulty": 2,
@@ -29,7 +29,7 @@
   {
     "world": "History",
     "biome": "Ancient Empires",
-    "dungeon": "Pharaoh's Archive",
+    "dungeon": "Pharaoh's Tomb",
     "name": "Builder of Pyramids",
     "description": "Demonstrate knowledge of pharaonic dynasties and pyramid construction to claim the archive's grand prize.",
     "difficulty": 3,
@@ -38,7 +38,7 @@
   {
     "world": "Calculus",
     "biome": "Limits",
-    "dungeon": "Introduction & Basic Properties",
+    "dungeon": "Limit Basics",
     "name": "The Limit Gateway",
     "description": "Evaluate limits using direct substitution, factoring, and the fundamental limit laws.",
     "difficulty": 1,
@@ -47,7 +47,7 @@
   {
     "world": "Calculus",
     "biome": "Limits",
-    "dungeon": "Introduction & Basic Properties",
+    "dungeon": "Limit Basics",
     "name": "Algebraic Manipulation",
     "description": "Resolve 0/0 indeterminate forms by factoring, rationalization, and conjugate multiplication.",
     "difficulty": 2,
@@ -56,7 +56,7 @@
   {
     "world": "Calculus",
     "biome": "Limits",
-    "dungeon": "Remarkable Limits",
+    "dungeon": "Iconic Limits",
     "name": "The First Remarkable Limit",
     "description": "Master the limit $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$ and its algebraic variations.",
     "difficulty": 2,
@@ -65,7 +65,7 @@
   {
     "world": "Calculus",
     "biome": "Limits",
-    "dungeon": "Remarkable Limits",
+    "dungeon": "Iconic Limits",
     "name": "The Second Remarkable Limit",
     "description": "Conquer the limit $\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = e$ and its disguised forms.",
     "difficulty": 3,
@@ -74,7 +74,7 @@
   {
     "world": "Calculus",
     "biome": "Limits",
-    "dungeon": "Continuity & Asymptotes",
+    "dungeon": "Boundless Walls",
     "name": "Continuity Checker",
     "description": "Determine continuity of piecewise functions and find parameter values that restore continuity.",
     "difficulty": 2,
@@ -83,7 +83,7 @@
   {
     "world": "Calculus",
     "biome": "Limits",
-    "dungeon": "Continuity & Asymptotes",
+    "dungeon": "Boundless Walls",
     "name": "Asymptote Explorer",
     "description": "Find all vertical, horizontal, and oblique asymptotes of rational functions.",
     "difficulty": 3,
@@ -92,7 +92,7 @@
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "dungeon": "Definition & Basic Rules",
+    "dungeon": "Deriv. Rules",
     "name": "The Derivative Definition",
     "description": "Compute derivatives from first principles using the limit definition $f'(x) = \\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}$.",
     "difficulty": 2,
@@ -101,7 +101,7 @@
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "dungeon": "Definition & Basic Rules",
+    "dungeon": "Deriv. Rules",
     "name": "Power and Trig Rules",
     "description": "Apply the power, product, quotient, and standard trigonometric differentiation rules.",
     "difficulty": 2,
@@ -110,7 +110,7 @@
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "dungeon": "Chain Rule & Implicit Differentiation",
+    "dungeon": "Deep Rules",
     "name": "Composite Conqueror",
     "description": "Apply the chain rule to differentiate composite functions of increasing complexity.",
     "difficulty": 3,
@@ -119,7 +119,7 @@
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "dungeon": "Chain Rule & Implicit Differentiation",
+    "dungeon": "Deep Rules",
     "name": "Implicit Secrets",
     "description": "Find dy/dx for equations where y cannot be isolated using implicit differentiation.",
     "difficulty": 4,
@@ -128,7 +128,7 @@
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "dungeon": "L'Hopital's Rule",
+    "dungeon": "Duelist Rule",
     "name": "Zero Over Zero",
     "description": "Resolve 0/0 indeterminate forms by applying L'Hopital's Rule iteratively.",
     "difficulty": 3,
@@ -137,7 +137,7 @@
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "dungeon": "L'Hopital's Rule",
+    "dungeon": "Duelist Rule",
     "name": "Infinity Showdown",
     "description": "Handle infinity/infinity and exponential indeterminate forms using L'Hopital's Rule.",
     "difficulty": 4,
@@ -146,7 +146,7 @@
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "dungeon": "Applications of Derivatives",
+    "dungeon": "Analyst Peak",
     "name": "Extrema Explorer",
     "description": "Find critical points, classify local extrema, and determine absolute extrema on closed intervals.",
     "difficulty": 3,
@@ -155,7 +155,7 @@
   {
     "world": "Calculus",
     "biome": "Derivatives",
-    "dungeon": "Applications of Derivatives",
+    "dungeon": "Analyst Peak",
     "name": "Curve Sketcher",
     "description": "Use first and second derivatives to fully analyze and sketch the graph of a function, identifying all key features.",
     "difficulty": 4,
@@ -164,25 +164,7 @@
   {
     "world": "Calculus",
     "biome": "Integrals",
-    "dungeon": "Indefinite Integrals & Substitution",
-    "name": "Antiderivative Awakening",
-    "description": "Master the basic power and exponential rules to reverse differentiation.",
-    "difficulty": 2,
-    "enemies": 5
-  },
-  {
-    "world": "Calculus",
-    "biome": "Integrals",
-    "dungeon": "Indefinite Integrals & Substitution",
-    "name": "The Substitution Method",
-    "description": "Undo the chain rule by strategically substituting variables to simplify integrals.",
-    "difficulty": 3,
-    "enemies": 7
-  },
-  {
-    "world": "Calculus",
-    "biome": "Integrals",
-    "dungeon": "Definite Integrals & Integration by Parts",
+    "dungeon": "Area Arts",
     "name": "Area Under the Curve",
     "description": "Apply the Fundamental Theorem of Calculus to evaluate exact areas over intervals.",
     "difficulty": 2,
@@ -191,7 +173,7 @@
   {
     "world": "Calculus",
     "biome": "Integrals",
-    "dungeon": "Definite Integrals & Integration by Parts",
+    "dungeon": "Area Arts",
     "name": "Integration by Parts",
     "description": "Use the product rule in reverse to conquer integrals of multiplied functions.",
     "difficulty": 4,
@@ -200,7 +182,7 @@
   {
     "world": "Calculus",
     "biome": "Integrals",
-    "dungeon": "Improper Integrals (Type 1 & 2)",
+    "dungeon": "Unbound Areas",
     "name": "Infinite Horizons",
     "description": "Evaluate integrals where the limits stretch to positive or negative infinity.",
     "difficulty": 4,
@@ -209,7 +191,7 @@
   {
     "world": "Calculus",
     "biome": "Integrals",
-    "dungeon": "Improper Integrals (Type 1 & 2)",
+    "dungeon": "Unbound Areas",
     "name": "Infinite Asymptotes",
     "description": "Determine convergence for functions that shoot to infinity within the integration interval.",
     "difficulty": 5,
@@ -218,7 +200,7 @@
   {
     "world": "Calculus",
     "biome": "Series",
-    "dungeon": "Number Series & Basic Convergence",
+    "dungeon": "Sum Theory",
     "name": "Summing the Infinite",
     "description": "Explore the behavior of infinite sequences and identify basic divergence criteria.",
     "difficulty": 2,
@@ -227,7 +209,7 @@
   {
     "world": "Calculus",
     "biome": "Series",
-    "dungeon": "Number Series & Basic Convergence",
+    "dungeon": "Sum Theory",
     "name": "Geometric and Telescoping",
     "description": "Find exact sums for convergent geometric series and telescoping sequences.",
     "difficulty": 3,
@@ -236,7 +218,7 @@
   {
     "world": "Calculus",
     "biome": "Series",
-    "dungeon": "Convergence Tests",
+    "dungeon": "The Gauntlet",
     "name": "The Ratio Test",
     "description": "Apply the mighty ratio test to determine absolute convergence of series with factorials and exponentials.",
     "difficulty": 4,
@@ -245,7 +227,7 @@
   {
     "world": "Calculus",
     "biome": "Series",
-    "dungeon": "Convergence Tests",
+    "dungeon": "The Gauntlet",
     "name": "The Integral Test",
     "description": "Draw parallels between improper integrals and series convergence to test tricky summations.",
     "difficulty": 4,
@@ -254,7 +236,7 @@
   {
     "world": "Calculus",
     "biome": "Series",
-    "dungeon": "Power Series, Taylor & Maclaurin Series",
+    "dungeon": "Infinite Poly",
     "name": "Radius of Convergence",
     "description": "Find the interval where a power series safely converges to a valid function.",
     "difficulty": 4,
@@ -263,7 +245,7 @@
   {
     "world": "Calculus",
     "biome": "Series",
-    "dungeon": "Power Series, Taylor & Maclaurin Series",
+    "dungeon": "Infinite Poly",
     "name": "Taylor Polynomials",
     "description": "Approximate transcendental functions using infinite polynomial expansions centered at specific points.",
     "difficulty": 5,
@@ -272,7 +254,7 @@
   {
     "world": "Calculus",
     "biome": "Series",
-    "dungeon": "Functional Sequences & Series",
+    "dungeon": "Limit Funct",
     "name": "Pointwise vs Uniform Convergence",
     "description": "Differentiate between sequence convergence at specific points versus entire intervals.",
     "difficulty": 4,
@@ -281,7 +263,7 @@
   {
     "world": "Calculus",
     "biome": "Series",
-    "dungeon": "Functional Sequences & Series",
+    "dungeon": "Limit Funct",
     "name": "Weierstrass M-Test",
     "description": "Prove uniform convergence of functional series using bounding constant sequences.",
     "difficulty": 5,
@@ -290,7 +272,7 @@
   {
     "world": "Calculus",
     "biome": "Multivariable Calculus",
-    "dungeon": "Partial Derivatives",
+    "dungeon": "Multi Deriv",
     "name": "The Gradient Vector",
     "description": "Master the art of deriving functions with respect to x, y, and z separately.",
     "difficulty": 3,
@@ -299,7 +281,7 @@
   {
     "world": "Calculus",
     "biome": "Multivariable Calculus",
-    "dungeon": "Partial Derivatives",
+    "dungeon": "Multi Deriv",
     "name": "Directional Derivatives",
     "description": "Find the slope of a surface in any arbitrary direction using gradients and dot products.",
     "difficulty": 4,
@@ -308,7 +290,7 @@
   {
     "world": "Calculus",
     "biome": "Multivariable Calculus",
-    "dungeon": "Multiple Integrals",
+    "dungeon": "Hypervolumes",
     "name": "Double Integrals over Rectangles",
     "description": "Calculate the volume under a 3D surface over a rectangular region.",
     "difficulty": 4,
@@ -317,7 +299,7 @@
   {
     "world": "Calculus",
     "biome": "Multivariable Calculus",
-    "dungeon": "Multiple Integrals",
+    "dungeon": "Hypervolumes",
     "name": "Polar Coordinates Integration",
     "description": "Evaluate complex double integrals by switching from Cartesian to Polar coordinates.",
     "difficulty": 5,
@@ -326,7 +308,7 @@
   {
     "world": "English",
     "biome": "Classic Literature",
-    "dungeon": "Shakespearean Tragedies",
+    "dungeon": "Bard's Gloom",
     "name": "Hamlet's Soliloquy",
     "description": "To be or not to be: decipher the deep existential themes of Shakespeare's prince.",
     "difficulty": 3,
@@ -335,7 +317,7 @@
   {
     "world": "English",
     "biome": "Classic Literature",
-    "dungeon": "Shakespearean Tragedies",
+    "dungeon": "Bard's Gloom",
     "name": "Macbeth's Ambition",
     "description": "Explore the corrupting power of unchecked ambition through the Scottish Play.",
     "difficulty": 4,
@@ -344,7 +326,7 @@
   {
     "world": "History",
     "biome": "Modern Era",
-    "dungeon": "The Industrial Revolution",
+    "dungeon": "Steel Age",
     "name": "Steam and Steel",
     "description": "Trace the technological advancements that powered factories and locomotives.",
     "difficulty": 2,
@@ -353,7 +335,7 @@
   {
     "world": "History",
     "biome": "Modern Era",
-    "dungeon": "The Industrial Revolution",
+    "dungeon": "Steel Age",
     "name": "The Rise of Factories",
     "description": "Understand the societal shifts from agrarian living to urban industrial centers.",
     "difficulty": 3,
@@ -362,7 +344,7 @@
   {
     "world": "English",
     "biome": "Grammar Groves",
-    "dungeon": "Parts of Speech Hollow",
+    "dungeon": "Word Hollow",
     "name": "Adjective Adventure",
     "description": "Master the art of description by identifying and using adjectives to paint vivid mental pictures.",
     "difficulty": 1,
@@ -371,7 +353,7 @@
   {
     "world": "English",
     "biome": "Grammar Groves",
-    "dungeon": "Parts of Speech Hollow",
+    "dungeon": "Word Hollow",
     "name": "Adverb Ambush",
     "description": "Understand how adverbs modify verbs, adjectives, and other adverbs to add precision to sentences.",
     "difficulty": 2,
@@ -380,7 +362,7 @@
   {
     "world": "History",
     "biome": "Ancient Empires",
-    "dungeon": "Pharaoh's Archive",
+    "dungeon": "Pharaoh's Tomb",
     "name": "The Rosetta Stone",
     "description": "Discover the key to deciphering hieroglyphics and unlocking the lost history of ancient Egypt.",
     "difficulty": 3,
@@ -389,7 +371,7 @@
   {
     "world": "History",
     "biome": "Ancient Empires",
-    "dungeon": "Pharaoh's Archive",
+    "dungeon": "Pharaoh's Tomb",
     "name": "Gods of Egypt",
     "description": "Identify the powerful deities of the Egyptian pantheon and their roles in the afterlife.",
     "difficulty": 2,
@@ -398,7 +380,7 @@
   {
     "world": "Calculus",
     "biome": "Limits",
-    "dungeon": "Remarkable Limits",
+    "dungeon": "Iconic Limits",
     "name": "The Squeeze Theorem",
     "description": "Use the Squeeze (Sandwich) Theorem to find limits of functions trapped between two known bounds.",
     "difficulty": 2,
@@ -407,7 +389,7 @@
   {
     "world": "Calculus",
     "biome": "Multivariable Calculus",
-    "dungeon": "Partial Derivatives",
+    "dungeon": "Multi Deriv",
     "name": "Chain Rule in 3D",
     "description": "Extend the chain rule to functions of multiple variables to track rates of change along complex paths.",
     "difficulty": 4,
@@ -416,7 +398,7 @@
   {
     "world": "English",
     "biome": "Classic Literature",
-    "dungeon": "Shakespearean Tragedies",
+    "dungeon": "Bard's Gloom",
     "name": "Othello's Jealousy",
     "description": "Analyze the tragic downfall of the Moor of Venice and the manipulative schemes of Iago.",
     "difficulty": 4,
@@ -425,7 +407,7 @@
   {
     "world": "History",
     "biome": "Modern Era",
-    "dungeon": "The Industrial Revolution",
+    "dungeon": "Steel Age",
     "name": "Child Labor Laws",
     "description": "Explore the dark side of industrialization and the long struggle for labor rights and protections.",
     "difficulty": 3,
@@ -434,7 +416,7 @@
   {
     "world": "History",
     "biome": "Modern Era",
-    "dungeon": "World War I Trenches",
+    "dungeon": "Great War",
     "name": "The Spark of War",
     "description": "Identify the immediate causes and declarations of war in 1914.",
     "difficulty": 3,
@@ -443,7 +425,7 @@
   {
     "world": "English",
     "biome": "Classic Literature",
-    "dungeon": "Victorian Novels",
+    "dungeon": "Social Sagas",
     "name": "Dickensian Orphans",
     "description": "Analyze the themes of poverty and social class in Charles Dickens's works.",
     "difficulty": 3,
@@ -452,7 +434,7 @@
   {
     "world": "History",
     "biome": "Ancient Empires",
-    "dungeon": "Roman Colosseum",
+    "dungeon": "Gladiator Hub",
     "name": "The Punic Wars",
     "description": "Battle through questions about Rome vs Carthage.",
     "difficulty": 3,
@@ -461,7 +443,7 @@
   {
     "world": "History",
     "biome": "Ancient Empires",
-    "dungeon": "Roman Colosseum",
+    "dungeon": "Gladiator Hub",
     "name": "Julius Caesar's Fall",
     "description": "Navigate the political treacherous waters of late Republic Rome.",
     "difficulty": 4,
@@ -470,7 +452,7 @@
   {
     "world": "English",
     "biome": "Grammar Groves",
-    "dungeon": "The Syntax Swamp",
+    "dungeon": "Syntax Mire",
     "name": "Punctuation Perils",
     "description": "Fix comma splices and misplaced apostrophes.",
     "difficulty": 2,
@@ -479,7 +461,7 @@
   {
     "world": "English",
     "biome": "Grammar Groves",
-    "dungeon": "The Idiom Isles",
+    "dungeon": "Idiom Reef",
     "name": "Phrasal Verb Voyage",
     "description": "Navigate the tricky waters of phrasal verbs and their many meanings.",
     "difficulty": 3,
@@ -488,7 +470,7 @@
   {
     "world": "History",
     "biome": "Modern Era",
-    "dungeon": "Iron Curtain Vault",
+    "dungeon": "Cold Bunker",
     "name": "Cold War Tensions",
     "description": "Navigate the delicate diplomacy and proxy wars of the 20th century.",
     "difficulty": 4,
@@ -497,7 +479,7 @@
   {
     "world": "History",
     "biome": "Modern Era",
-    "dungeon": "Revolutionary Roads",
+    "dungeon": "Rebel Path",
     "name": "The French Revolution",
     "description": "Experience the rise and fall of the First Republic and the Reign of Terror.",
     "difficulty": 4,
@@ -506,7 +488,7 @@
   {
     "world": "English",
     "biome": "Classic Literature",
-    "dungeon": "Victorian Novels",
+    "dungeon": "Social Sagas",
     "name": "Sherlock's Deduction",
     "description": "Use logic and literary analysis to solve mysteries with Arthur Conan Doyle.",
     "difficulty": 4,
