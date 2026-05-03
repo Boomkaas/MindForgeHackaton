@@ -142,5 +142,23 @@
     "biome": "Grammar Groves",
     "name": "The Syntax Swamp",
     "description": "A dense swamp where dangling modifiers and run-on sentences lurk."
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "name": "The Idiom Isles",
+    "description": "Tropical islands where metaphors and phrasal verbs rule the waves."
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "name": "Iron Curtain Vault",
+    "description": "A high-security bunker containing the secrets and tensions of the Cold War era."
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "name": "Revolutionary Roads",
+    "description": "Follow the path of revolutions that changed the course of history."
   }
 ]

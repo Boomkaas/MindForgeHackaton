@@ -4984,4 +4984,247 @@
       "The sun is high, so put on some sunblock."
     ]
   }
+,  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "dungeon": "The Idiom Isles",
+    "quest": "Phrasal Verb Voyage",
+    "question": "What does it mean to 'give up'?",
+    "answer": "to stop trying",
+    "options": ["to donate", "to stop trying", "to rise", "to lift something"]
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "dungeon": "The Idiom Isles",
+    "quest": "Phrasal Verb Voyage",
+    "question": "Choose the correct phrasal verb: 'I need to ___ my homework before I can play.'",
+    "answer": "finish up",
+    "options": ["finish up", "give in", "look after", "run out"]
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "dungeon": "The Idiom Isles",
+    "quest": "Phrasal Verb Voyage",
+    "question": "What does 'break down' mean when referring to a car?",
+    "answer": "to stop working",
+    "options": ["to explode", "to stop working", "to go faster", "to change color"]
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "dungeon": "The Idiom Isles",
+    "quest": "Phrasal Verb Voyage",
+    "question": "What is the meaning of 'call off'?",
+    "answer": "to cancel",
+    "options": ["to shout", "to call someone", "to cancel", "to postpone"]
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "dungeon": "The Idiom Isles",
+    "quest": "Phrasal Verb Voyage",
+    "question": "If you 'look up' a word, what are you doing?",
+    "answer": "searching for its meaning",
+    "options": ["staring at the ceiling", "searching for its meaning", "writing it down", "ignoring it"]
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "dungeon": "The Syntax Swamp",
+    "quest": "Punctuation Perils",
+    "question": "Which sentence is correctly punctuated?",
+    "answer": "Its fur is soft.",
+    "options": ["It's fur is soft.", "Its fur is soft.", "Its' fur is soft.", "Its furs' is soft."]
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "dungeon": "The Syntax Swamp",
+    "quest": "Punctuation Perils",
+    "question": "Identify the correctly punctuated sentence.",
+    "answer": "I like apples, oranges, and bananas.",
+    "options": ["I like apples oranges and bananas.", "I like apples, oranges and, bananas.", "I like apples, oranges, and bananas.", "I like apples; oranges; and bananas."]
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Iron Curtain Vault",
+    "quest": "Cold War Tensions",
+    "question": "Which two ideologies were at the center of the Cold War?",
+    "answer": "Capitalism and Communism",
+    "options": ["Fascism and Democracy", "Capitalism and Communism", "Monarchy and Socialism", "Anarchism and Feudalism"]
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Iron Curtain Vault",
+    "quest": "Cold War Tensions",
+    "question": "The 'Iron Curtain' was a symbolic barrier dividing which continent?",
+    "answer": "Europe",
+    "options": ["Asia", "Europe", "North America", "Africa"]
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Iron Curtain Vault",
+    "quest": "Cold War Tensions",
+    "question": "What was the main purpose of the Berlin Wall?",
+    "answer": "To prevent East Berliners from fleeing to the West",
+    "options": ["To keep tourists out", "To prevent East Berliners from fleeing to the West", "To mark the center of the city", "To protect against invasion"]
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Revolutionary Roads",
+    "quest": "The French Revolution",
+    "question": "What was the primary cause of the French Revolution?",
+    "answer": "Social inequality and economic crisis",
+    "options": ["Religious freedom", "Social inequality and economic crisis", "Invasion by Britain", "Discovery of the New World"]
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Revolutionary Roads",
+    "quest": "The French Revolution",
+    "question": "Who was the King of France at the start of the Revolution?",
+    "answer": "Louis XVI",
+    "options": ["Louis XIV", "Louis XV", "Louis XVI", "Napoleon I"]
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Revolutionary Roads",
+    "quest": "The French Revolution",
+    "question": "What was the 'Reign of Terror'?",
+    "answer": "A period of mass executions by the guillotine",
+    "options": ["A war against England", "A period of mass executions by the guillotine", "The coronation of Napoleon", "The famine in Paris"]
+  },
+  {
+    "world": "History",
+    "biome": "Ancient Empires",
+    "dungeon": "Roman Colosseum",
+    "quest": "The Punic Wars",
+    "question": "Who was the famous Carthaginian general who crossed the Alps with elephants?",
+    "answer": "Hannibal",
+    "options": ["Scipio", "Hannibal", "Julius Caesar", "Hamilcar"]
+  },
+  {
+    "world": "History",
+    "biome": "Ancient Empires",
+    "dungeon": "Roman Colosseum",
+    "quest": "The Punic Wars",
+    "question": "Which city-state was Rome's primary rival in the Punic Wars?",
+    "answer": "Carthage",
+    "options": ["Sparta", "Athens", "Carthage", "Alexandria"]
+  }
+,  {
+    "world": "History",
+    "biome": "Ancient Empires",
+    "dungeon": "Roman Colosseum",
+    "quest": "Julius Caesar's Fall",
+    "question": "In what year was Julius Caesar assassinated?",
+    "answer": "44 BC",
+    "options": ["100 BC", "44 BC", "27 BC", "14 AD"]
+  },
+  {
+    "world": "History",
+    "biome": "Ancient Empires",
+    "dungeon": "Roman Colosseum",
+    "quest": "Julius Caesar's Fall",
+    "question": "What does the phrase 'Et tu, Brute?' imply?",
+    "answer": "Betrayal by a friend",
+    "options": ["A greeting", "Betrayal by a friend", "A surrender", "Victory"]
+  },
+  {
+    "world": "English",
+    "biome": "Classic Literature",
+    "dungeon": "Victorian Novels",
+    "quest": "Sherlock's Deduction",
+    "question": "What is the name of Sherlock Holmes's loyal companion?",
+    "answer": "Dr. John Watson",
+    "options": ["Professor Moriarty", "Dr. John Watson", "Inspector Lestrade", "Mycroft Holmes"]
+  },
+  {
+    "world": "English",
+    "biome": "Classic Literature",
+    "dungeon": "Victorian Novels",
+    "quest": "Sherlock's Deduction",
+    "question": "Where does Sherlock Holmes reside?",
+    "answer": "221B Baker Street",
+    "options": ["10 Downing Street", "221B Baker Street", "Buckingham Palace", "Fleet Street"]
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "dungeon": "The Idiom Isles",
+    "quest": "Phrasal Verb Voyage",
+    "question": "What does 'get along' mean?",
+    "answer": "to have a good relationship",
+    "options": ["to travel far", "to have a good relationship", "to be late", "to sleep"]
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "dungeon": "The Idiom Isles",
+    "quest": "Phrasal Verb Voyage",
+    "question": "What is the meaning of 'take off' when talking about a plane?",
+    "answer": "to leave the ground",
+    "options": ["to land", "to leave the ground", "to refuel", "to crash"]
+  },
+  {
+    "world": "English",
+    "biome": "Grammar Groves",
+    "dungeon": "The Idiom Isles",
+    "quest": "Phrasal Verb Voyage",
+    "question": "If you 'run into' someone, you:",
+    "answer": "meet them by chance",
+    "options": ["hit them with a car", "meet them by chance", "race them", "ignore them"]
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Iron Curtain Vault",
+    "quest": "Cold War Tensions",
+    "question": "Which event brought the world closest to nuclear war in 1962?",
+    "answer": "The Cuban Missile Crisis",
+    "options": ["The Korean War", "The Vietnam War", "The Cuban Missile Crisis", "The Space Race"]
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Iron Curtain Vault",
+    "quest": "Cold War Tensions",
+    "question": "Who was the leader of the Soviet Union when the Berlin Wall fell?",
+    "answer": "Mikhail Gorbachev",
+    "options": ["Joseph Stalin", "Nikita Khrushchev", "Leonid Brezhnev", "Mikhail Gorbachev"]
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Iron Curtain Vault",
+    "quest": "Cold War Tensions",
+    "question": "The military alliance formed by Western nations in 1949 is known as:",
+    "answer": "NATO",
+    "options": ["The Warsaw Pact", "The UN", "NATO", "The EU"]
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Revolutionary Roads",
+    "quest": "The French Revolution",
+    "question": "What was the 'Bastille'?",
+    "answer": "A royal fortress and prison",
+    "options": ["A palace", "A royal fortress and prison", "A church", "A marketplace"]
+  },
+  {
+    "world": "History",
+    "biome": "Modern Era",
+    "dungeon": "Revolutionary Roads",
+    "quest": "The French Revolution",
+    "question": "What document defined the individual and collective rights of all the estates of the realm as universal?",
+    "answer": "Declaration of the Rights of Man and of the Citizen",
+    "options": ["The Magna Carta", "Declaration of the Rights of Man and of the Citizen", "The Constitution of 1791", "The Napoleonic Code"]
+  }
 ]

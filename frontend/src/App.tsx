@@ -2,8 +2,8 @@
 
 import { useEffect, useState, useCallback } from 'react'
 import {
-  fetchWorlds, fetchBiomes, fetchDungeons, fetchQuests, fetchRandomTask,
-  type Biome, type Dungeon, type Quest, type Task, type World,
+  fetchWorlds, fetchBiomes, fetchDungeons, fetchQuests, fetchRandomTask, fetchTheories,
+  type Biome, type Dungeon, type Quest, type Task, type World, type Theory,
 } from './api'
 import MapView from './MapView'
 import QuestPanel from './QuestPanel'
@@ -247,7 +247,11 @@ function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange }: Wor
           aria-label="View statistics"
           id="sidebar-stats-btn"
         >
-          📊
+          <img 
+            src="/stats_icon_fantasy_1777770586704.png" 
+            alt="Statistics" 
+            style={{ width: '28px', height: '28px', objectFit: 'contain', filter: activeTab === 'stats' ? 'none' : 'grayscale(1) brightness(1.5) contrast(1.2)' }}
+          />
         </button>
         <div className="world-sidebar__tooltip">
           <strong>Statistics</strong>
@@ -274,6 +278,9 @@ export default function App() {
   const [loading, setLoading]         = useState(true)
   const [error, setError]             = useState<string | null>(null)
   const [fightQuest, setFightQuest]   = useState<QuestWithTask | null>(null)
+  const [theories, setTheories]       = useState<Theory[]>([])
+  const [showTheory, setShowTheory]   = useState(false)
+  const [theoryLoading, setTheoryLoading] = useState(false)
 
   // ── Stats ─────────────────────────────────────────────────────────────────
   const [stats, setStats] = useState<SessionStats>(loadStats)
@@ -460,6 +467,20 @@ export default function App() {
     }
   }, [selDungeon])
 
+  const handleOpenTheory = useCallback(async () => {
+    if (!world) return
+    setShowTheory(true)
+    setTheoryLoading(true)
+    try {
+      const data = await fetchTheories(world.id)
+      setTheories(data)
+    } catch (e) {
+      console.error(e)
+    } finally {
+      setTheoryLoading(false)
+    }
+  }, [world])
+
   if (!hasToken) {
     return <AuthPage onAuthSuccess={() => setHasToken(true)} />
   }
@@ -502,7 +523,10 @@ export default function App() {
               </div>
             )}
             {activeTab === 'stats' && (
-              <span className="topbar__world-name" style={{ color: 'var(--gold)' }}>📊 Statistics</span>
+              <span className="topbar__world-name" style={{ color: 'var(--gold)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <img src="/stats_icon_fantasy_1777770586704.png" alt="" style={{ width: '20px', height: '20px' }} />
+                Statistics
+              </span>
             )}
           </div>
         </header>
@@ -517,6 +541,7 @@ export default function App() {
                 gridMap={gridMap}
                 selectedDungeon={selDungeon}
                 onSelectDungeon={(d: DungeonWithContext | null) => setSelDungeon(d)}
+                onOpenTheory={handleOpenTheory}
               />
               <QuestPanel
                 dungeon={selDungeon}
@@ -567,6 +592,43 @@ export default function App() {
           }}
           onVictory={recordQuestComplete}
         />
+      )}
+
+      {/* ── Theory Overlay (Scroll Style) ────────────────────────────────────── */}
+      {showTheory && (
+        <div className="theory-overlay" onClick={() => setShowTheory(false)}>
+          <div className="theory-scroll" onClick={e => e.stopPropagation()}>
+            <div className="scroll-roller scroll-roller--top" />
+            
+            <div className="scroll-paper">
+              <button className="scroll-close" onClick={() => setShowTheory(false)}>✕</button>
+              
+              <header className="scroll-header">
+                <h2 className="scroll-title">Ancient Knowledge</h2>
+                <div className="scroll-divider" />
+              </header>
+
+              <div className="scroll-body">
+                {theoryLoading ? (
+                  <div className="scroll-loading">Unrolling scrolls...</div>
+                ) : theories.length === 0 ? (
+                  <div className="scroll-empty">This world's secrets are yet to be discovered.</div>
+                ) : (
+                  <div className="scroll-list">
+                    {theories.map(t => (
+                      <article key={t.id} className="scroll-item">
+                        <h3 className="scroll-item__title">{t.name}</h3>
+                        <div className="scroll-item__text">{t.theory}</div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="scroll-roller scroll-roller--bottom" />
+          </div>
+        </div>
       )}
     </div>
   )
