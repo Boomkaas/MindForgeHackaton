@@ -266,7 +266,7 @@ function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange, onOpe
 
 export default function App() {
   const [hasToken, setHasToken] = useState(() => !!sessionStorage.getItem('vk_token'))
-  const [username] = useState(() => sessionStorage.getItem('vk_username') || 'Adventurer')
+  const [username, setUsername] = useState(() => sessionStorage.getItem('vk_username') || 'Adventurer')
   const [activeTab, setActiveTab] = useState<'map' | 'stats'>('map')
   const [worlds, setWorlds]           = useState<World[]>([])
   const [world, setWorld]             = useState<World | null>(null)
@@ -454,18 +454,25 @@ export default function App() {
     async function boot() {
       try {
         const ws = await fetchWorlds()
-        if (!ws.length) throw new Error('No worlds found — run `make fakedata` first')
         setWorlds(ws)
-        const calculus = ws.find(w => w.name.toLowerCase().includes('calculus')) || ws[0]
-        await loadWorld(calculus)
+        if (ws.length > 0) {
+          const calculus = ws.find(w => w.name.toLowerCase().includes('calculus')) || ws[0]
+          await loadWorld(calculus)
+        } else {
+          // New user with no worlds — show world browser
+          setShowWorldBrowser(true)
+        }
       } catch (e: unknown) {
         setError(e instanceof Error ? e.message : String(e))
       } finally {
         setLoading(false)
       }
     }
-    boot()
-  }, [loadWorld])
+
+    if (hasToken) {
+      boot()
+    }
+  }, [loadWorld, hasToken])
 
   // ── Quests ────────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -518,7 +525,14 @@ export default function App() {
   }, [world])
 
   if (!hasToken) {
-    return <AuthPage onAuthSuccess={() => setHasToken(true)} />
+    return (
+      <AuthPage 
+        onAuthSuccess={() => {
+          setHasToken(true)
+          setUsername(sessionStorage.getItem('vk_username') || 'Adventurer')
+        }} 
+      />
+    )
   }
 
   if (loading) {
@@ -575,6 +589,17 @@ export default function App() {
                 style={{ imageRendering: 'pixelated' }}
               />
             </div>
+            <button 
+              className="topbar__logout-btn" 
+              onClick={() => {
+                sessionStorage.removeItem('vk_token');
+                sessionStorage.removeItem('vk_username');
+                setHasToken(false);
+              }}
+              title="Logout"
+            >
+              🚪
+            </button>
           </div>
         </div>
       </header>

@@ -88,20 +88,10 @@ export async function registerUser(username: string, email: string, password: st
 }
 
 // ── Internal token retrieval (falls back to sessionStorage) ───────────────
-const DEMO_USER = { username: 'hero_alice', password: 'password123' }
-
 async function getToken(): Promise<string> {
   const cached = sessionStorage.getItem('vk_token')
   if (cached) return cached
-  const res = await fetch(`${BASE}/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(DEMO_USER),
-  })
-  if (!res.ok) throw new Error('Auto-login failed — run `make fakedata` first')
-  const { token } = await res.json()
-  sessionStorage.setItem('vk_token', token)
-  return token
+  throw new Error('No authentication token found. Please log in.')
 }
 
 async function apiFetch<T>(path: string, retry = true): Promise<T> {
@@ -116,12 +106,6 @@ async function apiFetch<T>(path: string, retry = true): Promise<T> {
   }
   if (!res.ok) throw new Error(`GET ${path} → ${res.status}`)
   const data = await res.json()
-  
-  // Ghost token check: if DB was wiped by fakedata, our token is valid but we have 0 worlds.
-  if (path === '/worlds' && Array.isArray(data) && data.length === 0 && retry) {
-    sessionStorage.removeItem('vk_token')
-    return apiFetch<T>(path, false)
-  }
   
   return data
 }
