@@ -327,6 +327,27 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+}
+
+.topbar__logout-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  opacity: 0.6;
+  filter: grayscale(1);
+}
+
+.topbar__logout-btn:hover {
+  opacity: 1;
+  filter: grayscale(0);
+  transform: scale(1.1);
 }
 
 
@@ -1580,23 +1601,19 @@ body::after {
   padding: 32px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   gap: 24px;
   box-shadow: inset 0 0 30px rgba(0,0,0,0.6);
-  text-align: center;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .stats-accuracy-box:hover {
-  transform: translateY(-8px);
-  border-color: var(--gold);
-  box-shadow: inset 0 0 40px rgba(0,0,0,0.8), 0 15px 30px rgba(0,0,0,0.5);
+  border-color: var(--gold) !important;
+  transform: none !important;
+  box-shadow: 0 0 20px rgba(229, 193, 133, 0.4), 0 0 40px rgba(229, 193, 133, 0.2) !important;
 }
 
 .stats-accuracy-box .stats-section-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: block;
+  text-align: left;
 }
 
 .fight-result {
@@ -1662,9 +1679,9 @@ body::after {
   box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
 }
 .stats-xp-row:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold);
-  box-shadow: inset 0 0 30px rgba(0,0,0,0.7), 0 10px 20px rgba(0,0,0,0.4);
+  border-color: var(--gold) !important;
+  transform: none !important;
+  box-shadow: 0 0 20px rgba(229, 193, 133, 0.4), 0 0 40px rgba(229, 193, 133, 0.2) !important;
 }
 .fight-result__stat-label {
   font-size: 8px;
@@ -2163,9 +2180,9 @@ body::after {
   position: relative;
 }
 .stats-card:hover {
-  transform: scale(1.05);
-  border-color: var(--gold);
-  box-shadow: 0 0 15px rgba(201,168,76,0.2);
+  border-color: var(--gold) !important;
+  transform: none !important;
+  box-shadow: 0 0 20px rgba(229, 193, 133, 0.4), 0 0 40px rgba(229, 193, 133, 0.2) !important;
 }
 .stats-card__icon { font-size: 16px; margin-bottom: 4px; }
 .stats-card__val {
@@ -2236,7 +2253,9 @@ body::after {
   transition: all 0.3s ease;
 }
 .stats-bar-section:hover {
-  border-color: var(--gold);
+  border-color: var(--gold) !important;
+  transform: none !important;
+  box-shadow: 0 0 20px rgba(229, 193, 133, 0.4), 0 0 40px rgba(229, 193, 133, 0.2) !important;
 }
 .quest-card {
   background: var(--bg-card);
@@ -3411,28 +3430,4 @@ body::after {
   font-size: 14px;
   color: var(--text-muted);
   margin-top: 2px;
-}
-
-/* ─── Boss Roulette Effect ─── */
-.fight-roulette-preview {
-  margin-top: 20px;
-  padding: 15px;
-  background: rgba(255, 0, 0, 0.1);
-  border: 1px solid var(--red);
-  color: var(--red);
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 14px;
-  text-transform: uppercase;
-  max-width: 400px;
-  text-align: center;
-  animation: roulette-flicker 0.1s infinite;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-@keyframes roulette-flicker {
-  0% { opacity: 0.8; }
-  50% { opacity: 0.4; }
-  100% { opacity: 0.8; }
 }
