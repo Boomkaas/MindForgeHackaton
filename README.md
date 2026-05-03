@@ -1,9 +1,3 @@
-# Vibekodery - Gamified Coding Platform
-
-Vibekodery is a gamified learning platform designed for practicing programming skills through interactive worlds, quests, and boss encounters.
-
----
-
 ## Deployment Guide
 
 This project uses a `Makefile` to orchestrate Docker containers for development and deployment.
