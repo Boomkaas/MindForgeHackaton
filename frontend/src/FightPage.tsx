@@ -1,7 +1,7 @@
 // src/FightPage.tsx — RPG combat screen
 
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { fetchRandomTask, submitAnswer, type Task } from './api'
+import { fetchRandomTask, submitAnswer, fetchWorldBossTasks, type Task } from './api'
 import type { DungeonWithContext, QuestWithTask } from './App'
 import ReactMarkdown from 'react-markdown'
 import remarkMath from 'remark-math'
@@ -203,6 +203,7 @@ interface FightPageProps {
   onRoundResult?: (correct: boolean) => void
   onVictory?:    () => void
   avatar:       string
+  isWorldBoss?:  boolean
 }
 
 type Phase = 'loading' | 'question' | 'correct' | 'wrong' | 'victory' | 'defeat'
@@ -210,9 +211,10 @@ type Phase = 'loading' | 'question' | 'correct' | 'wrong' | 'victory' | 'defeat'
 export default function FightPage({
   dungeon, quest, worldId,
   onClose, onStatUpdate, onRoundResult, onVictory, avatar,
+  isWorldBoss = false,
 }: FightPageProps) {
   const isInfinite = quest.id.startsWith('infinite-')
-  const totalEnemies = isInfinite ? 0 : Math.max(1, quest.enemies)
+  const totalEnemies = isWorldBoss ? 20 : (isInfinite ? 0 : Math.max(1, quest.enemies))
 
   // ── state ──────────────────────────────────────────────────────────────────
   const [phase, setPhase]           = useState<Phase>('loading')
@@ -235,6 +237,11 @@ export default function FightPage({
   const [monsterAttacking, setMonsterAttacking] = useState(false)
   const [correctAnswer, setCorrectAnswer] = useState<string | null>(null)
   const [showFleeConfirm, setShowFleeConfirm] = useState(false)
+  
+  const bossTasksRef = useRef<Task[]>([])
+  const bossTaskIndexRef = useRef(0)
+  const [isRoulette, setIsRoulette] = useState(false)
+  const [rouletteTask, setRouletteTask] = useState<Task | null>(null)
 
   // Timer state
   const [timeLeft, setTimeLeft] = useState(0)
@@ -425,8 +432,40 @@ export default function FightPage({
     setSelected(null)
     setNumericInput('')
     setCorrectAnswer(null)
+    setRouletteTask(null)
+    
     try {
-      const t = await fetchRandomTask(worldId, dungeon.biome.id, dungeon.id, quest.id)
+      let t: Task;
+      if (isWorldBoss) {
+        if (bossTasksRef.current.length === 0) {
+          const tasks = await fetchWorldBossTasks(worldId)
+          if (!mountedRef.current) return
+          bossTasksRef.current = tasks
+        }
+        
+        // Roulette effect
+        setIsRoulette(true)
+        const rouletteInterval = setInterval(() => {
+          const pool = bossTasksRef.current
+          if (pool.length > 0) {
+            const randomTask = pool[Math.floor(Math.random() * pool.length)]
+            setRouletteTask(randomTask)
+          }
+        }, 100)
+        
+        // Wait for 2 seconds
+        await new Promise(resolve => setTimeout(resolve, 2000))
+        clearInterval(rouletteInterval)
+        setIsRoulette(false)
+        
+        if (!mountedRef.current) return
+        
+        t = bossTasksRef.current[bossTaskIndexRef.current % bossTasksRef.current.length]
+        bossTaskIndexRef.current += 1
+      } else {
+        t = await fetchRandomTask(worldId, dungeon.biome.id, dungeon.id, quest.id)
+      }
+
       if (!mountedRef.current) return
       setTask(t)
       if (t.correct_answer) setCorrectAnswer(t.correct_answer)
@@ -438,11 +477,12 @@ export default function FightPage({
       setTimeLeft(time)
       setMaxTime(time)
       setIsDecaying(false)
-    } catch {
+    } catch (err) {
+      console.error("Failed to load task:", err)
       if (!mountedRef.current) return
       setPhase('question')
     }
-  }, [worldId, dungeon, quest, getRandomTime, equippedMineral])
+  }, [worldId, dungeon, quest, getRandomTime, equippedMineral, isWorldBoss])
 
   useEffect(() => { loadTask() }, [loadTask])
 
@@ -725,7 +765,7 @@ export default function FightPage({
   }
 
   // ── derived ────────────────────────────────────────────────────────────────
-  const spriteUrl  = getMonsterUrl(monsterIdx)
+  const spriteUrl  = isWorldBoss ? '/bosses/world-boss.png' : getMonsterUrl(monsterIdx)
   const progressPct  = isInfinite ? 100 : ((totalEnemies - enemiesLeft) / totalEnemies) * 100
 
   // ── overlay screens ────────────────────────────────────────────────────────
@@ -934,14 +974,19 @@ export default function FightPage({
 
         {/* ── Question area ── */}
         <div className="fight-question-area">
-          {phase === 'loading' && (
+          {(phase === 'loading' || isRoulette) && (
             <div className="fight-loading">
               <div className="fight-loading__rune">⚔️</div>
-              <div className="fight-loading__text">Summoning challenge…</div>
+              <div className="fight-loading__text">{isRoulette ? 'CHOOSING CHALLENGE...' : 'Summoning challenge…'}</div>
+              {isRoulette && rouletteTask && (
+                <div className="fight-roulette-preview">
+                   {rouletteTask.question.substring(0, 50)}...
+                </div>
+              )}
             </div>
           )}
 
-          {(phase === 'question' || phase === 'correct' || phase === 'wrong') && task && (
+          {!isRoulette && (phase === 'question' || phase === 'correct' || phase === 'wrong') && task && (
             <>
               <div className="fight-question">
                 <span className="fight-question__num">

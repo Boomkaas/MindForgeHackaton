@@ -49,6 +49,7 @@ func New(
 			r.Get("/", worldH.Get)
 			r.Post("/", worldH.Update)
 			r.Post("/subscribe", worldH.Subscribe)
+			r.Get("/world-boss/tasks", taskH.GlobalTasks)
 
 			// Theory
 			r.Get("/theory", theoryH.List)

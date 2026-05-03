@@ -150,15 +150,20 @@ export default function MapView({ dungeons, gridMap, selectedDungeon, onSelectDu
                     <div
                       className="dungeon-pin__icon"
                       style={{
-                        width: '64px',
-                        height: '64px',
-                        backgroundImage: `url(${getDungeonImageUrl(d.name, d.regionIdx)})`,
+                        width: d.id === 'world-boss-dungeon' ? '80px' : '64px',
+                        height: d.id === 'world-boss-dungeon' ? '80px' : '64px',
+                        backgroundImage: d.id === 'world-boss-dungeon' 
+                          ? `url(/bosses/world-boss.png)` 
+                          : `url(${getDungeonImageUrl(d.name, d.regionIdx)})`,
                         backgroundSize: 'contain',
                         backgroundRepeat: 'no-repeat',
                         backgroundPosition: 'center',
-                        filter: `drop-shadow(0 0 10px ${GLOW_COLORS[d.regionIdx % 6] || 'white'})`,
+                        filter: d.id === 'world-boss-dungeon'
+                          ? `drop-shadow(0 0 15px var(--red)) drop-shadow(0 0 30px rgba(255,0,0,0.4))`
+                          : `drop-shadow(0 0 10px ${GLOW_COLORS[d.regionIdx % 6] || 'white'})`,
                         transition: 'transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
                         transform: isSelected ? 'scale(1.3) translateY(-10px)' : 'scale(1)',
+                        imageRendering: 'pixelated'
                       }}
                     />
                     <div 

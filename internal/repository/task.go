@@ -68,3 +68,29 @@ func (r *TaskRepository) GetByID(ctx context.Context, taskID string) (*models.Ta
 	}
 	return t, nil
 }
+
+// GetRandomGlobal picks a list of random tasks from the entire database.
+func (r *TaskRepository) GetRandomGlobal(ctx context.Context, limit int) ([]models.Task, error) {
+	const q = `
+		SELECT id, quest_id, question, answer, options, created_at, updated_at
+		FROM tasks
+		ORDER BY random()
+		LIMIT $1`
+
+	rows, err := r.pool.Query(ctx, q, limit)
+	if err != nil {
+		return nil, fmt.Errorf("TaskRepository.GetRandomGlobal: %w", err)
+	}
+	defer rows.Close()
+
+	var tasks []models.Task
+	for rows.Next() {
+		var t models.Task
+		err := rows.Scan(&t.ID, &t.QuestID, &t.Question, &t.Answer, &t.Options, &t.CreatedAt, &t.UpdatedAt)
+		if err != nil {
+			return nil, fmt.Errorf("TaskRepository.GetRandomGlobal.Scan: %w", err)
+		}
+		tasks = append(tasks, t)
+	}
+	return tasks, nil
+}

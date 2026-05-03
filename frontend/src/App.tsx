@@ -286,6 +286,8 @@ export default function App() {
   const [avatar, setAvatar] = useState<string>(localStorage.getItem(AVATAR_KEY) || 'Icon1.png')
   const [showAvatarPicker, setShowAvatarPicker] = useState(false)
   const [showWorldBrowser, setShowWorldBrowser] = useState(false)
+  const [isWorldBoss, setIsWorldBoss] = useState(false)
+
   const [discoveredWorlds] = useState<World[]>([
     { id: 'fake-math', name: 'Mathematics', character_xp: 0, user_id: 'sys', description: 'Calculus, Algebra and more', tags: ['science'], created_at: '', updated_at: '' },
     { id: 'fake-cyber', name: 'Cybersecurity', character_xp: 0, user_id: 'sys', description: 'Hacking and defense', tags: ['tech'], created_at: '', updated_at: '' },
@@ -446,6 +448,21 @@ export default function App() {
       })
     })
 
+    // Add World Boss dungeon
+    placed.push({
+      id: 'world-boss-dungeon',
+      name: 'WORLD BOSS',
+      biome_id: 'boss',
+      description: 'The ultimate challenge awaits.',
+      created_at: '',
+      updated_at: '',
+      biome: { id: 'boss', name: 'Boss Realm', world_id: w.id, description: '', created_at: '', updated_at: '' },
+      worldId: w.id,
+      mapX: 50, // Center of the map
+      mapY: 50,
+      regionIdx: 3 // Volcano-like (Red)
+    })
+
     setDungeons(placed)
   }, [])
 
@@ -470,9 +487,27 @@ export default function App() {
   // ── Quests ────────────────────────────────────────────────────────────────
   useEffect(() => {
     if (!selDungeon) { setQuests([]); return }
+    
+    if (selDungeon.id === 'world-boss-dungeon') {
+      const bossQuest: QuestWithTask = {
+        id: 'world-boss-quest',
+        dungeon_id: 'world-boss-dungeon',
+        name: 'World Boss',
+        description: 'Defeat the ultimate boss!',
+        difficulty: 5,
+        enemies: 20,
+        created_at: '',
+        updated_at: ''
+      }
+      setQuests([bossQuest])
+      setIsWorldBoss(true)
+      return
+    }
+
     setQuestsLoading(true)
     fetchQuests(selDungeon.worldId, selDungeon.biome.id, selDungeon.id)
       .then(qs => {
+        setIsWorldBoss(false)
         const infiniteQuest: QuestWithTask = {
           id: `infinite-${selDungeon.id}`,
           dungeon_id: selDungeon.id,
@@ -553,6 +588,7 @@ export default function App() {
         </div>
 
         <div className="topbar__right">
+
           <button 
             className={`topbar__stats-btn${activeTab === 'stats' ? ' active' : ''}`}
             onClick={() => setActiveTab(activeTab === 'stats' ? 'map' : 'stats')}
@@ -637,8 +673,10 @@ export default function App() {
           quest={fightQuest}
           worldId={world.id}
           avatar={avatar}
+          isWorldBoss={isWorldBoss}
           onClose={() => {
             setFightQuest(null)
+            setIsWorldBoss(false)
             // Re-fetch world to get updated stats from server
             fetchWorlds().then(ws => {
               const updated = ws.find(w => w.id === world.id)

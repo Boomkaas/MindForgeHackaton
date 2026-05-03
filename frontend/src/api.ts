@@ -184,3 +184,6 @@ export async function submitAnswer(
   if (!res.ok) throw new Error(`POST answer → ${res.status}`)
   return res.json()
 }
+export async function fetchWorldBossTasks(worldId: string): Promise<Task[]> {
+  return apiFetch<Task[]>(`/${worldId}/world-boss/tasks`)
+}

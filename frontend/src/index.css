@@ -3412,3 +3412,27 @@ body::after {
   color: var(--text-muted);
   margin-top: 2px;
 }
+
+/* ─── Boss Roulette Effect ─── */
+.fight-roulette-preview {
+  margin-top: 20px;
+  padding: 15px;
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  max-width: 400px;
+  text-align: center;
+  animation: roulette-flicker 0.1s infinite;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@keyframes roulette-flicker {
+  0% { opacity: 0.8; }
+  50% { opacity: 0.4; }
+  100% { opacity: 0.8; }
+}
