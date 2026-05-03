@@ -218,7 +218,12 @@ interface WorldSidebarProps {
 function WorldSidebar({ worlds, current, onSelect, activeTab, onTabChange, onOpenBrowser }: WorldSidebarProps) {
   return (
     <aside className="world-sidebar" aria-label="World selector">
-      <div className="world-sidebar__logo">#</div>
+      <div 
+        className={`world-sidebar__logo${activeTab === 'stats' && !current ? ' active' : ''}`}
+        onClick={() => { onTabChange('stats'); onSelect(null as any) }}
+      >
+        #
+      </div>
       <div className="world-sidebar__divider" />
 
       {worlds.map((w, i) => {
@@ -424,8 +429,13 @@ export default function App() {
   }
 
   // ── Load biomes + dungeons for a world ────────────────────────────────────
-  const loadWorld = useCallback(async (w: World) => {
+  const loadWorld = useCallback(async (w: World | null) => {
     setWorld(w)
+    if (!w) {
+      setDungeons([])
+      setBiomes([])
+      return
+    }
     setSelDungeon(null)
     setQuests([])
     setBiomes([])
@@ -731,6 +741,7 @@ export default function App() {
               <StatsPage
                 stats={stats}
                 worlds={worlds}
+                selectedWorldId={world?.id || 'global'}
                 onReset={() => {
                   resetStats()
                   setStats({ totalAnswered: 0, totalCorrect: 0, totalWrong: 0, xpEarned: 0, hpLost: 0, questsCompleted: 0, history: [], perWorld: {} })
