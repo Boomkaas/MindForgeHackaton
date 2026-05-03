@@ -246,7 +246,10 @@ export default function App() {
   const [showAvatarPicker, setShowAvatarPicker] = useState(false)
   const [showWorldBrowser, setShowWorldBrowser] = useState(false)
   const [isWorldBoss, setIsWorldBoss] = useState(false)
-  const [theme, setTheme] = useState(() => localStorage.getItem('vk_theme') || 'dark')
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('vk_theme')
+    return (saved && saved !== 'light') ? saved : 'dark'
+  })
 
   useEffect(() => {
     document.body.className = theme === 'dark' ? '' : `theme-${theme}`
@@ -627,11 +630,6 @@ export default function App() {
               onClick={() => setTheme('dark')}
               title="Dark Theme"
             >🌑</button>
-            <button 
-              className={`theme-btn ${theme === 'light' ? 'active' : ''}`}
-              onClick={() => setTheme('light')}
-              title="Light Theme"
-            >☀️</button>
             <button 
               className={`theme-btn ${theme === 'terminal' ? 'active' : ''}`}
               onClick={() => setTheme('terminal')}

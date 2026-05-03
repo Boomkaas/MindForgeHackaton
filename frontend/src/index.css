@@ -64,46 +64,6 @@ body {
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* ─── Light Theme ────────────────────────────────────────────────────────────── */
-body.theme-light {
-  --bg-deep:       #fcfaf2;
-  --bg-sidebar:    #f2ebd9;
-  --bg-panel:      #ffffff;
-  --bg-card:       #fcfaf2;
-  --bg-card-hover: #ffffff;
-  --bg-header:     #f2ebd9;
-  --bg-modal:      #ffffff;
-  --bg-tooltip:    #ffffff;
-  --bg-map-panel:  #f2ebd9;
-  
-  --border:        #d1c0a8;
-  --border-glow:   #e5d5c0;
-  --border-dark:   #b8a68a;
-  --border-thick:  #f2ebd9;
-
-  --text-primary:  #2c1a0a; 
-  --text-muted:    #5c4a38;
-  --text-dim:      #8c7a68;
-
-  --gold:          #7a5a0d;
-  --gold-dim:      #5a4209;
-  --gold-bright:   #a37e19;
-  --magic-blue:    #1e40af;
-  --parchment:     #ffffff;
-  --ember:         #c2410c;
-  --amber:         #b45309;
-
-  --shadow:   0 4px 12px rgba(0,0,0,0.1);
-  --shadow-panel: 0 4px 16px rgba(0,0,0,0.15);
-  --shadow-soft: 0 4px 12px rgba(0,0,0,0.05);
-
-  --terrain-forest:  #7d8c6b;
-  --terrain-desert:  #e6d8b3;
-  --terrain-ice:     #d1dce5;
-  --terrain-volcano: #a65d5d;
-  --terrain-jungle:  #4f5d3d;
-}
-
 /* ─── Terminal Theme ─────────────────────────────────────────────────────────── */
 body.theme-terminal {
   --bg-deep:       #000000;
